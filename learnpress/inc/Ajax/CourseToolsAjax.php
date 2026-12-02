@@ -32,6 +32,23 @@ defined( 'ABSPATH' ) || exit;
  */
 class CourseToolsAjax extends AbstractAjax {
 	/**
+	 * Methods allowed to call via 'lp-load-ajax'.
+	 *
+	 * @var string[]
+	 */
+	protected static $actions = [
+		'reset_progress_courses',
+		'reset_progress_items_course',
+	];
+
+	/**
+	 * Nonce required for all actions of class, see AbstractAjax::$action_nonce.
+	 *
+	 * @var string
+	 */
+	protected static $action_nonce = 'lp_course_tools_nonce';
+
+	/**
 	 * Register AJAX callbacks with the abstract dispatcher.
 	 *
 	 * @return void

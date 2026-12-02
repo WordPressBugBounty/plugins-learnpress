@@ -3,13 +3,13 @@
 namespace LearnPress\Models\UserItems;
 
 use Exception;
+use LP_Helper;
 use LearnPress\Databases\UserItemsDB;
 use LearnPress\Filters\UserItemsFilter;
 use LearnPress\Helpers\LPDateTime;
 use LearnPress\Models\CourseModel;
 use LearnPress\Models\Question\QuestionPostModel;
 use LearnPress\Models\QuizPostModel;
-use LearnPress\Models\UserItemMeta\UserItemMetaModel;
 use LearnPress\Models\UserItemMeta\UserQuizMetaModel;
 use LearnPress\Models\UserItemResults\UserItemResultModel;
 use LearnPress\Models\UserModel;
@@ -192,8 +192,7 @@ class UserQuizModel extends UserItemModel {
 			throw new Exception( $can_finish->get_error_message() );
 		}
 
-		$answered   = $data['answered'] ?? [];
-		$time_spend = absint( $data['time_spend'] ?? 0 );
+		$answered = $data['answered'] ?? [];
 
 		$userItemResultModel = UserItemResultModel::find_by_user_item_id(
 			$this->get_user_item_id(),
@@ -213,8 +212,21 @@ class UserQuizModel extends UserItemModel {
 			}
 		}
 
-		$start_time       = strtotime( $this->get_start_time() );
-		$this->end_time   = gmdate( LPDateTime::FORMAT_MYSQL, $start_time + $time_spend );
+		$start_time = strtotime( (string) $this->get_start_time() );
+		$time_spend = $start_time > 0
+			? max( 0, time() - $start_time )
+			: absint( $data['time_spend'] ?? 0 );
+
+		$quizPostModel = $this->get_quiz_post_model();
+		if ( $quizPostModel instanceof QuizPostModel && class_exists( 'LP_Duration' ) ) {
+			$duration = ( new \LP_Duration( $quizPostModel->get_duration() ) )->get();
+			if ( $duration > 0 ) {
+				$time_spend = min( $time_spend, $duration );
+			}
+		}
+
+		$base_time        = $start_time > 0 ? $start_time : time();
+		$this->end_time   = gmdate( LPDateTime::FORMAT_MYSQL, $base_time + $time_spend );
 		$result           = $this->calculate_quiz_result( $answered );
 		$this->status     = self::STATUS_COMPLETED;
 		$this->graduation = $result['pass'] ? self::GRADUATION_PASSED : self::GRADUATION_FAILED;
@@ -242,7 +254,7 @@ class UserQuizModel extends UserItemModel {
 	 *
 	 * @throws Exception
 	 * @since 4.2.5
-	 * @version 1.0.1
+	 * @version 1.0.2
 	 */
 	public function handle_retake() {
 		$can_retake = $this->can_retake();
@@ -253,20 +265,8 @@ class UserQuizModel extends UserItemModel {
 			throw new Exception( $can_retake->get_error_message() );
 		}
 
-		// Update retaken count.
-		$user_quiz_retaken = $this->get_meta_model_from_key( UserQuizMetaModel::KEY_RETAKEN_COUNT );
-		if ( $user_quiz_retaken instanceof UserItemMetaModel ) {
-			$number_retaken = absint( $user_quiz_retaken->meta_value );
-			++$number_retaken;
-			$user_quiz_retaken->meta_value = $number_retaken;
-			$user_quiz_retaken->save();
-		} else {
-			$user_quiz_retaken_new                          = new UserQuizMetaModel();
-			$user_quiz_retaken_new->learnpress_user_item_id = $this->get_user_item_id();
-			$user_quiz_retaken_new->meta_key                = UserQuizMetaModel::KEY_RETAKEN_COUNT;
-			$user_quiz_retaken_new->meta_value              = 1;
-			$user_quiz_retaken_new->save();
-		}
+		// Update retaken count, extra_data is saved with save() below.
+		$this->set_retaken_count( $this->get_retaken_count() + 1 );
 
 		// Remove questions checked (for case enable instant check).
 		$this->delete_meta( UserQuizMetaModel::KEY_QUESTION_CHECKED );
@@ -294,7 +294,7 @@ class UserQuizModel extends UserItemModel {
 	 * return bool|WP_Error
 	 *
 	 * @since 4.2.5
-	 * @version 1.0.3
+	 * @version 1.0.4
 	 */
 	public function can_start() {
 		$can_start = true;
@@ -302,47 +302,41 @@ class UserQuizModel extends UserItemModel {
 		$userModel = $this->get_user_model();
 		if ( ! $userModel instanceof UserModel ) {
 			$can_start = new WP_Error( 'user_invalid', __( 'User is invalid.', 'learnpress' ) );
-		}
-
-		$quizPostModel = $this->get_quiz_post_model();
-		if ( ! $quizPostModel instanceof QuizPostModel ) {
-			$can_start = new WP_Error( 'quiz_invalid', __( 'Quiz is invalid.', 'learnpress' ) );
-		}
-
-		$courseModel = $this->get_course_model();
-		if ( ! $courseModel instanceof CourseModel ) {
+		} elseif ( ! $this->get_course_model() instanceof CourseModel ) {
 			$can_start = new WP_Error( 'course_invalid', __( 'Course is invalid.', 'learnpress' ) );
-		}
-
-		$userQuizModel = UserQuizModel::find_user_item(
-			$this->user_id,
-			$this->item_id,
-			$this->item_type,
-			$this->ref_id,
-			$this->ref_type,
-			true
-		);
-		if ( $userQuizModel instanceof UserQuizModel ) {
-			$can_start = new WP_Error(
-				'quiz_started',
-				__( 'You have already started the quiz.', 'learnpress' )
-			);
-		}
-
-		// Check user, course of quiz can impact item.
-		$userCourseModel = $this->get_user_course_model();
-		if ( ! $userCourseModel instanceof UserCourseModel ) {
-			$can_start = new WP_Error(
-				'not_errol_course',
-				__( 'Please enroll in the course before starting the quiz.', 'learnpress' )
-			);
+		} elseif ( ! $this->get_quiz_post_model() instanceof QuizPostModel ) {
+			$can_start = new WP_Error( 'quiz_invalid', __( 'Quiz is invalid.', 'learnpress' ) );
 		} else {
-			$can_impact_item = $userCourseModel->can_impact_item();
-			if ( $can_impact_item instanceof WP_Error ) {
-				$can_start = $can_impact_item;
+			$userQuizModel = UserQuizModel::find_user_item(
+				$this->user_id,
+				$this->item_id,
+				$this->item_type,
+				$this->ref_id,
+				$this->ref_type,
+				true
+			);
+			if ( $userQuizModel instanceof UserQuizModel ) {
+				$can_start = new WP_Error(
+					'quiz_started',
+					__( 'You have already started the quiz.', 'learnpress' )
+				);
 			} else {
-				// Set Parent id for user quiz to save DB.
-				$this->parent_id = $userCourseModel->get_user_item_id();
+				// Check user, course of quiz can impact item.
+				$userCourseModel = $this->get_user_course_model();
+				if ( ! $userCourseModel instanceof UserCourseModel ) {
+					$can_start = new WP_Error(
+						'not_errol_course',
+						__( 'Please enroll in the course before starting the quiz.', 'learnpress' )
+					);
+				} else {
+					$can_impact_item = $userCourseModel->can_impact_item();
+					if ( $can_impact_item instanceof WP_Error ) {
+						$can_start = $can_impact_item;
+					} else {
+						// Set Parent id for user quiz to save DB.
+						$this->parent_id = $userCourseModel->get_user_item_id();
+					}
+				}
 			}
 		}
 
@@ -352,9 +346,9 @@ class UserQuizModel extends UserItemModel {
 				$can_start = apply_filters(
 					'learn-press/can-start-quiz',
 					$can_start,
-					$userQuizModel->item_id,
-					$userQuizModel->ref_id,
-					$userQuizModel->user_id
+					$this->item_id,
+					$this->ref_id,
+					$this->user_id
 				);
 			} catch ( Throwable $e ) {
 				$can_start = new WP_Error( 'can_not_start_quiz', $e->getMessage() );
@@ -374,7 +368,7 @@ class UserQuizModel extends UserItemModel {
 	 *
 	 * @return bool|WP_Error
 	 * @since 4.5.0
-	 * @version 1.0.0
+	 * @version 1.0.1
 	 */
 	public function can_finish() {
 		$can_finish = true;
@@ -382,51 +376,41 @@ class UserQuizModel extends UserItemModel {
 		$userModel = $this->get_user_model();
 		if ( ! $userModel instanceof UserModel ) {
 			$can_finish = new WP_Error( 'user_invalid', __( 'User is invalid.', 'learnpress' ) );
-		}
-
-		$courseModel = $this->get_course_model();
-		if ( ! $courseModel instanceof CourseModel ) {
+		} elseif ( ! $this->get_course_model() instanceof CourseModel ) {
 			$can_finish = new WP_Error( 'course_invalid', __( 'Course is invalid.', 'learnpress' ) );
-		}
-
-		$quizPostModel = $this->get_quiz_post_model();
-		if ( ! $quizPostModel instanceof QuizPostModel ) {
+		} elseif ( ! $this->get_quiz_post_model() instanceof QuizPostModel ) {
 			$can_finish = new WP_Error( 'quiz_invalid', __( 'Quiz is invalid.', 'learnpress' ) );
-		}
-
-		$userCourseModel = $this->get_user_course_model();
-		if ( ! $userCourseModel instanceof UserCourseModel ) {
-			$can_finish = new WP_Error(
-				'not_enrolled_course',
-				__( 'User is not enrolled in the course.', 'learnpress' )
-			);
-		}
-
-		$can_impact_quiz = $userCourseModel->can_impact_item();
-		if ( $can_impact_quiz instanceof WP_Error ) {
-			$can_finish = $can_impact_quiz;
-		}
-
-		if ( ! $this->has_started() ) {
-			$can_finish = new WP_Error(
-				'quiz_not_start',
-				__( 'Quiz must start.', 'learnpress' )
-			);
-		}
-
-		if ( $this->has_finished() ) {
-			$can_finish = new WP_Error(
-				'quiz_finished',
-				__( 'You have completed this quiz.', 'learnpress' )
-			);
-		}
-
-		$userItemResultModel = UserItemResultModel::find_by_user_item_id( $this->get_user_item_id() );
-		if ( ! $userItemResultModel instanceof UserItemResultModel ) {
-			$can_finish = new WP_Error(
-				'quiz_result_invalid',
-				__( 'Quiz result is invalid.', 'learnpress' )
-			);
+		} else {
+			$userCourseModel = $this->get_user_course_model();
+			if ( ! $userCourseModel instanceof UserCourseModel ) {
+				$can_finish = new WP_Error(
+					'not_enrolled_course',
+					__( 'User is not enrolled in the course.', 'learnpress' )
+				);
+			} else {
+				$can_impact_quiz = $userCourseModel->can_impact_item();
+				if ( $can_impact_quiz instanceof WP_Error ) {
+					$can_finish = $can_impact_quiz;
+				} elseif ( $this->has_finished() ) {
+					$can_finish = new WP_Error(
+						'quiz_finished',
+						__( 'You have completed this quiz.', 'learnpress' )
+					);
+				} elseif ( ! $this->has_started() ) {
+					$can_finish = new WP_Error(
+						'quiz_not_start',
+						__( 'Quiz must start.', 'learnpress' )
+					);
+				} else {
+					$userItemResultModel = UserItemResultModel::find_by_user_item_id( $this->get_user_item_id() );
+					if ( ! $userItemResultModel instanceof UserItemResultModel ) {
+						$can_finish = new WP_Error(
+							'quiz_result_invalid',
+							__( 'Quiz result is invalid.', 'learnpress' )
+						);
+					}
+				}
+			}
 		}
 
 		return apply_filters( 'learn-press/user/can-finish-quiz', $can_finish, $this );
@@ -437,7 +421,7 @@ class UserQuizModel extends UserItemModel {
 	 *
 	 * @throws Exception
 	 * @since 4.2.5
-	 * @version 1.0.2
+	 * @version 1.0.3
 	 */
 	public function can_retake() {
 		$can_retake = true;
@@ -445,47 +429,39 @@ class UserQuizModel extends UserItemModel {
 		$userModel = $this->get_user_model();
 		if ( ! $userModel instanceof UserModel ) {
 			$can_retake = new WP_Error( 'user_invalid', __( 'User is invalid.', 'learnpress' ) );
-		}
-
-		$quizPostModel = $this->get_quiz_post_model();
-		if ( ! $quizPostModel instanceof QuizPostModel ) {
-			$can_retake = new WP_Error( 'quiz_invalid', __( 'Quiz is invalid.', 'learnpress' ) );
-		}
-
-		$course = CourseModel::find( $this->ref_id, true );
-		if ( ! $course instanceof CourseModel ) {
+		} elseif ( ! $this->get_course_model() instanceof CourseModel ) {
 			$can_retake = new WP_Error( 'course_invalid', __( 'Course is invalid.', 'learnpress' ) );
-		}
-
-		// Check user, course of quiz is enrolled.
-		$userCourseModel = $this->get_user_course_model();
-		if ( ! $userCourseModel instanceof UserCourseModel ) {
-			$can_retake = new WP_Error(
-				'not_errol_course',
-				__( 'Please enroll in the course before starting the quiz.', 'learnpress' )
-			);
-		}
-
-		$can_impact_item = $userCourseModel->can_impact_item();
-		if ( $can_impact_item instanceof WP_Error ) {
-			$can_retake = $can_impact_item;
-		}
-
-		// Check user quiz start and completed?.
-		if ( ! $this->has_finished() ) {
-			$can_retake = new WP_Error(
-				'not_completed_quiz',
-				__( 'You have not completed the quiz.', 'learnpress' )
-			);
-		}
-
-		// Check retaken count.
-		$retake_max = $quizPostModel->get_retake_count();
-		if ( $retake_max != -1 && $this->get_remaining_retake() === 0 ) {
-			$can_retake = new WP_Error(
-				'exceed_retaken_count',
-				__( 'You have exceeded the number of retakes.', 'learnpress' )
-			);
+		} else {
+			$quizPostModel = $this->get_quiz_post_model();
+			if ( ! $quizPostModel instanceof QuizPostModel ) {
+				$can_retake = new WP_Error( 'quiz_invalid', __( 'Quiz is invalid.', 'learnpress' ) );
+			} else {
+				$userCourseModel = $this->get_user_course_model();
+				if ( ! $userCourseModel instanceof UserCourseModel ) {
+					$can_retake = new WP_Error(
+						'not_errol_course',
+						__( 'Please enroll in the course before starting the quiz.', 'learnpress' )
+					);
+				} else {
+					$can_impact_item = $userCourseModel->can_impact_item();
+					if ( $can_impact_item instanceof WP_Error ) {
+						$can_retake = $can_impact_item;
+					} elseif ( ! $this->has_finished() ) {
+						$can_retake = new WP_Error(
+							'not_completed_quiz',
+							__( 'You have not completed the quiz.', 'learnpress' )
+						);
+					} else {
+						$retake_max = $quizPostModel->get_retake_count();
+						if ( $retake_max != -1 && $this->get_remaining_retake() === 0 ) {
+							$can_retake = new WP_Error(
+								'exceed_retaken_count',
+								__( 'You have exceeded the number of retakes.', 'learnpress' )
+							);
+						}
+					}
+				}
+			}
 		}
 
 		// Hook can retake quiz
@@ -548,12 +524,38 @@ class UserQuizModel extends UserItemModel {
 
 	/**
 	 * Get number retaken count.
-	 * @move from LP_Quiz
 	 *
+	 * Read from column extra_data (table learnpress_user_items) first,
+	 * if not exists fallback to user item meta (old data).
+	 *
+	 * @move from LP_Quiz
 	 * @return integer
+	 * @version 1.0.1
 	 */
 	public function get_retaken_count(): int {
+		$extra_data = $this->get_extra_data();
+		if ( array_key_exists( UserQuizMetaModel::KEY_RETAKEN_COUNT, $extra_data ) ) {
+			return absint( $extra_data[ UserQuizMetaModel::KEY_RETAKEN_COUNT ] );
+		}
+
 		return absint( $this->get_meta_value_from_key( UserQuizMetaModel::KEY_RETAKEN_COUNT, 0 ) );
+	}
+
+	/**
+	 * Set retaken count of user quiz.
+	 * Store on user item meta and column extra_data with the same key.
+	 *
+	 * Meta is saved immediately, extra_data is saved when call save().
+	 *
+	 * @param int $count
+	 *
+	 * @return void
+	 * @since 4.5.0
+	 * @version 1.0.0
+	 */
+	public function set_retaken_count( int $count ) {
+		$this->set_meta_value_for_key( UserQuizMetaModel::KEY_RETAKEN_COUNT, $count );
+		$this->set_extra_data_by_key_value( UserQuizMetaModel::KEY_RETAKEN_COUNT, $count );
 	}
 
 	/**
@@ -564,7 +566,7 @@ class UserQuizModel extends UserItemModel {
 	 */
 	public function get_checked_questions(): array {
 		$value_str = $this->get_meta_value_from_key( UserQuizMetaModel::KEY_QUESTION_CHECKED, [] );
-		$value     = maybe_unserialize( $value_str );
+		$value     = LP_Helper::maybe_unserialize( $value_str );
 
 		if ( $value ) {
 			$value = (array) $value;
@@ -600,9 +602,14 @@ class UserQuizModel extends UserItemModel {
 	 *
 	 * @return bool|WP_Error
 	 * @since 4.5.0
-	 * @version 1.0.1
+	 * @version 1.0.2
 	 */
 	public function can_check_instant_answer( int $question_id = 0 ) {
+		// Only an attempt in progress can be checked, check on a completed attempt will rewrite its result saved.
+		if ( ! $this->has_started() ) {
+			return new WP_Error( 'quiz_not_started', __( 'The quiz is not in progress.', 'learnpress' ) );
+		}
+
 		$quizPostModel = $this->get_quiz_post_model();
 		if ( ! $quizPostModel instanceof QuizPostModel ) {
 			return new WP_Error( 'quiz_invalid', __( 'Quiz is invalid', 'learnpress' ) );
@@ -710,6 +717,43 @@ class UserQuizModel extends UserItemModel {
 		);
 
 		return $checked;
+	}
+
+	/**
+	 * Remove question snapshots from a quiz result before sending it to the client.
+	 *
+	 * The snapshot holds answers_config (with is_true = correct answer) and meta_data of each question.
+	 * It is only for storage and server-side rendering of the review (that respects quiz settings),
+	 * it must never be returned by REST/JWT APIs, because it discloses the answer key of the quiz.
+	 *
+	 * Handles keys 'questions', 'answered' and nested 'results' (shape returned by handle_finish()).
+	 *
+	 * @param array $result
+	 *
+	 * @return array
+	 * @since 4.5.1
+	 * @version 1.0.0
+	 */
+	public static function remove_questions_snapshot( array $result ): array {
+		foreach ( array( 'questions', 'answered' ) as $key ) {
+			if ( empty( $result[ $key ] ) || ! is_array( $result[ $key ] ) ) {
+				continue;
+			}
+
+			foreach ( $result[ $key ] as $question_id => $question_result ) {
+				if ( is_array( $question_result ) ) {
+					unset( $result[ $key ][ $question_id ]['questionSnapshot'] );
+				} elseif ( is_object( $question_result ) ) {
+					unset( $result[ $key ][ $question_id ]->questionSnapshot );
+				}
+			}
+		}
+
+		if ( ! empty( $result['results'] ) && is_array( $result['results'] ) ) {
+			$result['results'] = self::remove_questions_snapshot( $result['results'] );
+		}
+
+		return $result;
 	}
 
 	/**

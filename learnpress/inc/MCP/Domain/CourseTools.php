@@ -324,7 +324,11 @@ class CourseTools {
 		}
 
 		$sections = array();
-		foreach ( $course->get_section_items() as $section ) {
+		// Editors see items of all statuses; read-only callers get publish-only.
+		$sections_items = Permissions::can_edit_post( $course_id )
+			? $course->get_section_items_for_edit()
+			: $course->get_section_items();
+		foreach ( $sections_items as $section ) {
 			$items = array();
 			foreach ( $section->items as $item ) {
 				$items[] = array(
@@ -374,7 +378,10 @@ class CourseTools {
 			$meta[ CoursePostModel::META_KEY_DURATION ] = Sanitizer::text( $args['duration'] );
 		}
 		if ( array_key_exists( 'level', $args ) ) {
-			$meta[ CoursePostModel::META_KEY_LEVEL ] = Sanitizer::text( $args['level'] );
+			$level = sanitize_key( (string) $args['level'] );
+			if ( '' === $level || array_key_exists( $level, lp_course_level() ) ) {
+				$meta[ CoursePostModel::META_KEY_LEVEL ] = $level;
+			}
 		}
 		if ( array_key_exists( 'requirements', $args ) && is_array( $args['requirements'] ) ) {
 			$meta[ CoursePostModel::META_KEY_REQUIREMENTS ] = array_map( array( Sanitizer::class, 'text' ), $args['requirements'] );

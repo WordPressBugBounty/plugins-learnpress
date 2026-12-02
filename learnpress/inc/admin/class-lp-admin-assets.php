@@ -1,5 +1,6 @@
 <?php
 
+use LearnPress\Ajax\AddonsAjax;
 use LearnPress\Helpers\Config;
 use LearnPress\Helpers\Template;
 use LearnPress\Models\CourseModel;
@@ -58,10 +59,14 @@ class LP_Admin_Assets extends LP_Abstract_Assets {
 				'theme'                    => get_stylesheet(),
 				'lp_version'               => LP()->version,
 				'lp_rest_url'              => get_rest_url(),
-				'lp_rest_load_ajax'        => get_rest_url( null, 'lp/v1/load_content_via_ajax/' ), // @deprecated 4.3.0
+				//'lp_rest_load_ajax'        => get_rest_url( null, 'lp/v1/load_content_via_ajax/' ), // @deprecated 4.3.0
 				'lpAjaxUrl'                => LP_Settings::url_handle_lp_ajax(),
 				'ajaxUrl'                  => admin_url( 'admin-ajax.php' ),
 				'nonce'                    => wp_create_nonce( 'wp_rest' ),
+				// Only on LearnPress Add-ons page.
+				'nonce_addon_action'       => $screen && 'learnpress_page_learn-press-addons' === $screen->id
+					&& current_user_can( 'activate_plugins' )
+					? wp_create_nonce( AddonsAjax::NONCE_ACTION ) : '',
 				'courses_url'              => learn_press_get_page_link( 'courses' ),
 				'urlParams'                => lp_archive_skeleton_get_args(),
 				'i18n'                     => array(
@@ -353,7 +358,7 @@ class LP_Admin_Assets extends LP_Abstract_Assets {
 				),
 				'lp-admin'            => $lp_admin_js,
 				'lp-admin-mcp-api-keys' => new LP_Asset_Key(
-					$this->url( 'js/dist/admin/mcp-api-keys.js' ),
+					$this->url( 'js/dist/admin/mcp-api-keys' . self::$_min_assets . '.js' ),
 					[ 'lp-load-ajax' ],
 					[ 'learnpress_page_learn-press-settings' ],
 					0,
@@ -362,7 +367,7 @@ class LP_Admin_Assets extends LP_Abstract_Assets {
 					array( 'strategy' => 'defer' )
 				),
 				'lp-admin-webhooks'     => new LP_Asset_Key(
-					$this->url( 'js/dist/admin/webhooks.js' ),
+					$this->url( 'js/dist/admin/webhooks' . self::$_min_assets . '.js' ),
 					[ 'lp-load-ajax', 'lp-admin' ],
 					[ 'learnpress_page_learn-press-settings' ],
 					0,

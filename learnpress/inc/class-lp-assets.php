@@ -116,7 +116,7 @@ class LP_Assets extends LP_Abstract_Assets {
 					0
 				),
 				'lp-ai-assistant'    => new LP_Asset_Key(
-					self::url( 'css/frontend/ai-assistant' . self::$_min_assets . '.css' ),
+					self::url( 'css/frontend/ai-assistant' . $is_rtl . self::$_min_assets . '.css' ),
 					array(),
 					array( LP_PAGE_SINGLE_COURSE_CURRICULUM ),
 					1
@@ -198,17 +198,6 @@ class LP_Assets extends LP_Abstract_Assets {
 				'default_avatar'    => get_avatar_url( get_current_user_id() ),
 			),
 			'lp-quiz'      => learn_press_single_quiz_args(),
-			// window.lpUserQuizSettings, strings same as UserQuizTemplate::html_questions_index().
-			'lp-user-quiz' => [
-				'i18n' => [
-					// JS puts these into HTML, so escape here.
-					'yes'                  => esc_html__( 'Yes', 'learnpress' ),
-					'cancel'               => esc_html__( 'Cancel', 'learnpress' ),
-					'error'                => esc_html__( 'Error', 'learnpress' ),
-					'prev'                 => esc_html__( 'Prev', 'learnpress' ),
-					'next'                 => esc_html__( 'Next', 'learnpress' ),
-				],
-			],
 		];
 
 		return apply_filters( 'learnpress/frontend/localize_script', $localize_script );
@@ -241,7 +230,7 @@ class LP_Assets extends LP_Abstract_Assets {
 				'courses_url'       => learn_press_get_page_link( 'courses' ),
 				'urlParams'         => lp_archive_skeleton_get_args(),
 				'lp_version'        => LearnPress::instance()->version,
-				'lp_rest_load_ajax' => get_rest_url( null, 'lp/v1/load_content_via_ajax/' ), // @deprecated 4.3.0
+				//'lp_rest_load_ajax' => get_rest_url( null, 'lp/v1/load_content_via_ajax/' ), // @deprecated 4.3.0
 				'ajaxUrl'           => admin_url( 'admin-ajax.php' ),
 				'lpAjaxUrl'         => LP_Settings::url_handle_lp_ajax(),
 				'coverImageRatio'   => $aspectRatio,
@@ -399,20 +388,14 @@ class LP_Assets extends LP_Abstract_Assets {
 					'',
 					[ 'strategy' => 'defer' ]
 				),
-				'lp-single-course'          => new LP_Asset_Key(
-					self::url( 'js/dist/frontend/single-course' . self::$_min_assets . '.js' ),
-					array_merge(
-						$wp_js,
-						array(
-							'lp-global',
-							'lp-utils',
-						)
-					),
+				'lp-single-course'       => new LP_Asset_Key(
+					self::url( 'dist/js/frontend/single-course' . self::$_min_assets . '.js' ),
+					array( 'lp-load-ajax' ),
 					array( LP_PAGE_SINGLE_COURSE ),
 					0,
-					0,
+					1,
 					'',
-					[ 'strategy' => 'defer' ]
+					[ 'strategy' => 'async' ]
 				),
 				/*'lp-courses'           => new LP_Asset_Key(
 					self::url( 'js/dist/frontend/courses' . self::$_min_assets . '.js' ),
@@ -585,14 +568,15 @@ class LP_Assets extends LP_Abstract_Assets {
 	 */
 	public function load_styles_on_head() {
 		$max_width         = esc_html( LP_Settings::get_option( 'width_container', '1290px' ) );
-		$padding_container = apply_filters( 'learn-press/container-padding-width', '1rem' );
+		$padding_container = esc_html( (string) apply_filters( 'learn-press/container-padding-width', '1rem' ) );
 		$primary_color     = esc_html( LP_Settings::get_option( 'primary_color' ) );
 		$secondary_color   = esc_html( LP_Settings::get_option( 'secondary_color' ) );
 		?>
 		<style id="learn-press-custom-css">
 			:root {
 				--lp-container-max-width: <?php echo $max_width; ?>;
-				--lp-cotainer-padding: <?php echo $padding_container; ?>;
+				--lp-container-padding: <?php echo $padding_container; ?>;
+				--lp-cotainer-padding: var(--lp-container-padding);
 				--lp-primary-color: <?php echo ! empty( $primary_color ) ? $primary_color : '#ffb606'; ?>;
 				--lp-secondary-color: <?php echo ! empty( $secondary_color ) ? $secondary_color : '#442e66'; ?>;
 			}

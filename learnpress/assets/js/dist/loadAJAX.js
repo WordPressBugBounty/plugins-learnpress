@@ -562,47 +562,23 @@ const fullScreenView = () => {
 /******/ 	
 /************************************************************************/
 /******/ 	/* webpack/runtime/define property getters */
-/******/ 	(() => {
-/******/ 		// define getter/value functions for harmony exports
-/******/ 		__webpack_require__.d = (exports, definition) => {
-/******/ 			if(Array.isArray(definition)) {
-/******/ 				var i = 0;
-/******/ 				while(i < definition.length) {
-/******/ 					var key = definition[i++];
-/******/ 					var binding = definition[i++];
-/******/ 					if(!__webpack_require__.o(exports, key)) {
-/******/ 						if(binding === 0) {
-/******/ 							Object.defineProperty(exports, key, { enumerable: true, value: definition[i++] });
-/******/ 						} else {
-/******/ 							Object.defineProperty(exports, key, { enumerable: true, get: binding });
-/******/ 						}
-/******/ 					} else if(binding === 0) { i++; }
-/******/ 				}
-/******/ 			} else {
-/******/ 				for(var key in definition) {
-/******/ 					if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
-/******/ 						Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
-/******/ 					}
-/******/ 				}
+/******/ 	// define getter/value functions for harmony exports
+/******/ 	__webpack_require__.d = (exports, definition) => {
+/******/ 		for(var key in definition) {
+/******/ 			if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 				Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
 /******/ 			}
-/******/ 		};
-/******/ 	})();
+/******/ 		}
+/******/ 	};
 /******/ 	
 /******/ 	/* webpack/runtime/hasOwnProperty shorthand */
-/******/ 	(() => {
-/******/ 		__webpack_require__.o = (obj, prop) => (Object.hasOwn(obj, prop))
-/******/ 	})();
+/******/ 	__webpack_require__.o = (obj, prop) => (Object.hasOwn(obj, prop));
 /******/ 	
 /******/ 	/* webpack/runtime/make namespace object */
-/******/ 	(() => {
-/******/ 		// define __esModule on exports
-/******/ 		__webpack_require__.r = (exports) => {
-/******/ 			if(Symbol.toStringTag) {
-/******/ 				Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
-/******/ 			}
-/******/ 			Object.defineProperty(exports, '__esModule', { value: true });
-/******/ 		};
-/******/ 	})();
+/******/ 	// define __esModule on exports
+/******/ 	__webpack_require__.r = (exports) => {
+/******/ 		Object.defineProperties(exports, { [Symbol.toStringTag]: { value: 'Module' }, __esModule: { value: true } });
+/******/ 	};
 /******/ 	
 /************************************************************************/
 let __webpack_exports__ = {};
@@ -620,7 +596,7 @@ __webpack_require__.r(__webpack_exports__);
  * Load all you need via AJAX
  *
  * @since 4.2.5.7
- * @version 1.1.2
+ * @version 1.1.3
  */
 
 
@@ -790,6 +766,8 @@ const lpAJAX = () => {
           const dataSend = {
             ...dataObj
           };
+          // Security: markup (ex: post content) must not choose server action, only allow 'load_content_via_ajax'.
+          dataSend.action = 'load_content_via_ajax';
           const elLoadingFirst = element.querySelector('.loading-first');
           const callBack = {
             success: response => {
@@ -844,6 +822,8 @@ const lpAJAX = () => {
       const dataSend = {
         ...dataObj
       };
+      // Security: markup (ex: post content) must not choose server action, only allow 'load_content_via_ajax'.
+      dataSend.action = 'load_content_via_ajax';
       if (!dataSend.args.hasOwnProperty('paged')) {
         dataSend.args.paged = 1;
       }
@@ -899,7 +879,10 @@ const lpAJAX = () => {
       window.lpAJAXG.fetchAJAX(dataSend, callBack);
     },
     getDataSetCurrent: elLPTarget => {
-      return JSON.parse(elLPTarget.dataset.send);
+      const dataSend = JSON.parse(elLPTarget.dataset.send);
+      // Security: markup (ex: post content) must not choose server action.
+      delete dataSend.action;
+      return dataSend;
     },
     setDataSetCurrent: (elLPTarget, dataSend) => {
       return elLPTarget.dataset.send = JSON.stringify(dataSend);

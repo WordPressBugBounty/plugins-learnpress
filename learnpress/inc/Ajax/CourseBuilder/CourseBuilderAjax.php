@@ -40,6 +40,38 @@ use Throwable;
 
 class CourseBuilderAjax extends AbstractAjax {
 	/**
+	 * Methods allowed to call via 'lp-load-ajax'.
+	 *
+	 * @var string[]
+	 */
+	protected static $actions = [
+		'save_courses',
+		'save_course_settings',
+		'duplicate_course',
+		'move_trash_course',
+		'add_course_category',
+		'add_course_tag',
+		'duplicate_lesson',
+		'builder_update_lesson',
+		'move_trash_lesson',
+		'builder_update_quiz',
+		'duplicate_quiz',
+		'move_trash_quiz',
+		'duplicate_question',
+		'builder_update_question',
+		'move_trash_question',
+		'save_global_settings',
+	];
+
+	/**
+	 * Nonce required for all actions of class, see AbstractAjax::$action_nonce.
+	 * Printed on wrapper of Course Builder page (CourseBuilderTemplate::layout).
+	 *
+	 * @var string
+	 */
+	protected static $action_nonce = 'lp_course_builder_nonce';
+
+	/**
 	 * Check permissions and validate parameters.
 	 *
 	 * @throws Exception
@@ -623,16 +655,41 @@ class CourseBuilderAjax extends AbstractAjax {
 			}
 		}
 
+		// Level must be one of the registered levels.
+		if ( isset( $data['_lp_level'] ) ) {
+			$level = sanitize_key( (string) $data['_lp_level'] );
+			if ( '' === $level || array_key_exists( $level, lp_course_level() ) ) {
+				$courseModel->meta_data->{CoursePostModel::META_KEY_LEVEL} = $level;
+			}
+		}
+
 		$simple_fields = [
 			'_lp_course_repurchase_option' => CoursePostModel::META_KEY_COURSE_REPURCHASE_OPTION,
-			'_lp_level'                    => CoursePostModel::META_KEY_LEVEL,
 			'_lp_featured_review'          => CoursePostModel::META_KEY_FEATURED_REVIEW,
-			'_lp_external_link_buy_course' => CoursePostModel::META_KEY_EXTERNAL_LINK_BY_COURSE,
 		];
+
+		// External link must be a valid URL; never persist serialized payloads (PHP Object Injection).
+		if ( isset( $data['_lp_external_link_buy_course'] ) ) {
+			$external_link = trim( (string) $data['_lp_external_link_buy_course'] );
+			if ( '' === $external_link ) {
+				$courseModel->meta_data->{CoursePostModel::META_KEY_EXTERNAL_LINK_BY_COURSE} = '';
+			} elseif ( ! is_serialized( $external_link ) ) {
+				$external_link = esc_url_raw( $external_link, [ 'http', 'https' ] );
+				if ( '' !== $external_link ) {
+					$courseModel->meta_data->{CoursePostModel::META_KEY_EXTERNAL_LINK_BY_COURSE} = $external_link;
+				}
+			}
+		}
 
 		foreach ( $simple_fields as $key => $meta_key ) {
 			if ( isset( $data[ $key ] ) ) {
-				$courseModel->meta_data->{$meta_key} = sanitize_text_field( $data[ $key ] );
+				$value = sanitize_text_field( (string) $data[ $key ] );
+				// Never persist PHP-serialized payloads (PHP Object Injection).
+				if ( is_serialized( $value ) ) {
+					continue;
+				}
+
+				$courseModel->meta_data->{$meta_key} = $value;
 			}
 		}
 
@@ -1234,11 +1291,7 @@ class CourseBuilderAjax extends AbstractAjax {
 				}*/
 
 				if ( $course_id ) {
-					$courseModelCache = CourseModel::find( $course_id, true );
-					if ( $courseModelCache ) {
-						$courseModelCache->sections_items = null;
-						$courseModelCache->save();
-					}
+					$this->clean_course_curriculum_cache( (int) $course_id );
 				}
 
 				$response->message = __( 'Update lesson successfully', 'learnpress' );
@@ -1246,11 +1299,6 @@ class CourseBuilderAjax extends AbstractAjax {
 
 			if ( $settings ) {
 				$this->save_lesson_settings_to_model( $lesson_model, $data );
-			}
-
-			// Remove lesson from curriculum if status is not public
-			if ( ! empty( $target_status ) && $target_status !== 'publish' ) {
-				$this->remove_course_item_from_curriculum( $lesson_id, $course_id );
 			}
 
 			$response->status              = 'success';
@@ -1285,10 +1333,11 @@ class CourseBuilderAjax extends AbstractAjax {
 				if ( $course_id ) {
 					$courseModelForHtml = CourseModel::find( $course_id, true );
 					if ( $courseModelForHtml && $lesson_model_for_html ) {
-						$item            = new stdClass();
-						$item->item_id   = $lesson_id;
-						$item->title     = $lesson_model_for_html->post_title;
-						$item->item_type = LP_LESSON_CPT;
+						$item              = new stdClass();
+						$item->item_id     = $lesson_id;
+						$item->title       = $lesson_model_for_html->post_title;
+						$item->item_type   = LP_LESSON_CPT;
+						$item->post_status = $lesson_model_for_html->post_status;
 						AdminEditCurriculumTemplate::instance()->context_data = [ 'is_course_builder' => true ];
 						$response->data->section_item_html                    = AdminEditCurriculumTemplate::instance()->html_section_item( $courseModelForHtml, $item );
 					}
@@ -1395,8 +1444,10 @@ class CourseBuilderAjax extends AbstractAjax {
 				$saved_lesson_status = $status;
 			}
 
-			if ( $saved_lesson_status !== 'publish' ) {
+			if ( 'delete' === $status ) {
 				$this->remove_course_item_from_curriculum( $lesson_id, $course_id );
+			} elseif ( $course_id > 0 ) {
+				$this->clean_course_curriculum_cache( $course_id );
 			}
 
 			$response->data->status              = $saved_lesson_status;
@@ -1613,11 +1664,7 @@ class CourseBuilderAjax extends AbstractAjax {
 				$quiz_model->save();
 
 				if ( $course_id ) {
-					$courseModelCache = CourseModel::find( $course_id, true );
-					if ( $courseModelCache ) {
-						$courseModelCache->sections_items = null;
-						$courseModelCache->save();
-					}
+					$this->clean_course_curriculum_cache( (int) $course_id );
 				}
 
 				$response->message = __( 'Update quiz successfully', 'learnpress' );
@@ -1625,11 +1672,6 @@ class CourseBuilderAjax extends AbstractAjax {
 
 			if ( $settings ) {
 				$this->save_quiz_settings_to_model( $quiz_model, $data );
-			}
-
-			// Remove quiz from curriculum if status is not public
-			if ( $target_status !== 'publish' ) {
-				$this->remove_course_item_from_curriculum( $quiz_id, $course_id );
 			}
 
 			$response->status             = 'success';
@@ -1667,10 +1709,11 @@ class CourseBuilderAjax extends AbstractAjax {
 				if ( $course_id ) {
 					$courseModelForHtml = CourseModel::find( $course_id, true );
 					if ( $courseModelForHtml && $quiz_model_for_html ) {
-						$item            = new stdClass();
-						$item->item_id   = $quiz_id;
-						$item->title     = $quiz_model_for_html->post_title;
-						$item->item_type = LP_QUIZ_CPT;
+						$item              = new stdClass();
+						$item->item_id     = $quiz_id;
+						$item->title       = $quiz_model_for_html->post_title;
+						$item->item_type   = LP_QUIZ_CPT;
+						$item->post_status = $quiz_model_for_html->post_status;
 						AdminEditCurriculumTemplate::instance()->context_data = [ 'is_course_builder' => true ];
 						$response->data->section_item_html                    = AdminEditCurriculumTemplate::instance()->html_section_item( $courseModelForHtml, $item );
 					}
@@ -1816,8 +1859,10 @@ class CourseBuilderAjax extends AbstractAjax {
 				$saved_quiz_status = $status;
 			}
 
-			if ( $saved_quiz_status !== 'publish' ) {
+			if ( 'delete' === $status ) {
 				$this->remove_course_item_from_curriculum( $quiz_id, $course_id );
+			} elseif ( $course_id > 0 ) {
+				$this->clean_course_curriculum_cache( $course_id );
 			}
 
 			$response->data->status              = $saved_quiz_status;
@@ -2159,8 +2204,10 @@ class CourseBuilderAjax extends AbstractAjax {
 				return;
 			}
 
-			$courseModel->sections_items = null;
-			$courseModel->total_items    = null;
+			$courseModel->sections_items      = null;
+			$courseModel->sections_items_edit = null;
+			$courseModel->total_items         = null;
+			$courseModel->first_item_id       = null;
 			$courseModel->save( true );
 		} catch ( Throwable $e ) {
 			error_log( __METHOD__ . ': ' . $e->getMessage() );

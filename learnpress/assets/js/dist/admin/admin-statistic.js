@@ -9004,7 +9004,7 @@ function index_esm(input) {
   return new Color(input);
 }
 
-
+;
 
 
 /***/ },
@@ -9118,7 +9118,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   Scale: () => (/* binding */ Scale),
 /* harmony export */   ScatterController: () => (/* binding */ ScatterController),
 /* harmony export */   SubTitle: () => (/* binding */ plugin_subtitle),
-/* harmony export */   Ticks: () => (/* reexport safe */ _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aM),
+/* harmony export */   Ticks: () => (/* reexport safe */ _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aM),
 /* harmony export */   TimeScale: () => (/* binding */ TimeScale),
 /* harmony export */   TimeSeriesScale: () => (/* binding */ TimeSeriesScale),
 /* harmony export */   Title: () => (/* binding */ plugin_title),
@@ -9127,7 +9127,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   _detectPlatform: () => (/* binding */ _detectPlatform),
 /* harmony export */   animator: () => (/* binding */ animator),
 /* harmony export */   controllers: () => (/* binding */ controllers),
-/* harmony export */   defaults: () => (/* reexport safe */ _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.d),
+/* harmony export */   defaults: () => (/* reexport safe */ _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.d),
 /* harmony export */   elements: () => (/* binding */ elements),
 /* harmony export */   layouts: () => (/* binding */ layouts),
 /* harmony export */   plugins: () => (/* binding */ plugins),
@@ -9135,11 +9135,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   registry: () => (/* binding */ registry),
 /* harmony export */   scales: () => (/* binding */ scales)
 /* harmony export */ });
-/* harmony import */ var _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./chunks/helpers.dataset.js */ "./node_modules/chart.js/dist/chunks/helpers.dataset.js");
+/* harmony import */ var _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./chunks/index.js */ "./node_modules/chart.js/dist/chunks/index.js");
 /*!
- * Chart.js v4.5.1
+ * Chart.js v4.6.1
  * https://www.chartjs.org
- * (c) 2025 Chart.js Contributors
+ * (c) 2026 Chart.js Contributors
  * Released under the MIT License
  */
 
@@ -9167,7 +9167,7 @@ class Animator {
             return;
         }
         this._running = true;
-        this._request = _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.r.call(window, ()=>{
+        this._request = _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.r.call(window, ()=>{
             this._update();
             this._request = null;
             if (this._running) {
@@ -9288,8 +9288,8 @@ const interpolators = {
         return factor > 0.5 ? to : from;
     },
  color (from, to, factor) {
-        const c0 = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.c)(from || transparent);
-        const c1 = c0.valid && (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.c)(to || transparent);
+        const c0 = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.c)(from || transparent);
+        const c1 = c0.valid && (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.c)(to || transparent);
         return c1 && c1.valid ? c1.mix(c0, factor).hexString() : to;
     },
     number (from, to, factor) {
@@ -9299,20 +9299,20 @@ const interpolators = {
 class Animation {
     constructor(cfg, target, prop, to){
         const currentValue = target[prop];
-        to = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a)([
+        to = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a)([
             cfg.to,
             to,
             currentValue,
             cfg.from
         ]);
-        const from = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a)([
+        const from = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a)([
             cfg.from,
             currentValue,
             to
         ]);
         this._active = true;
         this._fn = cfg.fn || interpolators[cfg.type || typeof from];
-        this._easing = _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.e[cfg.easing] || _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.e.linear;
+        this._easing = _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.e[cfg.easing] || _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.e.linear;
         this._start = Math.floor(Date.now() + (cfg.delay || 0));
         this._duration = this._total = Math.floor(cfg.duration);
         this._loop = !!cfg.loop;
@@ -9335,13 +9335,13 @@ class Animation {
             this._duration = Math.floor(Math.max(remain, cfg.duration));
             this._total += elapsed;
             this._loop = !!cfg.loop;
-            this._to = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a)([
+            this._to = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a)([
                 cfg.to,
                 to,
                 currentValue,
                 cfg.from
             ]);
-            this._from = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a)([
+            this._from = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a)([
                 cfg.from,
                 currentValue,
                 to
@@ -9403,21 +9403,21 @@ class Animations {
         this.configure(config);
     }
     configure(config) {
-        if (!(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.i)(config)) {
+        if (!(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.i)(config)) {
             return;
         }
-        const animationOptions = Object.keys(_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.d.animation);
+        const animationOptions = Object.keys(_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.d.animation);
         const animatedProps = this._properties;
         Object.getOwnPropertyNames(config).forEach((key)=>{
             const cfg = config[key];
-            if (!(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.i)(cfg)) {
+            if (!(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.i)(cfg)) {
                 return;
             }
             const resolved = {};
             for (const option of animationOptions){
                 resolved[option] = cfg[option];
             }
-            ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.b)(cfg.properties) && cfg.properties || [
+            ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.b)(cfg.properties) && cfg.properties || [
                 key
             ]).forEach((prop)=>{
                 if (prop === key || !animatedProps.has(prop)) {
@@ -9543,7 +9543,7 @@ function defaultClip(xScale, yScale, allowedOverflow) {
 }
 function toClip(value) {
     let t, r, b, l;
-    if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.i)(value)) {
+    if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.i)(value)) {
         t = value.top;
         r = value.right;
         b = value.bottom;
@@ -9586,7 +9586,7 @@ function applyStack(stack, value, dsIndex, options = {}) {
             break;
         }
         otherValue = stack.values[datasetIndex];
-        if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.g)(otherValue) && (singleMode || value === 0 || (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.s)(value) === (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.s)(otherValue))) {
+        if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.g)(otherValue) && (singleMode || value === 0 || (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.s)(value) === (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.s)(otherValue))) {
             value += otherValue;
         }
     }
@@ -9664,7 +9664,7 @@ function getFirstScaleId(chart, axis) {
     return Object.keys(scales).filter((key)=>scales[key].axis === axis).shift();
 }
 function createDatasetContext(parent, index) {
-    return (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.j)(parent, {
+    return (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.j)(parent, {
         active: false,
         dataset: undefined,
         datasetIndex: index,
@@ -9674,7 +9674,7 @@ function createDatasetContext(parent, index) {
     });
 }
 function createDataContext(parent, index, element) {
-    return (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.j)(parent, {
+    return (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.j)(parent, {
         active: false,
         dataIndex: index,
         parsed: undefined,
@@ -9695,7 +9695,7 @@ function clearStacks(meta, items) {
     for (const parsed of items){
         const stacks = parsed._stacks;
         if (!stacks || stacks[axis] === undefined || stacks[axis][datasetIndex] === undefined) {
-            return;
+            continue;
         }
         delete stacks[axis][datasetIndex];
         if (stacks[axis]._visualValues !== undefined && stacks[axis]._visualValues[datasetIndex] !== undefined) {
@@ -9756,9 +9756,9 @@ class DatasetController {
         const meta = this._cachedMeta;
         const dataset = this.getDataset();
         const chooseId = (axis, x, y, r)=>axis === 'x' ? x : axis === 'r' ? r : y;
-        const xid = meta.xAxisID = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(dataset.xAxisID, getFirstScaleId(chart, 'x'));
-        const yid = meta.yAxisID = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(dataset.yAxisID, getFirstScaleId(chart, 'y'));
-        const rid = meta.rAxisID = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(dataset.rAxisID, getFirstScaleId(chart, 'r'));
+        const xid = meta.xAxisID = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(dataset.xAxisID, getFirstScaleId(chart, 'x'));
+        const yid = meta.yAxisID = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(dataset.yAxisID, getFirstScaleId(chart, 'y'));
+        const rid = meta.rAxisID = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(dataset.rAxisID, getFirstScaleId(chart, 'r'));
         const indexAxis = meta.indexAxis;
         const iid = meta.iAxisID = chooseId(indexAxis, xid, yid, rid);
         const vid = meta.vAxisID = chooseId(indexAxis, yid, xid, rid);
@@ -9787,7 +9787,7 @@ class DatasetController {
  _destroy() {
         const meta = this._cachedMeta;
         if (this._data) {
-            (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.u)(this._data, this);
+            (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.u)(this._data, this);
         }
         if (meta._stacked) {
             clearStacks(meta);
@@ -9797,18 +9797,18 @@ class DatasetController {
         const dataset = this.getDataset();
         const data = dataset.data || (dataset.data = []);
         const _data = this._data;
-        if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.i)(data)) {
+        if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.i)(data)) {
             const meta = this._cachedMeta;
             this._data = convertObjectDataToArray(data, meta);
         } else if (_data !== data) {
             if (_data) {
-                (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.u)(_data, this);
+                (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.u)(_data, this);
                 const meta = this._cachedMeta;
                 clearStacks(meta);
                 meta._parsed = [];
             }
             if (data && Object.isExtensible(data)) {
-                (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.l)(data, this);
+                (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.l)(data, this);
             }
             this._syncList = [];
             this._data = data;
@@ -9859,9 +9859,9 @@ class DatasetController {
             meta._sorted = true;
             parsed = data;
         } else {
-            if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.b)(data[start])) {
+            if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.b)(data[start])) {
                 parsed = this.parseArrayData(meta, data, start, count);
-            } else if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.i)(data[start])) {
+            } else if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.i)(data[start])) {
                 parsed = this.parseObjectData(meta, data, start, count);
             } else {
                 parsed = this.parsePrimitiveData(meta, data, start, count);
@@ -9922,8 +9922,8 @@ class DatasetController {
             index = i + start;
             item = data[index];
             parsed[i] = {
-                x: xScale.parse((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.f)(item, xAxisKey), index),
-                y: yScale.parse((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.f)(item, yAxisKey), index)
+                x: xScale.parse((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.f)(item, xAxisKey), index),
+                y: yScale.parse((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.f)(item, yAxisKey), index)
             };
         }
         return parsed;
@@ -9973,7 +9973,7 @@ class DatasetController {
         function _skip() {
             parsed = _parsed[i];
             const otherValue = parsed[otherScale.axis];
-            return !(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.g)(parsed[scale.axis]) || otherMin > otherValue || otherMax < otherValue;
+            return !(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.g)(parsed[scale.axis]) || otherMin > otherValue || otherMax < otherValue;
         }
         for(i = 0; i < ilen; ++i){
             if (_skip()) {
@@ -10001,7 +10001,7 @@ class DatasetController {
         let i, ilen, value;
         for(i = 0, ilen = parsed.length; i < ilen; ++i){
             value = parsed[i][scale.axis];
-            if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.g)(value)) {
+            if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.g)(value)) {
                 values.push(value);
             }
         }
@@ -10023,7 +10023,7 @@ class DatasetController {
  _update(mode) {
         const meta = this._cachedMeta;
         this.update(mode || 'default');
-        meta._clip = toClip((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(this.options.clip, defaultClip(meta.xScale, meta.yScale, this.getMaxOverflow())));
+        meta._clip = toClip((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(this.options.clip, defaultClip(meta.xScale, meta.yScale, this.getMaxOverflow())));
     }
  update(mode) {}
     draw() {
@@ -10088,7 +10088,7 @@ class DatasetController {
         const cache = this._cachedDataOpts;
         const cacheKey = elementType + '-' + mode;
         const cached = cache[cacheKey];
-        const sharing = this.enableOptionSharing && (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.h)(index);
+        const sharing = this.enableOptionSharing && (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.h)(index);
         if (cached) {
             return cloneIfNotShared(cached, sharing);
         }
@@ -10104,7 +10104,7 @@ class DatasetController {
             ''
         ];
         const scopes = config.getOptionScopes(this.getDataset(), scopeKeys);
-        const names = Object.keys(_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.d.elements[elementType]);
+        const names = Object.keys(_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.d.elements[elementType]);
         const context = ()=>this.getContext(index, active, mode);
         const values = config.resolveNamedOptions(scopes, names, context, prefixes);
         if (values.$shared) {
@@ -10311,7 +10311,7 @@ function getAllScaleValues(scale, type) {
         for(let i = 0, ilen = visibleMetas.length; i < ilen; i++){
             values = values.concat(visibleMetas[i].controller.getAllParsedValues(scale));
         }
-        scale._cache.$bar = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__._)(values.sort((a, b)=>a - b));
+        scale._cache.$bar = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__._)(values.sort((a, b)=>a - b));
     }
     return scale._cache.$bar;
 }
@@ -10324,7 +10324,7 @@ function getAllScaleValues(scale, type) {
         if (curr === 32767 || curr === -32768) {
             return;
         }
-        if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.h)(prev)) {
+        if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.h)(prev)) {
             min = Math.min(min, Math.abs(curr - prev) || min);
         }
         prev = curr;
@@ -10343,7 +10343,7 @@ function getAllScaleValues(scale, type) {
  function computeFitCategoryTraits(index, ruler, options, stackCount) {
     const thickness = options.barThickness;
     let size, ratio;
-    if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.k)(thickness)) {
+    if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.k)(thickness)) {
         size = ruler.min * options.categoryPercentage;
         ratio = options.barPercentage;
     } else {
@@ -10398,7 +10398,7 @@ function parseFloatBar(entry, item, vScale, i) {
     };
 }
 function parseValue(entry, item, vScale, i) {
-    if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.b)(entry)) {
+    if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.b)(entry)) {
         parseFloatBar(entry, item, vScale, i);
     } else {
         item[vScale.axis] = vScale.parse(entry, i);
@@ -10425,7 +10425,7 @@ function isFloatBar(custom) {
 }
 function barSign(size, vScale, actualBase) {
     if (size !== 0) {
-        return (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.s)(size);
+        return (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.s)(size);
     }
     return (vScale.isHorizontal() ? 1 : -1) * (vScale.min >= actualBase ? 1 : -1);
 }
@@ -10556,8 +10556,8 @@ class BarController extends DatasetController {
         for(i = start, ilen = start + count; i < ilen; ++i){
             obj = data[i];
             item = {};
-            item[iScale.axis] = iScale.parse((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.f)(obj, iAxisKey), i);
-            parsed.push(parseValue((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.f)(obj, vAxisKey), item, vScale, i));
+            item[iScale.axis] = iScale.parse((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.f)(obj, iAxisKey), i);
+            parsed.push(parseValue((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.f)(obj, vAxisKey), item, vScale, i));
         }
         return parsed;
     }
@@ -10602,7 +10602,7 @@ class BarController extends DatasetController {
         const { sharedOptions , includeOptions  } = this._getSharedOptions(start, mode);
         for(let i = start; i < start + count; i++){
             const parsed = this.getParsed(i);
-            const vpixels = reset || (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.k)(parsed[vScale.axis]) ? {
+            const vpixels = reset || (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.k)(parsed[vScale.axis]) ? {
                 base,
                 head: base
             } : this._calculateBarValuePixels(i);
@@ -10636,7 +10636,7 @@ class BarController extends DatasetController {
         const skipNull = (meta)=>{
             const parsed = meta._parsed.find((item)=>item[iScale.axis] === iScaleValue);
             const val = parsed && parsed[meta.vScale.axis];
-            if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.k)(val) || isNaN(val)) {
+            if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.k)(val) || isNaN(val)) {
                 return true;
             }
         };
@@ -10671,7 +10671,7 @@ class BarController extends DatasetController {
         const axis = {};
         const firstScaleAxisId = this.getFirstScaleIdForIndexAxis();
         for (const dataset of this.chart.data.datasets){
-            axis[(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(this.chart.options.indexAxis === 'x' ? dataset.xAxisID : dataset.yAxisID, firstScaleAxisId)] = true;
+            axis[(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(this.chart.options.indexAxis === 'x' ? dataset.xAxisID : dataset.yAxisID, firstScaleAxisId)] = true;
         }
         return Object.keys(axis);
     }
@@ -10719,12 +10719,12 @@ class BarController extends DatasetController {
         if (floating) {
             value = custom.barStart;
             length = custom.barEnd - custom.barStart;
-            if (value !== 0 && (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.s)(value) !== (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.s)(custom.barEnd)) {
+            if (value !== 0 && (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.s)(value) !== (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.s)(custom.barEnd)) {
                 start = 0;
             }
             start += value;
         }
-        const startValue = !(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.k)(baseValue) && !floating ? baseValue : start;
+        const startValue = !(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.k)(baseValue) && !floating ? baseValue : start;
         let base = vScale.getPixelForValue(startValue);
         if (this.chart.getDataVisibility(index)) {
             head = vScale.getPixelForValue(start + length);
@@ -10748,7 +10748,7 @@ class BarController extends DatasetController {
             }
         }
         if (base === vScale.getPixelForValue(actualBase)) {
-            const halfGrid = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.s)(size) * vScale.getLineWidthForValue(actualBase) / 2;
+            const halfGrid = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.s)(size) * vScale.getLineWidthForValue(actualBase) / 2;
             base += halfGrid;
             size -= halfGrid;
         }
@@ -10763,14 +10763,14 @@ class BarController extends DatasetController {
         const scale = ruler.scale;
         const options = this.options;
         const skipNull = options.skipNull;
-        const maxBarThickness = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(options.maxBarThickness, Infinity);
+        const maxBarThickness = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(options.maxBarThickness, Infinity);
         let center, size;
         const axisCount = this._getAxisCount();
         if (ruler.grouped) {
             const stackCount = skipNull ? this._getStackCount(index) : ruler.stackCount;
             const range = options.barThickness === 'flex' ? computeFlexCategoryTraits(index, ruler, options, stackCount * axisCount) : computeFitCategoryTraits(index, ruler, options, stackCount * axisCount);
             const axisID = this.chart.options.indexAxis === 'x' ? this.getDataset().xAxisID : this.getDataset().yAxisID;
-            const axisNumber = this._getAxis().indexOf((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(axisID, this.getFirstScaleIdForIndexAxis()));
+            const axisNumber = this._getAxis().indexOf((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(axisID, this.getFirstScaleIdForIndexAxis()));
             const stackIndex = this._getStackIndex(this.index, this._cachedMeta.stack, skipNull ? index : undefined) + axisNumber;
             center = range.start + range.chunk * stackIndex + range.chunk / 2;
             size = Math.min(maxBarThickness, range.chunk * range.ratio);
@@ -10841,7 +10841,7 @@ class BubbleController extends DatasetController {
         const parsed = super.parseArrayData(meta, data, start, count);
         for(let i = 0; i < parsed.length; i++){
             const item = data[start + i];
-            parsed[i]._custom = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(item[2], this.resolveDataElementOptions(i + start).radius);
+            parsed[i]._custom = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(item[2], this.resolveDataElementOptions(i + start).radius);
         }
         return parsed;
     }
@@ -10849,7 +10849,7 @@ class BubbleController extends DatasetController {
         const parsed = super.parseObjectData(meta, data, start, count);
         for(let i = 0; i < parsed.length; i++){
             const item = data[start + i];
-            parsed[i]._custom = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(item && item.r && +item.r, this.resolveDataElementOptions(i + start).radius);
+            parsed[i]._custom = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(item && item.r && +item.r, this.resolveDataElementOptions(i + start).radius);
         }
         return parsed;
     }
@@ -10912,7 +10912,7 @@ class BubbleController extends DatasetController {
         if (mode !== 'active') {
             values.radius = 0;
         }
-        values.radius += (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(parsed && parsed._custom, radius);
+        values.radius += (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(parsed && parsed._custom, radius);
         return values;
     }
 }
@@ -10922,19 +10922,19 @@ function getRatioAndOffset(rotation, circumference, cutout) {
     let ratioY = 1;
     let offsetX = 0;
     let offsetY = 0;
-    if (circumference < _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.T) {
+    if (circumference < _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.T) {
         const startAngle = rotation;
         const endAngle = startAngle + circumference;
         const startX = Math.cos(startAngle);
         const startY = Math.sin(startAngle);
         const endX = Math.cos(endAngle);
         const endY = Math.sin(endAngle);
-        const calcMax = (angle, a, b)=>(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.p)(angle, startAngle, endAngle, true) ? 1 : Math.max(a, a * cutout, b, b * cutout);
-        const calcMin = (angle, a, b)=>(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.p)(angle, startAngle, endAngle, true) ? -1 : Math.min(a, a * cutout, b, b * cutout);
+        const calcMax = (angle, a, b)=>(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.p)(angle, startAngle, endAngle, true) ? 1 : Math.max(a, a * cutout, b, b * cutout);
+        const calcMin = (angle, a, b)=>(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.p)(angle, startAngle, endAngle, true) ? -1 : Math.min(a, a * cutout, b, b * cutout);
         const maxX = calcMax(0, startX, endX);
-        const maxY = calcMax(_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.H, startY, endY);
-        const minX = calcMin(_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.P, startX, endX);
-        const minY = calcMin(_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.P + _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.H, startY, endY);
+        const maxY = calcMax(_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.H, startY, endY);
+        const minX = calcMin(_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.P, startX, endX);
+        const minY = calcMin(_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.P + _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.H, startY, endY);
         ratioX = (maxX - minX) / 2;
         ratioY = (maxY - minY) / 2;
         offsetX = -(maxX + minX) / 2;
@@ -10978,11 +10978,12 @@ class DoughnutController extends DatasetController {
         circumference: 360,
         radius: '100%',
         spacing: 0,
+        spacingMode: 'angular',
         indexAxis: 'r'
     };
     static descriptors = {
-        _scriptable: (name)=>name !== 'spacing',
-        _indexable: (name)=>name !== 'spacing' && !name.startsWith('borderDash') && !name.startsWith('hoverBorderDash')
+        _scriptable: (name)=>name !== 'spacing' && name !== 'spacingMode',
+        _indexable: (name)=>name !== 'spacing' && name !== 'spacingMode' && !name.startsWith('borderDash') && !name.startsWith('hoverBorderDash')
     };
  static overrides = {
         aspectRatio: 1,
@@ -11039,9 +11040,9 @@ class DoughnutController extends DatasetController {
             meta._parsed = data;
         } else {
             let getter = (i)=>+data[i];
-            if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.i)(data[start])) {
+            if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.i)(data[start])) {
                 const { key ='value'  } = this._parsing;
-                getter = (i)=>+(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.f)(data[i], key);
+                getter = (i)=>+(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.f)(data[i], key);
             }
             let i, ilen;
             for(i = start, ilen = start + count; i < ilen; ++i){
@@ -11050,14 +11051,14 @@ class DoughnutController extends DatasetController {
         }
     }
  _getRotation() {
-        return (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.t)(this.options.rotation - 90);
+        return (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.t)(this.options.rotation - 90);
     }
  _getCircumference() {
-        return (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.t)(this.options.circumference);
+        return (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.t)(this.options.circumference);
     }
  _getRotationExtents() {
-        let min = _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.T;
-        let max = -_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.T;
+        let min = _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.T;
+        let max = -_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.T;
         for(let i = 0; i < this.chart.data.datasets.length; ++i){
             if (this.chart.isDatasetVisible(i) && this.chart.getDatasetMeta(i).type === this._type) {
                 const controller = this.chart.getDatasetMeta(i).controller;
@@ -11079,14 +11080,14 @@ class DoughnutController extends DatasetController {
         const arcs = meta.data;
         const spacing = this.getMaxBorderWidth() + this.getMaxOffset(arcs) + this.options.spacing;
         const maxSize = Math.max((Math.min(chartArea.width, chartArea.height) - spacing) / 2, 0);
-        const cutout = Math.min((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.m)(this.options.cutout, maxSize), 1);
+        const cutout = Math.min((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.m)(this.options.cutout, maxSize), 1);
         const chartWeight = this._getRingWeight(this.index);
         const { circumference , rotation  } = this._getRotationExtents();
         const { ratioX , ratioY , offsetX , offsetY  } = getRatioAndOffset(rotation, circumference, cutout);
         const maxWidth = (chartArea.width - spacing) / ratioX;
         const maxHeight = (chartArea.height - spacing) / ratioY;
         const maxRadius = Math.max(Math.min(maxWidth, maxHeight) / 2, 0);
-        const outerRadius = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.n)(this.options.radius, maxRadius);
+        const outerRadius = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.n)(this.options.radius, maxRadius);
         const innerRadius = Math.max(outerRadius * cutout, 0);
         const radiusLength = (outerRadius - innerRadius) / this._getVisibleDatasetWeightTotal();
         this.offsetX = offsetX * outerRadius;
@@ -11103,7 +11104,7 @@ class DoughnutController extends DatasetController {
         if (reset && opts.animation.animateRotate || !this.chart.getDataVisibility(i) || meta._parsed[i] === null || meta.data[i].hidden) {
             return 0;
         }
-        return this.calculateCircumference(meta._parsed[i] * circumference / _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.T);
+        return this.calculateCircumference(meta._parsed[i] * circumference / _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.T);
     }
     updateElements(arcs, start, count, mode) {
         const reset = mode === 'reset';
@@ -11157,7 +11158,7 @@ class DoughnutController extends DatasetController {
     calculateCircumference(value) {
         const total = this._cachedMeta.total;
         if (total > 0 && !isNaN(value)) {
-            return _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.T * (Math.abs(value) / total);
+            return _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.T * (Math.abs(value) / total);
         }
         return 0;
     }
@@ -11165,7 +11166,7 @@ class DoughnutController extends DatasetController {
         const meta = this._cachedMeta;
         const chart = this.chart;
         const labels = chart.data.labels || [];
-        const value = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.o)(meta._parsed[index], chart.options.locale);
+        const value = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.o)(meta._parsed[index], chart.options.locale);
         return {
             label: labels[index] || '',
             value
@@ -11214,7 +11215,7 @@ class DoughnutController extends DatasetController {
         return ringWeightOffset;
     }
  _getRingWeight(datasetIndex) {
-        return Math.max((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(this.chart.data.datasets[datasetIndex].weight, 1), 0);
+        return Math.max((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(this.chart.data.datasets[datasetIndex].weight, 1), 0);
     }
  _getVisibleDatasetWeightTotal() {
         return this._getRingWeightOffset(this.chart.data.datasets.length) || 1;
@@ -11248,10 +11249,10 @@ class LineController extends DatasetController {
         const meta = this._cachedMeta;
         const { dataset: line , data: points = [] , _dataset  } = meta;
         const animationsDisabled = this.chart._animationsDisabled;
-        let { start , count  } = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.q)(meta, points, animationsDisabled);
+        let { start , count  } = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.q)(meta, points, animationsDisabled);
         this._drawStart = start;
         this._drawCount = count;
-        if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.w)(meta)) {
+        if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.w)(meta)) {
             start = 0;
             count = points.length;
         }
@@ -11277,7 +11278,7 @@ class LineController extends DatasetController {
         const iAxis = iScale.axis;
         const vAxis = vScale.axis;
         const { spanGaps , segment  } = this.options;
-        const maxGapLength = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.x)(spanGaps) ? spanGaps : Number.POSITIVE_INFINITY;
+        const maxGapLength = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.x)(spanGaps) ? spanGaps : Number.POSITIVE_INFINITY;
         const directUpdate = this.chart._animationsDisabled || reset || mode === 'none';
         const end = start + count;
         const pointsCount = points.length;
@@ -11290,7 +11291,7 @@ class LineController extends DatasetController {
                 continue;
             }
             const parsed = this.getParsed(i);
-            const nullData = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.k)(parsed[vAxis]);
+            const nullData = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.k)(parsed[vAxis]);
             const iPixel = properties[iAxis] = iScale.getPixelForValue(parsed[iAxis], i);
             const vPixel = properties[vAxis] = reset || nullData ? vScale.getBasePixel() : vScale.getPixelForValue(_stacked ? this.applyStack(vScale, parsed, _stacked) : parsed[vAxis], i);
             properties.skip = isNaN(iPixel) || isNaN(vPixel) || nullData;
@@ -11349,7 +11350,9 @@ class PolarAreaController extends DatasetController {
             }
         },
         indexAxis: 'r',
-        startAngle: 0
+        startAngle: 0,
+        spacing: 0,
+        spacingMode: 'proportional'
     };
  static overrides = {
         aspectRatio: 1,
@@ -11410,14 +11413,14 @@ class PolarAreaController extends DatasetController {
         const meta = this._cachedMeta;
         const chart = this.chart;
         const labels = chart.data.labels || [];
-        const value = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.o)(meta._parsed[index].r, chart.options.locale);
+        const value = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.o)(meta._parsed[index].r, chart.options.locale);
         return {
             label: labels[index] || '',
             value
         };
     }
     parseObjectData(meta, data, start, count) {
-        return _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.y.bind(this)(meta, data, start, count);
+        return _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.y.bind(this)(meta, data, start, count);
     }
     update(mode) {
         const arcs = this._cachedMeta.data;
@@ -11462,7 +11465,7 @@ class PolarAreaController extends DatasetController {
         const scale = this._cachedMeta.rScale;
         const centerX = scale.xCenter;
         const centerY = scale.yCenter;
-        const datasetStartAngle = scale.getIndexAngle(0) - 0.5 * _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.P;
+        const datasetStartAngle = scale.getIndexAngle(0) - 0.5 * _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.P;
         let angle = datasetStartAngle;
         let i;
         const defaultAngle = 360 / this.countVisibleElements();
@@ -11492,6 +11495,12 @@ class PolarAreaController extends DatasetController {
                 endAngle,
                 options: this.resolveDataElementOptions(i, arc.active ? 'active' : mode)
             };
+            if (properties.options.spacing === 0) {
+                properties.options.spacing = this.options.spacing;
+            }
+            if (properties.options.spacingMode === 'angular') {
+                properties.options.spacingMode = this.options.spacingMode;
+            }
             this.updateElement(arc, i, properties, mode);
         }
     }
@@ -11506,7 +11515,7 @@ class PolarAreaController extends DatasetController {
         return count;
     }
  _computeAngle(index, mode, defaultAngle) {
-        return this.chart.getDataVisibility(index) ? (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.t)(this.resolveDataElementOptions(index, mode).angle || defaultAngle) : 0;
+        return this.chart.getDataVisibility(index) ? (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.t)(this.resolveDataElementOptions(index, mode).angle || defaultAngle) : 0;
     }
 }
 
@@ -11550,7 +11559,7 @@ class RadarController extends DatasetController {
         };
     }
     parseObjectData(meta, data, start, count) {
-        return _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.y.bind(this)(meta, data, start, count);
+        return _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.y.bind(this)(meta, data, start, count);
     }
     update(mode) {
         const meta = this._cachedMeta;
@@ -11630,10 +11639,10 @@ class ScatterController extends DatasetController {
         const meta = this._cachedMeta;
         const { data: points = []  } = meta;
         const animationsDisabled = this.chart._animationsDisabled;
-        let { start , count  } = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.q)(meta, points, animationsDisabled);
+        let { start , count  } = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.q)(meta, points, animationsDisabled);
         this._drawStart = start;
         this._drawCount = count;
-        if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.w)(meta)) {
+        if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.w)(meta)) {
             start = 0;
             count = points.length;
         }
@@ -11674,14 +11683,14 @@ class ScatterController extends DatasetController {
         const iAxis = iScale.axis;
         const vAxis = vScale.axis;
         const { spanGaps , segment  } = this.options;
-        const maxGapLength = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.x)(spanGaps) ? spanGaps : Number.POSITIVE_INFINITY;
+        const maxGapLength = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.x)(spanGaps) ? spanGaps : Number.POSITIVE_INFINITY;
         const directUpdate = this.chart._animationsDisabled || reset || mode === 'none';
         let prevParsed = start > 0 && this.getParsed(start - 1);
         for(let i = start; i < start + count; ++i){
             const point = points[i];
             const parsed = this.getParsed(i);
             const properties = directUpdate ? point : {};
-            const nullData = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.k)(parsed[vAxis]);
+            const nullData = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.k)(parsed[vAxis]);
             const iPixel = properties[iAxis] = iScale.getPixelForValue(parsed[iAxis], i);
             const vPixel = properties[vAxis] = reset || nullData ? vScale.getBasePixel() : vScale.getPixelForValue(_stacked ? this.applyStack(vScale, parsed, _stacked) : parsed[vAxis], i);
             properties.skip = isNaN(iPixel) || isNaN(vPixel) || nullData;
@@ -11795,15 +11804,15 @@ function binarySearch(metaset, axis, value, intersect) {
     const iScale = controller._cachedMeta.iScale;
     const spanGaps = metaset.dataset ? metaset.dataset.options ? metaset.dataset.options.spanGaps : null : null;
     if (iScale && axis === iScale.axis && axis !== 'r' && _sorted && data.length) {
-        const lookupMethod = iScale._reversePixels ? _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.A : _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.B;
+        const lookupMethod = iScale._reversePixels ? _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.A : _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.B;
         if (!intersect) {
             const result = lookupMethod(data, axis, value);
             if (spanGaps) {
                 const { vScale  } = controller._cachedMeta;
                 const { _parsed  } = metaset;
-                const distanceToDefinedLo = _parsed.slice(0, result.lo + 1).reverse().findIndex((point)=>!(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.k)(point[vScale.axis]));
+                const distanceToDefinedLo = _parsed.slice(0, result.lo + 1).reverse().findIndex((point)=>!(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.k)(point[vScale.axis]));
                 result.lo -= Math.max(0, distanceToDefinedLo);
-                const distanceToDefinedHi = _parsed.slice(result.hi).findIndex((point)=>!(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.k)(point[vScale.axis]));
+                const distanceToDefinedHi = _parsed.slice(result.hi).findIndex((point)=>!(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.k)(point[vScale.axis]));
                 result.hi += Math.max(0, distanceToDefinedHi);
             }
             return result;
@@ -11854,7 +11863,7 @@ function binarySearch(metaset, axis, value, intersect) {
         return items;
     }
     const evaluationFunc = function(element, datasetIndex, index) {
-        if (!includeInvisible && !(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.C)(element, chart.chartArea, 0)) {
+        if (!includeInvisible && !(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.C)(element, chart.chartArea, 0)) {
             return;
         }
         if (element.inRange(position.x, position.y, useFinalPosition)) {
@@ -11875,11 +11884,11 @@ function binarySearch(metaset, axis, value, intersect) {
             'startAngle',
             'endAngle'
         ], useFinalPosition);
-        const { angle  } = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.D)(element, {
+        const { angle  } = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.D)(element, {
             x: position.x,
             y: position.y
         });
-        if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.p)(angle, startAngle, endAngle)) {
+        if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.p)(angle, startAngle, endAngle)) {
             items.push({
                 element,
                 datasetIndex,
@@ -11954,7 +11963,7 @@ function binarySearch(metaset, axis, value, intersect) {
     evaluateInteractionItems,
     modes: {
  index (chart, e, options, useFinalPosition) {
-            const position = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.z)(e, chart);
+            const position = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.z)(e, chart);
             const axis = options.axis || 'x';
             const includeInvisible = options.includeInvisible || false;
             const items = options.intersect ? getIntersectItems(chart, position, axis, useFinalPosition, includeInvisible) : getNearestItems(chart, position, axis, false, useFinalPosition, includeInvisible);
@@ -11976,7 +11985,7 @@ function binarySearch(metaset, axis, value, intersect) {
             return elements;
         },
  dataset (chart, e, options, useFinalPosition) {
-            const position = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.z)(e, chart);
+            const position = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.z)(e, chart);
             const axis = options.axis || 'xy';
             const includeInvisible = options.includeInvisible || false;
             let items = options.intersect ? getIntersectItems(chart, position, axis, useFinalPosition, includeInvisible) : getNearestItems(chart, position, axis, false, useFinalPosition, includeInvisible);
@@ -11995,23 +12004,23 @@ function binarySearch(metaset, axis, value, intersect) {
             return items;
         },
  point (chart, e, options, useFinalPosition) {
-            const position = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.z)(e, chart);
+            const position = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.z)(e, chart);
             const axis = options.axis || 'xy';
             const includeInvisible = options.includeInvisible || false;
             return getIntersectItems(chart, position, axis, useFinalPosition, includeInvisible);
         },
  nearest (chart, e, options, useFinalPosition) {
-            const position = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.z)(e, chart);
+            const position = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.z)(e, chart);
             const axis = options.axis || 'xy';
             const includeInvisible = options.includeInvisible || false;
             return getNearestItems(chart, position, axis, options.intersect, useFinalPosition, includeInvisible);
         },
  x (chart, e, options, useFinalPosition) {
-            const position = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.z)(e, chart);
+            const position = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.z)(e, chart);
             return getAxisItems(chart, position, 'x', options.intersect, useFinalPosition);
         },
  y (chart, e, options, useFinalPosition) {
-            const position = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.z)(e, chart);
+            const position = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.z)(e, chart);
             return getAxisItems(chart, position, 'y', options.intersect, useFinalPosition);
         }
     }
@@ -12121,7 +12130,7 @@ function updateMaxPadding(maxPadding, boxPadding) {
 function updateDims(chartArea, params, layout, stacks) {
     const { pos , box  } = layout;
     const maxPadding = chartArea.maxPadding;
-    if (!(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.i)(pos)) {
+    if (!(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.i)(pos)) {
         if (layout.size) {
             chartArea[pos] -= layout.size;
         }
@@ -12222,7 +12231,7 @@ function placeBoxes(boxes, chartArea, params, stacks) {
         if (layout.horizontal) {
             const width = chartArea.w * weight;
             const height = stack.size || box.height;
-            if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.h)(stack.start)) {
+            if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.h)(stack.start)) {
                 y = stack.start;
             }
             if (box.fullSize) {
@@ -12236,7 +12245,7 @@ function placeBoxes(boxes, chartArea, params, stacks) {
         } else {
             const height = chartArea.h * weight;
             const width = stack.size || box.width;
-            if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.h)(stack.start)) {
+            if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.h)(stack.start)) {
                 x = stack.start;
             }
             if (box.fullSize) {
@@ -12287,13 +12296,13 @@ var layouts = {
         if (!chart) {
             return;
         }
-        const padding = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.E)(chart.options.layout.padding);
+        const padding = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.E)(chart.options.layout.padding);
         const availableWidth = Math.max(width - padding.width, 0);
         const availableHeight = Math.max(height - padding.height, 0);
         const boxes = buildLayoutBoxes(chart.boxes);
         const verticalBoxes = boxes.vertical;
         const horizontalBoxes = boxes.horizontal;
-        (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.F)(chart.boxes, (box)=>{
+        (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.F)(chart.boxes, (box)=>{
             if (typeof box.beforeLayout === 'function') {
                 box.beforeLayout();
             }
@@ -12309,7 +12318,7 @@ var layouts = {
             hBoxMaxHeight: availableHeight / 2
         });
         const maxPadding = Object.assign({}, padding);
-        updateMaxPadding(maxPadding, (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.E)(minPadding));
+        updateMaxPadding(maxPadding, (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.E)(minPadding));
         const chartArea = Object.assign({
             maxPadding,
             w: availableWidth,
@@ -12336,7 +12345,7 @@ var layouts = {
             height: chartArea.h,
             width: chartArea.w
         };
-        (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.F)(boxes.chartArea, (layout)=>{
+        (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.F)(boxes.chartArea, (layout)=>{
             const box = layout.box;
             Object.assign(box, chart.chartArea);
             box.update(chartArea.w, chartArea.h, {
@@ -12414,7 +12423,7 @@ const isNullOrEmpty = (value)=>value === null || value === '';
     style.display = style.display || 'block';
     style.boxSizing = style.boxSizing || 'border-box';
     if (isNullOrEmpty(renderWidth)) {
-        const displayWidth = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.J)(canvas, 'width');
+        const displayWidth = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.J)(canvas, 'width');
         if (displayWidth !== undefined) {
             canvas.width = displayWidth;
         }
@@ -12423,7 +12432,7 @@ const isNullOrEmpty = (value)=>value === null || value === '';
         if (canvas.style.height === '') {
             canvas.height = canvas.width / (aspectRatio || 2);
         } else {
-            const displayHeight = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.J)(canvas, 'height');
+            const displayHeight = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.J)(canvas, 'height');
             if (displayHeight !== undefined) {
                 canvas.height = displayHeight;
             }
@@ -12431,7 +12440,7 @@ const isNullOrEmpty = (value)=>value === null || value === '';
     }
     return canvas;
 }
-const eventListenerOptions = _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.K ? {
+const eventListenerOptions = _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.K ? {
     passive: true
 } : false;
 function addListener(node, type, listener) {
@@ -12446,7 +12455,7 @@ function removeListener(chart, type, listener) {
 }
 function fromNativeEvent(event, chart) {
     const type = EVENT_TYPES[event.type] || event.type;
-    const { x , y  } = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.z)(event, chart);
+    const { x , y  } = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.z)(event, chart);
     return {
         type,
         chart,
@@ -12526,11 +12535,11 @@ function unlistenDevicePixelRatioChanges(chart) {
 }
 function createResizeObserver(chart, type, listener) {
     const canvas = chart.canvas;
-    const container = canvas && (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.I)(canvas);
+    const container = canvas && (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.I)(canvas);
     if (!container) {
         return;
     }
-    const resize = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.L)((width, height)=>{
+    const resize = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.L)((width, height)=>{
         const w = container.clientWidth;
         listener(width, height);
         if (w < container.clientWidth) {
@@ -12560,7 +12569,7 @@ function releaseObserver(chart, type, observer) {
 }
 function createProxyAndListen(chart, type, listener) {
     const canvas = chart.canvas;
-    const proxy = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.L)((event)=>{
+    const proxy = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.L)((event)=>{
         if (chart.ctx !== null) {
             listener(fromNativeEvent(event, chart));
         }
@@ -12588,7 +12597,7 @@ function createProxyAndListen(chart, type, listener) {
             'width'
         ].forEach((prop)=>{
             const value = initial[prop];
-            if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.k)(value)) {
+            if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.k)(value)) {
                 canvas.removeAttribute(prop);
             } else {
                 canvas.setAttribute(prop, value);
@@ -12632,16 +12641,16 @@ function createProxyAndListen(chart, type, listener) {
         return window.devicePixelRatio;
     }
  getMaximumSize(canvas, width, height, aspectRatio) {
-        return (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.G)(canvas, width, height, aspectRatio);
+        return (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.G)(canvas, width, height, aspectRatio);
     }
  isAttached(canvas) {
-        const container = canvas && (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.I)(canvas);
+        const container = canvas && (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.I)(canvas);
         return !!(container && container.isConnected);
     }
 }
 
 function _detectPlatform(canvas) {
-    if (!(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.M)() || typeof OffscreenCanvas !== 'undefined' && canvas instanceof OffscreenCanvas) {
+    if (!(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.M)() || typeof OffscreenCanvas !== 'undefined' && canvas instanceof OffscreenCanvas) {
         return BasicPlatform;
     }
     return DomPlatform;
@@ -12666,7 +12675,7 @@ class Element {
         };
     }
     hasValue() {
-        return (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.x)(this.x) && (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.x)(this.y);
+        return (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.x)(this.x) && (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.x)(this.y);
     }
     getProps(props, final) {
         const anims = this.$animations;
@@ -12699,11 +12708,11 @@ function autoSkip(scale, ticks) {
     if (numMajorIndices > 0) {
         let i, ilen;
         const avgMajorSpacing = numMajorIndices > 1 ? Math.round((last - first) / (numMajorIndices - 1)) : null;
-        skip(ticks, newTicks, spacing, (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.k)(avgMajorSpacing) ? 0 : first - avgMajorSpacing, first);
+        skip(ticks, newTicks, spacing, (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.k)(avgMajorSpacing) ? 0 : first - avgMajorSpacing, first);
         for(i = 0, ilen = numMajorIndices - 1; i < ilen; i++){
             skip(ticks, newTicks, spacing, majorIndices[i], majorIndices[i + 1]);
         }
-        skip(ticks, newTicks, spacing, last, (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.k)(avgMajorSpacing) ? ticks.length : last + avgMajorSpacing);
+        skip(ticks, newTicks, spacing, last, (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.k)(avgMajorSpacing) ? ticks.length : last + avgMajorSpacing);
         return newTicks;
     }
     skip(ticks, newTicks, spacing);
@@ -12722,7 +12731,7 @@ function determineMaxTicks(scale) {
     if (!evenMajorSpacing) {
         return Math.max(spacing, 1);
     }
-    const factors = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.N)(evenMajorSpacing);
+    const factors = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.N)(evenMajorSpacing);
     for(let i = 0, ilen = factors.length - 1; i < ilen; i++){
         const factor = factors[i];
         if (factor > spacing) {
@@ -12755,8 +12764,8 @@ function determineMaxTicks(scale) {
     }
 }
  function skip(ticks, newTicks, spacing, majorStart, majorEnd) {
-    const start = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(majorStart, 0);
-    const end = Math.min((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(majorEnd, ticks.length), ticks.length);
+    const start = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(majorStart, 0);
+    const end = Math.min((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(majorEnd, ticks.length), ticks.length);
     let count = 0;
     let length, i, next;
     spacing = Math.ceil(spacing);
@@ -12828,7 +12837,7 @@ const getTicksLimit = (ticksLength, maxTicksLimit)=>Math.min(maxTicksLimit || ti
     return lineValue;
 }
  function garbageCollect(caches, length) {
-    ;(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.F)(caches, (cache)=>{
+    ;(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.F)(caches, (cache)=>{
         const gc = cache.gc;
         const gcLen = gc.length / 2;
         let i;
@@ -12847,26 +12856,26 @@ const getTicksLimit = (ticksLength, maxTicksLimit)=>Math.min(maxTicksLimit || ti
     if (!options.display) {
         return 0;
     }
-    const font = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a0)(options.font, fallback);
-    const padding = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.E)(options.padding);
-    const lines = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.b)(options.text) ? options.text.length : 1;
+    const font = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a0)(options.font, fallback);
+    const padding = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.E)(options.padding);
+    const lines = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.b)(options.text) ? options.text.length : 1;
     return lines * font.lineHeight + padding.height;
 }
 function createScaleContext(parent, scale) {
-    return (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.j)(parent, {
+    return (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.j)(parent, {
         scale,
         type: 'scale'
     });
 }
 function createTickContext(parent, index, tick) {
-    return (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.j)(parent, {
+    return (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.j)(parent, {
         tick,
         index,
         type: 'tick'
     });
 }
 function titleAlign(align, position, reverse) {
-     let ret = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a1)(align);
+     let ret = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a1)(align);
     if (reverse && position !== 'right' || !reverse && position === 'right') {
         ret = reverseAlign(ret);
     }
@@ -12880,8 +12889,8 @@ function titleArgs(scale, offset, position, align) {
     const height = bottom - top;
     const width = right - left;
     if (scale.isHorizontal()) {
-        titleX = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a2)(align, left, right);
-        if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.i)(position)) {
+        titleX = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a2)(align, left, right);
+        if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.i)(position)) {
             const positionAxisID = Object.keys(position)[0];
             const value = position[positionAxisID];
             titleY = scales[positionAxisID].getPixelForValue(value) + height - offset;
@@ -12892,7 +12901,7 @@ function titleArgs(scale, offset, position, align) {
         }
         maxWidth = right - left;
     } else {
-        if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.i)(position)) {
+        if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.i)(position)) {
             const positionAxisID = Object.keys(position)[0];
             const value = position[positionAxisID];
             titleX = scales[positionAxisID].getPixelForValue(value) - width + offset;
@@ -12901,8 +12910,8 @@ function titleArgs(scale, offset, position, align) {
         } else {
             titleX = offsetFromEdge(scale, position, offset);
         }
-        titleY = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a2)(align, bottom, top);
-        rotation = position === 'left' ? -_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.H : _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.H;
+        titleY = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a2)(align, bottom, top);
+        rotation = position === 'left' ? -_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.H : _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.H;
     }
     return {
         titleX,
@@ -12975,15 +12984,15 @@ class Scale extends Element {
     }
  getUserBounds() {
         let { _userMin , _userMax , _suggestedMin , _suggestedMax  } = this;
-        _userMin = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.O)(_userMin, Number.POSITIVE_INFINITY);
-        _userMax = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.O)(_userMax, Number.NEGATIVE_INFINITY);
-        _suggestedMin = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.O)(_suggestedMin, Number.POSITIVE_INFINITY);
-        _suggestedMax = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.O)(_suggestedMax, Number.NEGATIVE_INFINITY);
+        _userMin = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.O)(_userMin, Number.POSITIVE_INFINITY);
+        _userMax = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.O)(_userMax, Number.NEGATIVE_INFINITY);
+        _suggestedMin = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.O)(_suggestedMin, Number.POSITIVE_INFINITY);
+        _suggestedMax = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.O)(_suggestedMax, Number.NEGATIVE_INFINITY);
         return {
-            min: (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.O)(_userMin, _suggestedMin),
-            max: (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.O)(_userMax, _suggestedMax),
-            minDefined: (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.g)(_userMin),
-            maxDefined: (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.g)(_userMax)
+            min: (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.O)(_userMin, _suggestedMin),
+            max: (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.O)(_userMax, _suggestedMax),
+            minDefined: (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.g)(_userMin),
+            maxDefined: (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.g)(_userMax)
         };
     }
  getMinMax(canStack) {
@@ -13008,8 +13017,8 @@ class Scale extends Element {
         min = maxDefined && min > max ? max : min;
         max = minDefined && min > max ? min : max;
         return {
-            min: (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.O)(min, (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.O)(max, min)),
-            max: (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.O)(max, (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.O)(min, max))
+            min: (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.O)(min, (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.O)(max, min)),
+            max: (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.O)(max, (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.O)(min, max))
         };
     }
  getPadding() {
@@ -13036,7 +13045,7 @@ class Scale extends Element {
         this._dataLimitsCached = false;
     }
     beforeUpdate() {
-        ;(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Q)(this.options.beforeUpdate, [
+        ;(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Q)(this.options.beforeUpdate, [
             this
         ]);
     }
@@ -13064,7 +13073,7 @@ class Scale extends Element {
             this.beforeDataLimits();
             this.determineDataLimits();
             this.afterDataLimits();
-            this._range = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.R)(this, grace, beginAtZero);
+            this._range = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.R)(this, grace, beginAtZero);
             this._dataLimitsCached = true;
         }
         this.beforeBuildTicks();
@@ -13107,12 +13116,12 @@ class Scale extends Element {
         this._alignToPixels = this.options.alignToPixels;
     }
     afterUpdate() {
-        ;(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Q)(this.options.afterUpdate, [
+        ;(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Q)(this.options.afterUpdate, [
             this
         ]);
     }
     beforeSetDimensions() {
-        ;(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Q)(this.options.beforeSetDimensions, [
+        ;(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Q)(this.options.beforeSetDimensions, [
             this
         ]);
     }
@@ -13132,13 +13141,13 @@ class Scale extends Element {
         this.paddingBottom = 0;
     }
     afterSetDimensions() {
-        ;(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Q)(this.options.afterSetDimensions, [
+        ;(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Q)(this.options.afterSetDimensions, [
             this
         ]);
     }
     _callHooks(name) {
         this.chart.notifyPlugins(name, this.getContext());
-        (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Q)(this.options[name], [
+        (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Q)(this.options[name], [
             this
         ]);
     }
@@ -13159,7 +13168,7 @@ class Scale extends Element {
         this._callHooks('afterBuildTicks');
     }
     beforeTickToLabelConversion() {
-        ;(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Q)(this.options.beforeTickToLabelConversion, [
+        ;(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Q)(this.options.beforeTickToLabelConversion, [
             this
         ]);
     }
@@ -13168,7 +13177,7 @@ class Scale extends Element {
         let i, ilen, tick;
         for(i = 0, ilen = ticks.length; i < ilen; i++){
             tick = ticks[i];
-            tick.label = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Q)(tickOpts.callback, [
+            tick.label = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Q)(tickOpts.callback, [
                 tick.value,
                 i,
                 ticks
@@ -13176,12 +13185,12 @@ class Scale extends Element {
         }
     }
     afterTickToLabelConversion() {
-        ;(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Q)(this.options.afterTickToLabelConversion, [
+        ;(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Q)(this.options.afterTickToLabelConversion, [
             this
         ]);
     }
     beforeCalculateLabelRotation() {
-        ;(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Q)(this.options.beforeCalculateLabelRotation, [
+        ;(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Q)(this.options.beforeCalculateLabelRotation, [
             this
         ]);
     }
@@ -13200,25 +13209,25 @@ class Scale extends Element {
         const labelSizes = this._getLabelSizes();
         const maxLabelWidth = labelSizes.widest.width;
         const maxLabelHeight = labelSizes.highest.height;
-        const maxWidth = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.S)(this.chart.width - maxLabelWidth, 0, this.maxWidth);
+        const maxWidth = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.S)(this.chart.width - maxLabelWidth, 0, this.maxWidth);
         tickWidth = options.offset ? this.maxWidth / numTicks : maxWidth / (numTicks - 1);
         if (maxLabelWidth + 6 > tickWidth) {
             tickWidth = maxWidth / (numTicks - (options.offset ? 0.5 : 1));
             maxHeight = this.maxHeight - getTickMarkLength(options.grid) - tickOpts.padding - getTitleHeight(options.title, this.chart.options.font);
             maxLabelDiagonal = Math.sqrt(maxLabelWidth * maxLabelWidth + maxLabelHeight * maxLabelHeight);
-            labelRotation = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.U)(Math.min(Math.asin((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.S)((labelSizes.highest.height + 6) / tickWidth, -1, 1)), Math.asin((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.S)(maxHeight / maxLabelDiagonal, -1, 1)) - Math.asin((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.S)(maxLabelHeight / maxLabelDiagonal, -1, 1))));
+            labelRotation = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.U)(Math.min(Math.asin((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.S)((labelSizes.highest.height + 6) / tickWidth, -1, 1)), Math.asin((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.S)(maxHeight / maxLabelDiagonal, -1, 1)) - Math.asin((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.S)(maxLabelHeight / maxLabelDiagonal, -1, 1))));
             labelRotation = Math.max(minRotation, Math.min(maxRotation, labelRotation));
         }
         this.labelRotation = labelRotation;
     }
     afterCalculateLabelRotation() {
-        ;(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Q)(this.options.afterCalculateLabelRotation, [
+        ;(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Q)(this.options.afterCalculateLabelRotation, [
             this
         ]);
     }
     afterAutoSkip() {}
     beforeFit() {
-        ;(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Q)(this.options.beforeFit, [
+        ;(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Q)(this.options.beforeFit, [
             this
         ]);
     }
@@ -13242,7 +13251,7 @@ class Scale extends Element {
             if (tickOpts.display && this.ticks.length) {
                 const { first , last , widest , highest  } = this._getLabelSizes();
                 const tickPadding = tickOpts.padding * 2;
-                const angleRadians = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.t)(this.labelRotation);
+                const angleRadians = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.t)(this.labelRotation);
                 const cos = Math.cos(angleRadians);
                 const sin = Math.sin(angleRadians);
                 if (isHorizontal) {
@@ -13314,7 +13323,7 @@ class Scale extends Element {
         }
     }
     afterFit() {
-        ;(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Q)(this.options.afterFit, [
+        ;(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Q)(this.options.afterFit, [
             this
         ]);
     }
@@ -13330,7 +13339,7 @@ class Scale extends Element {
         this.generateTickLabels(ticks);
         let i, ilen;
         for(i = 0, ilen = ticks.length; i < ilen; i++){
-            if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.k)(ticks[i].label)) {
+            if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.k)(ticks[i].label)) {
                 ticks.splice(i, 1);
                 ilen--;
                 i--;
@@ -13368,14 +13377,14 @@ class Scale extends Element {
             };
             lineHeight = tickFont.lineHeight;
             width = height = 0;
-            if (!(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.k)(label) && !(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.b)(label)) {
-                width = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.V)(ctx, cache.data, cache.gc, width, label);
+            if (!(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.k)(label) && !(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.b)(label)) {
+                width = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.V)(ctx, cache.data, cache.gc, width, label);
                 height = lineHeight;
-            } else if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.b)(label)) {
+            } else if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.b)(label)) {
                 for(j = 0, jlen = label.length; j < jlen; ++j){
                     nestedLabel =  label[j];
-                    if (!(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.k)(nestedLabel) && !(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.b)(nestedLabel)) {
-                        width = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.V)(ctx, cache.data, cache.gc, width, nestedLabel);
+                    if (!(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.k)(nestedLabel) && !(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.b)(nestedLabel)) {
+                        width = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.V)(ctx, cache.data, cache.gc, width, nestedLabel);
                         height += lineHeight;
                     }
                 }
@@ -13420,7 +13429,7 @@ class Scale extends Element {
             decimal = 1 - decimal;
         }
         const pixel = this._startPixel + decimal * this._length;
-        return (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.W)(this._alignToPixels ? (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.X)(this.chart, pixel, 0) : pixel);
+        return (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.W)(this._alignToPixels ? (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.X)(this.chart, pixel, 0) : pixel);
     }
  getDecimalForPixel(pixel) {
         const decimal = (pixel - this._startPixel) / this._length;
@@ -13443,7 +13452,7 @@ class Scale extends Element {
     }
  _tickSize() {
         const optionTicks = this.options.ticks;
-        const rot = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.t)(this.labelRotation);
+        const rot = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.t)(this.labelRotation);
         const cos = Math.abs(Math.cos(rot));
         const sin = Math.abs(Math.sin(rot));
         const labelSizes = this._getLabelSizes();
@@ -13474,7 +13483,7 @@ class Scale extends Element {
         const axisWidth = borderOpts.display ? borderOpts.width : 0;
         const axisHalfWidth = axisWidth / 2;
         const alignBorderValue = function(pixel) {
-            return (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.X)(chart, pixel, axisWidth);
+            return (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.X)(chart, pixel, axisWidth);
         };
         let borderValue, i, lineValue, alignedLineValue;
         let tx1, ty1, tx2, ty2, x1, y1, x2, y2;
@@ -13505,7 +13514,7 @@ class Scale extends Element {
         } else if (axis === 'x') {
             if (position === 'center') {
                 borderValue = alignBorderValue((chartArea.top + chartArea.bottom) / 2 + 0.5);
-            } else if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.i)(position)) {
+            } else if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.i)(position)) {
                 const positionAxisID = Object.keys(position)[0];
                 const value = position[positionAxisID];
                 borderValue = alignBorderValue(this.chart.scales[positionAxisID].getPixelForValue(value));
@@ -13517,7 +13526,7 @@ class Scale extends Element {
         } else if (axis === 'y') {
             if (position === 'center') {
                 borderValue = alignBorderValue((chartArea.left + chartArea.right) / 2);
-            } else if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.i)(position)) {
+            } else if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.i)(position)) {
                 const positionAxisID = Object.keys(position)[0];
                 const value = position[positionAxisID];
                 borderValue = alignBorderValue(this.chart.scales[positionAxisID].getPixelForValue(value));
@@ -13527,7 +13536,7 @@ class Scale extends Element {
             x1 = chartArea.left;
             x2 = chartArea.right;
         }
-        const limit = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(options.ticks.maxTicksLimit, ticksLength);
+        const limit = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(options.ticks.maxTicksLimit, ticksLength);
         const step = Math.max(1, Math.ceil(ticksLength / limit));
         for(i = 0; i < ticksLength; i += step){
             const context = this.getContext(i);
@@ -13545,7 +13554,7 @@ class Scale extends Element {
             if (lineValue === undefined) {
                 continue;
             }
-            alignedLineValue = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.X)(chart, lineValue, lineWidth);
+            alignedLineValue = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.X)(chart, lineValue, lineWidth);
             if (isHorizontal) {
                 tx1 = tx2 = x1 = x2 = alignedLineValue;
             } else {
@@ -13584,7 +13593,7 @@ class Scale extends Element {
         const tl = getTickMarkLength(options.grid);
         const tickAndPadding = tl + padding;
         const hTickAndPadding = mirror ? -padding : tickAndPadding;
-        const rotation = -(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.t)(this.labelRotation);
+        const rotation = -(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.t)(this.labelRotation);
         const items = [];
         let i, ilen, tick, label, x, y, textAlign, pixel, font, lineHeight, lineCount, textOffset;
         let textBaseline = 'middle';
@@ -13605,7 +13614,7 @@ class Scale extends Element {
         } else if (axis === 'x') {
             if (position === 'center') {
                 y = (chartArea.top + chartArea.bottom) / 2 + tickAndPadding;
-            } else if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.i)(position)) {
+            } else if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.i)(position)) {
                 const positionAxisID = Object.keys(position)[0];
                 const value = position[positionAxisID];
                 y = this.chart.scales[positionAxisID].getPixelForValue(value) + tickAndPadding;
@@ -13614,7 +13623,7 @@ class Scale extends Element {
         } else if (axis === 'y') {
             if (position === 'center') {
                 x = (chartArea.left + chartArea.right) / 2 - tickAndPadding;
-            } else if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.i)(position)) {
+            } else if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.i)(position)) {
                 const positionAxisID = Object.keys(position)[0];
                 const value = position[positionAxisID];
                 x = this.chart.scales[positionAxisID].getPixelForValue(value);
@@ -13636,7 +13645,7 @@ class Scale extends Element {
             pixel = this.getPixelForTick(i) + optionTicks.labelOffset;
             font = this._resolveTickFontOptions(i);
             lineHeight = font.lineHeight;
-            lineCount = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.b)(label) ? label.length : 1;
+            lineCount = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.b)(label) ? label.length : 1;
             const halfCount = lineCount / 2;
             const color = optsAtIndex.color;
             const strokeColor = optsAtIndex.textStrokeColor;
@@ -13682,7 +13691,7 @@ class Scale extends Element {
             }
             let backdrop;
             if (optsAtIndex.showLabelBackdrop) {
-                const labelPadding = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.E)(optsAtIndex.backdropPadding);
+                const labelPadding = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.E)(optsAtIndex.backdropPadding);
                 const height = labelSizes.heights[i];
                 const width = labelSizes.widths[i];
                 let top = textOffset - labelPadding.top;
@@ -13741,7 +13750,7 @@ class Scale extends Element {
     }
     _getXAxisLabelAlignment() {
         const { position , ticks  } = this.options;
-        const rotation = -(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.t)(this.labelRotation);
+        const rotation = -(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.t)(this.labelRotation);
         if (rotation) {
             return position === 'top' ? 'left' : 'right';
         }
@@ -13923,12 +13932,12 @@ class Scale extends Element {
         const borderValue = this._borderValue;
         let x1, x2, y1, y2;
         if (this.isHorizontal()) {
-            x1 = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.X)(chart, this.left, axisWidth) - axisWidth / 2;
-            x2 = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.X)(chart, this.right, lastLineWidth) + lastLineWidth / 2;
+            x1 = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.X)(chart, this.left, axisWidth) - axisWidth / 2;
+            x2 = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.X)(chart, this.right, lastLineWidth) + lastLineWidth / 2;
             y1 = y2 = borderValue;
         } else {
-            y1 = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.X)(chart, this.top, axisWidth) - axisWidth / 2;
-            y2 = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.X)(chart, this.bottom, lastLineWidth) + lastLineWidth / 2;
+            y1 = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.X)(chart, this.top, axisWidth) - axisWidth / 2;
+            y2 = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.X)(chart, this.bottom, lastLineWidth) + lastLineWidth / 2;
             x1 = x2 = borderValue;
         }
         ctx.save();
@@ -13948,7 +13957,7 @@ class Scale extends Element {
         const ctx = this.ctx;
         const area = this._computeLabelArea();
         if (area) {
-            (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Y)(ctx, area);
+            (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Y)(ctx, area);
         }
         const items = this.getLabelItems(chartArea);
         for (const item of items){
@@ -13956,10 +13965,10 @@ class Scale extends Element {
             const tickFont = item.font;
             const label = item.label;
             const y = item.textOffset;
-            (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Z)(ctx, label, 0, y, tickFont, renderTextOptions);
+            (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Z)(ctx, label, 0, y, tickFont, renderTextOptions);
         }
         if (area) {
-            (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.$)(ctx);
+            (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.$)(ctx);
         }
     }
  drawTitle() {
@@ -13967,20 +13976,20 @@ class Scale extends Element {
         if (!title.display) {
             return;
         }
-        const font = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a0)(title.font);
-        const padding = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.E)(title.padding);
+        const font = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a0)(title.font);
+        const padding = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.E)(title.padding);
         const align = title.align;
         let offset = font.lineHeight / 2;
-        if (position === 'bottom' || position === 'center' || (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.i)(position)) {
+        if (position === 'bottom' || position === 'center' || (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.i)(position)) {
             offset += padding.bottom;
-            if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.b)(title.text)) {
+            if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.b)(title.text)) {
                 offset += font.lineHeight * (title.text.length - 1);
             }
         } else {
             offset += padding.top;
         }
         const { titleX , titleY , maxWidth , rotation  } = titleArgs(this, offset, position, align);
-        (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Z)(ctx, title.text, 0, 0, font, {
+        (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Z)(ctx, title.text, 0, 0, font, {
             color: title.color,
             maxWidth,
             rotation,
@@ -13989,7 +13998,9 @@ class Scale extends Element {
             translation: [
                 titleX,
                 titleY
-            ]
+            ],
+            strokeColor: title.strokeColor,
+            strokeWidth: title.strokeWidth
         });
     }
     draw(chartArea) {
@@ -14005,8 +14016,8 @@ class Scale extends Element {
  _layers() {
         const opts = this.options;
         const tz = opts.ticks && opts.ticks.z || 0;
-        const gz = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(opts.grid && opts.grid.z, -1);
-        const bz = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(opts.border && opts.border.z, 0);
+        const gz = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(opts.grid && opts.grid.z, -1);
+        const bz = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(opts.border && opts.border.z, 0);
         if (!this._isVisible() || this.draw !== Scale.prototype.draw) {
             return [
                 {
@@ -14055,7 +14066,7 @@ class Scale extends Element {
     }
  _resolveTickFontOptions(index) {
         const opts = this.options.ticks.setContext(this.getContext(index));
-        return (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a0)(opts.font);
+        return (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a0)(opts.font);
     }
  _maxDigits() {
         const fontSize = this._resolveTickFontOptions(0).lineHeight;
@@ -14091,7 +14102,7 @@ class TypedRegistry {
         items[id] = item;
         registerDefaults(item, scope, parentScope);
         if (this.override) {
-            _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.d.override(item.id, item.overrides);
+            _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.d.override(item.id, item.overrides);
         }
         return scope;
     }
@@ -14105,26 +14116,26 @@ class TypedRegistry {
         if (id in items) {
             delete items[id];
         }
-        if (scope && id in _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.d[scope]) {
-            delete _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.d[scope][id];
+        if (scope && id in _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.d[scope]) {
+            delete _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.d[scope][id];
             if (this.override) {
-                delete _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a3[id];
+                delete _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a3[id];
             }
         }
     }
 }
 function registerDefaults(item, scope, parentScope) {
-    const itemDefaults = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a4)(Object.create(null), [
-        parentScope ? _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.d.get(parentScope) : {},
-        _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.d.get(scope),
+    const itemDefaults = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a4)(Object.create(null), [
+        parentScope ? _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.d.get(parentScope) : {},
+        _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.d.get(scope),
         item.defaults
     ]);
-    _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.d.set(scope, itemDefaults);
+    _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.d.set(scope, itemDefaults);
     if (item.defaultRoutes) {
         routeDefaults(scope, item.defaultRoutes);
     }
     if (item.descriptors) {
-        _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.d.describe(scope, item.descriptors);
+        _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.d.describe(scope, item.descriptors);
     }
 }
 function routeDefaults(scope, routes) {
@@ -14137,7 +14148,7 @@ function routeDefaults(scope, routes) {
         const parts = routes[property].split('.');
         const targetName = parts.pop();
         const targetScope = parts.join('.');
-        _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.d.route(sourceScope, sourceName, targetScope, targetName);
+        _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.d.route(sourceScope, sourceName, targetScope, targetName);
     });
 }
 function isIChartComponent(proto) {
@@ -14206,7 +14217,7 @@ class Registry {
             if (typedRegistry || reg.isForType(arg) || reg === this.plugins && arg.id) {
                 this._exec(method, reg, arg);
             } else {
-                (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.F)(arg, (item)=>{
+                (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.F)(arg, (item)=>{
                     const itemReg = typedRegistry || this._getRegistryForType(item);
                     this._exec(method, itemReg, item);
                 });
@@ -14214,10 +14225,10 @@ class Registry {
         });
     }
  _exec(method, registry, component) {
-        const camelMethod = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a5)(method);
-        (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Q)(component['before' + camelMethod], [], component);
+        const camelMethod = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a5)(method);
+        (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Q)(component['before' + camelMethod], [], component);
         registry[method](component);
-        (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Q)(component['after' + camelMethod], [], component);
+        (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Q)(component['after' + camelMethod], [], component);
     }
  _getRegistryForType(type) {
         for(let i = 0; i < this._typedRegistries.length; i++){
@@ -14269,14 +14280,14 @@ class PluginService {
                 args,
                 descriptor.options
             ];
-            if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Q)(method, params, plugin) === false && args.cancelable) {
+            if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Q)(method, params, plugin) === false && args.cancelable) {
                 return false;
             }
         }
         return true;
     }
     invalidate() {
-        if (!(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.k)(this._cache)) {
+        if (!(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.k)(this._cache)) {
             this._oldCache = this._cache;
             this._cache = undefined;
         }
@@ -14291,7 +14302,7 @@ class PluginService {
     }
     _createDescriptors(chart, all) {
         const config = chart && chart.config;
-        const options = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(config.options && config.options.plugins, {});
+        const options = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(config.options && config.options.plugins, {});
         const plugins = allPlugins(config);
         return options === false && !all ? [] : createDescriptors(chart, plugins, options, all);
     }
@@ -14367,7 +14378,7 @@ function pluginOpts(config, { plugin , local  }, opts, context) {
 }
 
 function getIndexAxis(type, options) {
-    const datasetDefaults = _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.d.datasets[type] || {};
+    const datasetDefaults = _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.d.datasets[type] || {};
     const datasetOptions = (options.datasets || {})[type] || {};
     return datasetOptions.indexAxis || options.indexAxis || datasetDefaults.indexAxis || 'x';
 }
@@ -14425,7 +14436,7 @@ function retrieveAxisFromDatasets(id, config) {
     return {};
 }
 function mergeScaleConfig(config, options) {
-    const chartDefaults = _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a3[config.type] || {
+    const chartDefaults = _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a3[config.type] || {
         scales: {}
     };
     const configScales = options.scales || {};
@@ -14433,16 +14444,16 @@ function mergeScaleConfig(config, options) {
     const scales = Object.create(null);
     Object.keys(configScales).forEach((id)=>{
         const scaleConf = configScales[id];
-        if (!(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.i)(scaleConf)) {
+        if (!(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.i)(scaleConf)) {
             return console.error(`Invalid scale configuration for scale: ${id}`);
         }
         if (scaleConf._proxy) {
             return console.warn(`Ignoring resolver passed as options for scale: ${id}`);
         }
-        const axis = determineAxis(id, scaleConf, retrieveAxisFromDatasets(id, config), _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.d.scales[scaleConf.type]);
+        const axis = determineAxis(id, scaleConf, retrieveAxisFromDatasets(id, config), _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.d.scales[scaleConf.type]);
         const defaultId = getDefaultScaleIDFromAxis(axis, chartIndexAxis);
         const defaultScaleOptions = chartDefaults.scales || {};
-        scales[id] = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ab)(Object.create(null), [
+        scales[id] = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ab)(Object.create(null), [
             {
                 axis
             },
@@ -14454,13 +14465,13 @@ function mergeScaleConfig(config, options) {
     config.data.datasets.forEach((dataset)=>{
         const type = dataset.type || config.type;
         const indexAxis = dataset.indexAxis || getIndexAxis(type, options);
-        const datasetDefaults = _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a3[type] || {};
+        const datasetDefaults = _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a3[type] || {};
         const defaultScaleOptions = datasetDefaults.scales || {};
         Object.keys(defaultScaleOptions).forEach((defaultID)=>{
             const axis = getAxisFromDefaultScaleID(defaultID, indexAxis);
             const id = dataset[axis + 'AxisID'] || axis;
             scales[id] = scales[id] || Object.create(null);
-            (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ab)(scales[id], [
+            (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ab)(scales[id], [
                 {
                     axis
                 },
@@ -14471,16 +14482,16 @@ function mergeScaleConfig(config, options) {
     });
     Object.keys(scales).forEach((key)=>{
         const scale = scales[key];
-        (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ab)(scale, [
-            _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.d.scales[scale.type],
-            _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.d.scale
+        (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ab)(scale, [
+            _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.d.scales[scale.type],
+            _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.d.scale
         ]);
     });
     return scales;
 }
 function initOptions(config) {
     const options = config.options || (config.options = {});
-    options.plugins = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(options.plugins, {});
+    options.plugins = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(options.plugins, {});
     options.scales = mergeScaleConfig(config, options);
 }
 function initData(data) {
@@ -14507,7 +14518,7 @@ function cachedKeys(cacheKey, generate) {
     return keys;
 }
 const addIfFound = (set, obj, key)=>{
-    const opts = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.f)(obj, key);
+    const opts = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.f)(obj, key);
     if (opts !== undefined) {
         set.add(opts);
     }
@@ -14614,9 +14625,9 @@ class Config {
                 keys.forEach((key)=>addIfFound(scopes, mainScope, key));
             }
             keys.forEach((key)=>addIfFound(scopes, options, key));
-            keys.forEach((key)=>addIfFound(scopes, _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a3[type] || {}, key));
-            keys.forEach((key)=>addIfFound(scopes, _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.d, key));
-            keys.forEach((key)=>addIfFound(scopes, _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a6, key));
+            keys.forEach((key)=>addIfFound(scopes, _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a3[type] || {}, key));
+            keys.forEach((key)=>addIfFound(scopes, _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.d, key));
+            keys.forEach((key)=>addIfFound(scopes, _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a6, key));
         });
         const array = Array.from(scopes);
         if (array.length === 0) {
@@ -14631,13 +14642,13 @@ class Config {
         const { options , type  } = this;
         return [
             options,
-            _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a3[type] || {},
-            _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.d.datasets[type] || {},
+            _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a3[type] || {},
+            _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.d.datasets[type] || {},
             {
                 type
             },
-            _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.d,
-            _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a6
+            _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.d,
+            _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a6
         ];
     }
  resolveNamedOptions(scopes, names, context, prefixes = [
@@ -14650,9 +14661,9 @@ class Config {
         let options = resolver;
         if (needContext(resolver, names)) {
             result.$shared = false;
-            context = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a7)(context) ? context() : context;
+            context = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a7)(context) ? context() : context;
             const subResolver = this.createResolver(scopes, context, subPrefixes);
-            options = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a8)(resolver, context, subResolver);
+            options = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a8)(resolver, context, subResolver);
         }
         for (const prop of names){
             result[prop] = options[prop];
@@ -14663,7 +14674,7 @@ class Config {
         ''
     ], descriptorDefaults) {
         const { resolver  } = getResolver(this._resolverCache, scopes, prefixes);
-        return (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.i)(context) ? (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a8)(resolver, context, undefined, descriptorDefaults) : resolver;
+        return (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.i)(context) ? (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a8)(resolver, context, undefined, descriptorDefaults) : resolver;
     }
 }
 function getResolver(resolverCache, scopes, prefixes) {
@@ -14675,7 +14686,7 @@ function getResolver(resolverCache, scopes, prefixes) {
     const cacheKey = prefixes.join();
     let cached = cache.get(cacheKey);
     if (!cached) {
-        const resolver = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a9)(scopes, prefixes);
+        const resolver = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a9)(scopes, prefixes);
         cached = {
             resolver,
             subPrefixes: prefixes.filter((p)=>!p.toLowerCase().includes('hover'))
@@ -14684,21 +14695,21 @@ function getResolver(resolverCache, scopes, prefixes) {
     }
     return cached;
 }
-const hasFunction = (value)=>(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.i)(value) && Object.getOwnPropertyNames(value).some((key)=>(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a7)(value[key]));
+const hasFunction = (value)=>(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.i)(value) && Object.getOwnPropertyNames(value).some((key)=>(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a7)(value[key]));
 function needContext(proxy, names) {
-    const { isScriptable , isIndexable  } = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aa)(proxy);
+    const { isScriptable , isIndexable  } = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aa)(proxy);
     for (const prop of names){
         const scriptable = isScriptable(prop);
         const indexable = isIndexable(prop);
         const value = (indexable || scriptable) && proxy[prop];
-        if (scriptable && ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a7)(value) || hasFunction(value)) || indexable && (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.b)(value)) {
+        if (scriptable && ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a7)(value) || hasFunction(value)) || indexable && (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.b)(value)) {
             return true;
         }
     }
     return false;
 }
 
-var version = "4.5.1";
+var version = "4.6.1";
 
 const KNOWN_POSITIONS = [
     'top',
@@ -14719,19 +14730,19 @@ function onAnimationsComplete(context) {
     const chart = context.chart;
     const animationOptions = chart.options.animation;
     chart.notifyPlugins('afterRender');
-    (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Q)(animationOptions && animationOptions.onComplete, [
+    (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Q)(animationOptions && animationOptions.onComplete, [
         context
     ], chart);
 }
 function onAnimationProgress(context) {
     const chart = context.chart;
     const animationOptions = chart.options.animation;
-    (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Q)(animationOptions && animationOptions.onProgress, [
+    (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Q)(animationOptions && animationOptions.onProgress, [
         context
     ], chart);
 }
  function getCanvas(item) {
-    if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.M)() && typeof item === 'string') {
+    if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.M)() && typeof item === 'string') {
         item = document.getElementById(item);
     } else if (item && item.length) {
         item = item[0];
@@ -14769,9 +14780,9 @@ function moveNumericKeys(obj, start, move) {
     return e;
 }
 class Chart {
-    static defaults = _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.d;
+    static defaults = _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.d;
     static instances = instances;
-    static overrides = _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a3;
+    static overrides = _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a3;
     static registry = registry;
     static version = version;
     static getChart = getChart;
@@ -14797,7 +14808,7 @@ class Chart {
         const canvas = context && context.canvas;
         const height = canvas && canvas.height;
         const width = canvas && canvas.width;
-        this.id = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ac)();
+        this.id = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ac)();
         this.ctx = context;
         this.canvas = canvas;
         this.width = width;
@@ -14822,7 +14833,7 @@ class Chart {
         this.attached = false;
         this._animationsDisabled = undefined;
         this.$context = undefined;
-        this._doResize = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ad)((mode)=>this.update(mode), options.resizeDelay || 0);
+        this._doResize = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ad)((mode)=>this.update(mode), options.resizeDelay || 0);
         this._dataChanges = [];
         instances[this.id] = this;
         if (!context || !canvas) {
@@ -14838,7 +14849,7 @@ class Chart {
     }
     get aspectRatio() {
         const { options: { aspectRatio , maintainAspectRatio  } , width , height , _aspectRatio  } = this;
-        if (!(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.k)(aspectRatio)) {
+        if (!(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.k)(aspectRatio)) {
             return aspectRatio;
         }
         if (maintainAspectRatio && _aspectRatio) {
@@ -14866,14 +14877,14 @@ class Chart {
         if (this.options.responsive) {
             this.resize();
         } else {
-            (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ae)(this, this.options.devicePixelRatio);
+            (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ae)(this, this.options.devicePixelRatio);
         }
         this.bindEvents();
         this.notifyPlugins('afterInit');
         return this;
     }
     clear() {
-        ;(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.af)(this.canvas, this.ctx);
+        ;(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.af)(this.canvas, this.ctx);
         return this;
     }
     stop() {
@@ -14900,13 +14911,13 @@ class Chart {
         this.width = newSize.width;
         this.height = newSize.height;
         this._aspectRatio = this.aspectRatio;
-        if (!(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ae)(this, newRatio, true)) {
+        if (!(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ae)(this, newRatio, true)) {
             return;
         }
         this.notifyPlugins('resize', {
             size: newSize
         });
-        (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Q)(options.onResize, [
+        (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Q)(options.onResize, [
             this,
             newSize
         ], this);
@@ -14919,7 +14930,7 @@ class Chart {
     ensureScalesHaveIDs() {
         const options = this.options;
         const scalesOptions = options.scales || {};
-        (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.F)(scalesOptions, (axisOptions, axisID)=>{
+        (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.F)(scalesOptions, (axisOptions, axisID)=>{
             axisOptions.id = axisID;
         });
     }
@@ -14945,11 +14956,11 @@ class Chart {
                 };
             }));
         }
-        ;(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.F)(items, (item)=>{
+        ;(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.F)(items, (item)=>{
             const scaleOptions = item.options;
             const id = scaleOptions.id;
             const axis = determineAxis(id, scaleOptions);
-            const scaleType = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(scaleOptions.type, item.dtype);
+            const scaleType = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(scaleOptions.type, item.dtype);
             if (scaleOptions.position === undefined || positionIsHorizontal(scaleOptions.position, axis) !== positionIsHorizontal(item.dposition)) {
                 scaleOptions.position = item.dposition;
             }
@@ -14969,12 +14980,12 @@ class Chart {
             }
             scale.init(scaleOptions, options);
         });
-        (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.F)(updated, (hasUpdated, id)=>{
+        (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.F)(updated, (hasUpdated, id)=>{
             if (!hasUpdated) {
                 delete scales[id];
             }
         });
-        (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.F)(scales, (scale)=>{
+        (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.F)(scales, (scale)=>{
             layouts.configure(this, scale, scale.options);
             layouts.addBox(this, scale);
         });
@@ -15027,7 +15038,7 @@ class Chart {
                 meta.controller.linkScales();
             } else {
                 const ControllerClass = registry.getController(type);
-                const { datasetElementType , dataElementType  } = _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.d.datasets[type];
+                const { datasetElementType , dataElementType  } = _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.d.datasets[type];
                 Object.assign(ControllerClass, {
                     dataElementType: registry.getElement(dataElementType),
                     datasetElementType: datasetElementType && registry.getElement(datasetElementType)
@@ -15040,7 +15051,7 @@ class Chart {
         return newControllers;
     }
  _resetElements() {
-        ;(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.F)(this.data.datasets, (dataset, datasetIndex)=>{
+        ;(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.F)(this.data.datasets, (dataset, datasetIndex)=>{
             this.getDatasetMeta(datasetIndex).controller.reset();
         }, this);
     }
@@ -15075,7 +15086,7 @@ class Chart {
         minPadding = this._minPadding = options.layout.autoPadding ? minPadding : 0;
         this._updateLayout(minPadding);
         if (!animsDisabled) {
-            (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.F)(newControllers, (controller)=>{
+            (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.F)(newControllers, (controller)=>{
                 controller.reset();
             });
         }
@@ -15093,7 +15104,7 @@ class Chart {
         this.render();
     }
  _updateScales() {
-        ;(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.F)(this.scales, (scale)=>{
+        ;(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.F)(this.scales, (scale)=>{
             layouts.removeBox(this, scale);
         });
         this.ensureScalesHaveIDs();
@@ -15103,7 +15114,7 @@ class Chart {
         const options = this.options;
         const existingEvents = new Set(Object.keys(this._listeners));
         const newEvents = new Set(options.events);
-        if (!(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ag)(existingEvents, newEvents) || !!this._responsiveListeners !== options.responsive) {
+        if (!(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ag)(existingEvents, newEvents) || !!this._responsiveListeners !== options.responsive) {
             this.unbindEvents();
             this.bindEvents();
         }
@@ -15126,7 +15137,7 @@ class Chart {
         const makeSet = (idx)=>new Set(_dataChanges.filter((c)=>c[0] === idx).map((c, i)=>i + ',' + c.splice(1).join(',')));
         const changeSet = makeSet(0);
         for(let i = 1; i < datasetCount; i++){
-            if (!(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ag)(changeSet, makeSet(i))) {
+            if (!(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ag)(changeSet, makeSet(i))) {
                 return;
             }
         }
@@ -15146,7 +15157,7 @@ class Chart {
         const area = this.chartArea;
         const noArea = area.width <= 0 || area.height <= 0;
         this._layers = [];
-        (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.F)(this.boxes, (box)=>{
+        (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.F)(this.boxes, (box)=>{
             if (noArea && box.position === 'chartArea') {
                 return;
             }
@@ -15171,7 +15182,7 @@ class Chart {
             this.getDatasetMeta(i).controller.configure();
         }
         for(let i = 0, ilen = this.data.datasets.length; i < ilen; ++i){
-            this._updateDataset(i, (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a7)(mode) ? mode({
+            this._updateDataset(i, (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a7)(mode) ? mode({
                 datasetIndex: i
             }) : mode);
         }
@@ -15271,22 +15282,22 @@ class Chart {
             index: meta.index,
             cancelable: true
         };
-        const clip = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ah)(this, meta);
+        const clip = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ah)(this, meta);
         if (this.notifyPlugins('beforeDatasetDraw', args) === false) {
             return;
         }
         if (clip) {
-            (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Y)(ctx, clip);
+            (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Y)(ctx, clip);
         }
         meta.controller.draw();
         if (clip) {
-            (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.$)(ctx);
+            (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.$)(ctx);
         }
         args.cancelable = false;
         this.notifyPlugins('afterDatasetDraw', args);
     }
  isPointInArea(point) {
-        return (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.C)(point, this.chartArea, this._minPadding);
+        return (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.C)(point, this.chartArea, this._minPadding);
     }
     getElementsAtEventForMode(e, mode, options, useFinalPosition) {
         const method = Interaction.modes[mode];
@@ -15319,7 +15330,7 @@ class Chart {
         return meta;
     }
     getContext() {
-        return this.$context || (this.$context = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.j)(null, {
+        return this.$context || (this.$context = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.j)(null, {
             chart: this,
             type: 'chart'
         }));
@@ -15349,7 +15360,7 @@ class Chart {
         const mode = visible ? 'show' : 'hide';
         const meta = this.getDatasetMeta(datasetIndex);
         const anims = meta.controller._resolveAnimations(undefined, mode);
-        if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.h)(dataIndex)) {
+        if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.h)(dataIndex)) {
             meta.data[dataIndex].hidden = !visible;
             this.update();
         } else {
@@ -15388,7 +15399,7 @@ class Chart {
         this.config.clearCache();
         if (canvas) {
             this.unbindEvents();
-            (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.af)(canvas, ctx);
+            (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.af)(canvas, ctx);
             this.platform.releaseContext(ctx);
             this.canvas = null;
             this.ctx = null;
@@ -15419,7 +15430,7 @@ class Chart {
             e.offsetY = y;
             this._eventHandler(e);
         };
-        (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.F)(this.options.events, (type)=>_add(type, listener));
+        (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.F)(this.options.events, (type)=>_add(type, listener));
     }
  bindResponsiveEvents() {
         if (!this._responsiveListeners) {
@@ -15464,11 +15475,11 @@ class Chart {
         }
     }
  unbindEvents() {
-        ;(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.F)(this._listeners, (listener, type)=>{
+        ;(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.F)(this._listeners, (listener, type)=>{
             this.platform.removeEventListener(this, type, listener);
         });
         this._listeners = {};
-        (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.F)(this._responsiveListeners, (listener, type)=>{
+        (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.F)(this._responsiveListeners, (listener, type)=>{
             this.platform.removeEventListener(this, type, listener);
         });
         this._responsiveListeners = undefined;
@@ -15504,7 +15515,7 @@ class Chart {
                 index
             };
         });
-        const changed = !(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ai)(active, lastActive);
+        const changed = !(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ai)(active, lastActive);
         if (changed) {
             this._active = active;
             this._lastEvent = null;
@@ -15552,24 +15563,24 @@ class Chart {
         const { _active: lastActive = [] , options  } = this;
         const useFinalPosition = replay;
         const active = this._getActiveElements(e, lastActive, inChartArea, useFinalPosition);
-        const isClick = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aj)(e);
+        const isClick = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aj)(e);
         const lastEvent = determineLastEvent(e, this._lastEvent, inChartArea, isClick);
         if (inChartArea) {
             this._lastEvent = null;
-            (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Q)(options.onHover, [
+            (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Q)(options.onHover, [
                 e,
                 active,
                 this
             ], this);
             if (isClick) {
-                (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Q)(options.onClick, [
+                (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Q)(options.onClick, [
                     e,
                     active,
                     this
                 ], this);
             }
         }
-        const changed = !(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ai)(active, lastActive);
+        const changed = !(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ai)(active, lastActive);
         if (changed || replay) {
             this._active = active;
             this._updateHoverStyles(active, lastActive, replay);
@@ -15589,28 +15600,28 @@ class Chart {
     }
 }
 function invalidatePlugins() {
-    return (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.F)(Chart.instances, (chart)=>chart._plugins.invalidate());
+    return (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.F)(Chart.instances, (chart)=>chart._plugins.invalidate());
 }
 
 function clipSelf(ctx, element, endAngle) {
     const { startAngle , x , y , outerRadius , innerRadius , options  } = element;
     const { borderWidth , borderJoinStyle  } = options;
-    const outerAngleClip = Math.min(borderWidth / outerRadius, (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.al)(startAngle - endAngle));
+    const outerAngleClip = Math.min(borderWidth / outerRadius, (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.al)(startAngle - endAngle));
     ctx.beginPath();
     ctx.arc(x, y, outerRadius - borderWidth / 2, startAngle + outerAngleClip / 2, endAngle - outerAngleClip / 2);
     if (innerRadius > 0) {
-        const innerAngleClip = Math.min(borderWidth / innerRadius, (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.al)(startAngle - endAngle));
+        const innerAngleClip = Math.min(borderWidth / innerRadius, (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.al)(startAngle - endAngle));
         ctx.arc(x, y, innerRadius + borderWidth / 2, endAngle - innerAngleClip / 2, startAngle + innerAngleClip / 2, true);
     } else {
-        const clipWidth = Math.min(borderWidth / 2, outerRadius * (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.al)(startAngle - endAngle));
+        const clipWidth = Math.min(borderWidth / 2, outerRadius * (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.al)(startAngle - endAngle));
         if (borderJoinStyle === 'round') {
-            ctx.arc(x, y, clipWidth, endAngle - _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.P / 2, startAngle + _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.P / 2, true);
+            ctx.arc(x, y, clipWidth, endAngle - _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.P / 2, startAngle + _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.P / 2, true);
         } else if (borderJoinStyle === 'bevel') {
             const r = 2 * clipWidth * clipWidth;
-            const endX = -r * Math.cos(endAngle + _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.P / 2) + x;
-            const endY = -r * Math.sin(endAngle + _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.P / 2) + y;
-            const startX = r * Math.cos(startAngle + _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.P / 2) + x;
-            const startY = r * Math.sin(startAngle + _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.P / 2) + y;
+            const endX = -r * Math.cos(endAngle + _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.P / 2) + x;
+            const endY = -r * Math.sin(endAngle + _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.P / 2) + y;
+            const startX = r * Math.cos(startAngle + _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.P / 2) + x;
+            const startY = r * Math.sin(startAngle + _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.P / 2) + y;
             ctx.lineTo(endX, endY);
             ctx.lineTo(startX, startY);
         }
@@ -15631,13 +15642,13 @@ function clipArc(ctx, element, endAngle) {
         angleMargin = pixelMargin / innerRadius;
         ctx.arc(x, y, innerRadius, endAngle + angleMargin, startAngle - angleMargin, true);
     } else {
-        ctx.arc(x, y, pixelMargin, endAngle + _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.H, startAngle - _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.H);
+        ctx.arc(x, y, pixelMargin, endAngle + _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.H, startAngle - _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.H);
     }
     ctx.closePath();
     ctx.clip();
 }
 function toRadiusCorners(value) {
-    return (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.am)(value, [
+    return (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.am)(value, [
         'outerStart',
         'outerEnd',
         'innerStart',
@@ -15659,13 +15670,13 @@ function toRadiusCorners(value) {
     // we know that the thickness term will dominate and compute the limits at that point
     const computeOuterLimit = (val)=>{
         const outerArcLimit = (outerRadius - Math.min(halfThickness, val)) * angleDelta / 2;
-        return (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.S)(val, 0, Math.min(halfThickness, outerArcLimit));
+        return (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.S)(val, 0, Math.min(halfThickness, outerArcLimit));
     };
     return {
         outerStart: computeOuterLimit(o.outerStart),
         outerEnd: computeOuterLimit(o.outerEnd),
-        innerStart: (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.S)(o.innerStart, 0, innerLimit),
-        innerEnd: (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.S)(o.innerEnd, 0, innerLimit)
+        innerStart: (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.S)(o.innerStart, 0, innerLimit),
+        innerEnd: (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.S)(o.innerEnd, 0, innerLimit)
     };
 }
 /**
@@ -15675,6 +15686,19 @@ function toRadiusCorners(value) {
         x: x + r * Math.cos(theta),
         y: y + r * Math.sin(theta)
     };
+}
+function pathFullCircle(ctx, element, offset, spacing) {
+    const { x , y , startAngle: start , pixelMargin , innerRadius: innerR  } = element;
+    const outerRadius = Math.max(element.outerRadius + spacing + offset - pixelMargin, 0);
+    const innerRadius = innerR > 0 ? innerR + spacing + offset + pixelMargin : 0;
+    ctx.beginPath();
+    ctx.arc(x, y, outerRadius, start, start + _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.T);
+    if (innerRadius > 0) {
+        // Start the inner contour as a separate subpath to avoid a seam connector.
+        ctx.moveTo(x + Math.cos(start) * innerRadius, y + Math.sin(start) * innerRadius);
+        ctx.arc(x, y, innerRadius, start + _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.T, start, true);
+    }
+    ctx.closePath();
 }
 /**
  * Path the arc, respecting border radius by separating into left and right halves.
@@ -15691,33 +15715,68 @@ function toRadiusCorners(value) {
  *    6<---b<---5    Inner
  */ function pathArc(ctx, element, offset, spacing, end, circular) {
     const { x , y , startAngle: start , pixelMargin , innerRadius: innerR  } = element;
-    const outerRadius = Math.max(element.outerRadius + spacing + offset - pixelMargin, 0);
-    const innerRadius = innerR > 0 ? innerR + spacing + offset + pixelMargin : 0;
-    let spacingOffset = 0;
+    const { spacingMode ='angular'  } = element.options;
     const alpha = end - start;
+    if (circular && element.options.selfJoin && Math.abs(alpha) >= _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.T - 1e-4) {
+        pathFullCircle(ctx, element, offset, spacing);
+        return;
+    }
+    const outerRadius = Math.max(element.outerRadius + spacing + offset - pixelMargin, 0);
+    let innerRadius = innerR > 0 ? innerR + spacing + offset + pixelMargin : 0;
+    let outerSpacingOffset = 0;
+    let innerSpacingOffset = 0;
+    const beta = outerRadius > 0 ? Math.max(0.001, alpha * outerRadius - offset / _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.P) / outerRadius : 0.001;
+    const angleOffset = (alpha - beta) / 2;
     if (spacing) {
         // When spacing is present, it is the same for all items
         // So we adjust the start and end angle of the arc such that
         // the distance is the same as it would be without the spacing
         const noSpacingInnerRadius = innerR > 0 ? innerR - spacing : 0;
         const noSpacingOuterRadius = outerRadius > 0 ? outerRadius - spacing : 0;
-        const avNogSpacingRadius = (noSpacingInnerRadius + noSpacingOuterRadius) / 2;
-        const adjustedAngle = avNogSpacingRadius !== 0 ? alpha * avNogSpacingRadius / (avNogSpacingRadius + spacing) : alpha;
-        spacingOffset = (alpha - adjustedAngle) / 2;
+        const avgNoSpacingRadius = (noSpacingInnerRadius + noSpacingOuterRadius) / 2;
+        const proportionalOffset = (()=>{
+            const adjustedAngle = avgNoSpacingRadius !== 0 ? alpha * avgNoSpacingRadius / (avgNoSpacingRadius + spacing) : alpha;
+            return (alpha - adjustedAngle) / 2;
+        })();
+        const angularOffset = avgNoSpacingRadius > 0 ? Math.asin(Math.min(1, spacing / avgNoSpacingRadius)) : 0;
+        // Keep spacing trims below half the available span after base offset trimming.
+        const maxOffset = Math.max(0, beta / 2 - 0.001);
+        const maxOffsetSin = Math.sin(maxOffset);
+        if (spacingMode === 'parallel') {
+            if (innerRadius === 0 && maxOffsetSin > 0) {
+                // A root radius of zero cannot realize a non-zero parallel separator width.
+                // Raise the root just enough for the available angular span.
+                const minInnerRadius = spacing / maxOffsetSin;
+                const maxInnerRadius = Math.max(0, outerRadius - 0.001);
+                innerRadius = Math.min(minInnerRadius, maxInnerRadius);
+            }
+            // Use one bounded spacing value for both radii so large spacing keeps stable geometry.
+            const maxParallelSpacing = Math.min(outerRadius > 0 ? outerRadius * maxOffsetSin : Number.POSITIVE_INFINITY, innerRadius > 0 ? innerRadius * maxOffsetSin : Number.POSITIVE_INFINITY);
+            const parallelSpacing = Math.min(spacing, maxParallelSpacing);
+            outerSpacingOffset = outerRadius > 0 ? Math.asin(Math.min(1, parallelSpacing / outerRadius)) : Math.min(maxOffset, angularOffset);
+            innerSpacingOffset = innerRadius > 0 ? Math.asin(Math.min(1, parallelSpacing / innerRadius)) : outerSpacingOffset;
+        } else if (spacingMode === 'proportional') {
+            outerSpacingOffset = Math.min(maxOffset, proportionalOffset);
+            innerSpacingOffset = Math.min(maxOffset, proportionalOffset);
+        } else {
+            outerSpacingOffset = Math.min(maxOffset, angularOffset);
+            innerSpacingOffset = Math.min(maxOffset, angularOffset);
+        }
     }
-    const beta = Math.max(0.001, alpha * outerRadius - offset / _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.P) / outerRadius;
-    const angleOffset = (alpha - beta) / 2;
-    const startAngle = start + angleOffset + spacingOffset;
-    const endAngle = end - angleOffset - spacingOffset;
-    const { outerStart , outerEnd , innerStart , innerEnd  } = parseBorderRadius$1(element, innerRadius, outerRadius, endAngle - startAngle);
+    const outerStartAngle = start + angleOffset + outerSpacingOffset;
+    const outerEndAngle = end - angleOffset - outerSpacingOffset;
+    const innerStartAngle = start + angleOffset + innerSpacingOffset;
+    const innerEndAngle = end - angleOffset - innerSpacingOffset;
+    const angleDelta = Math.min(outerEndAngle - outerStartAngle, innerEndAngle - innerStartAngle);
+    const { outerStart , outerEnd , innerStart , innerEnd  } = parseBorderRadius$1(element, innerRadius, outerRadius, angleDelta);
     const outerStartAdjustedRadius = outerRadius - outerStart;
     const outerEndAdjustedRadius = outerRadius - outerEnd;
-    const outerStartAdjustedAngle = startAngle + outerStart / outerStartAdjustedRadius;
-    const outerEndAdjustedAngle = endAngle - outerEnd / outerEndAdjustedRadius;
+    const outerStartAdjustedAngle = outerStartAngle + outerStart / outerStartAdjustedRadius;
+    const outerEndAdjustedAngle = outerEndAngle - outerEnd / outerEndAdjustedRadius;
     const innerStartAdjustedRadius = innerRadius + innerStart;
     const innerEndAdjustedRadius = innerRadius + innerEnd;
-    const innerStartAdjustedAngle = startAngle + innerStart / innerStartAdjustedRadius;
-    const innerEndAdjustedAngle = endAngle - innerEnd / innerEndAdjustedRadius;
+    const innerStartAdjustedAngle = innerStartAngle + innerStart / innerStartAdjustedRadius;
+    const innerEndAdjustedAngle = innerEndAngle - innerEnd / innerEndAdjustedRadius;
     ctx.beginPath();
     if (circular) {
         // The first arc segments from point 1 to point a to point 2
@@ -15727,32 +15786,32 @@ function toRadiusCorners(value) {
         // The corner segment from point 2 to point 3
         if (outerEnd > 0) {
             const pCenter = rThetaToXY(outerEndAdjustedRadius, outerEndAdjustedAngle, x, y);
-            ctx.arc(pCenter.x, pCenter.y, outerEnd, outerEndAdjustedAngle, endAngle + _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.H);
+            ctx.arc(pCenter.x, pCenter.y, outerEnd, outerEndAdjustedAngle, outerEndAngle + _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.H);
         }
         // The line from point 3 to point 4
-        const p4 = rThetaToXY(innerEndAdjustedRadius, endAngle, x, y);
+        const p4 = rThetaToXY(innerEndAdjustedRadius, innerEndAngle, x, y);
         ctx.lineTo(p4.x, p4.y);
         // The corner segment from point 4 to point 5
         if (innerEnd > 0) {
             const pCenter = rThetaToXY(innerEndAdjustedRadius, innerEndAdjustedAngle, x, y);
-            ctx.arc(pCenter.x, pCenter.y, innerEnd, endAngle + _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.H, innerEndAdjustedAngle + Math.PI);
+            ctx.arc(pCenter.x, pCenter.y, innerEnd, innerEndAngle + _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.H, innerEndAdjustedAngle + Math.PI);
         }
         // The inner arc from point 5 to point b to point 6
-        const innerMidAdjustedAngle = (endAngle - innerEnd / innerRadius + (startAngle + innerStart / innerRadius)) / 2;
-        ctx.arc(x, y, innerRadius, endAngle - innerEnd / innerRadius, innerMidAdjustedAngle, true);
-        ctx.arc(x, y, innerRadius, innerMidAdjustedAngle, startAngle + innerStart / innerRadius, true);
+        const innerMidAdjustedAngle = (innerEndAngle - innerEnd / innerRadius + (innerStartAngle + innerStart / innerRadius)) / 2;
+        ctx.arc(x, y, innerRadius, innerEndAngle - innerEnd / innerRadius, innerMidAdjustedAngle, true);
+        ctx.arc(x, y, innerRadius, innerMidAdjustedAngle, innerStartAngle + innerStart / innerRadius, true);
         // The corner segment from point 6 to point 7
         if (innerStart > 0) {
             const pCenter = rThetaToXY(innerStartAdjustedRadius, innerStartAdjustedAngle, x, y);
-            ctx.arc(pCenter.x, pCenter.y, innerStart, innerStartAdjustedAngle + Math.PI, startAngle - _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.H);
+            ctx.arc(pCenter.x, pCenter.y, innerStart, innerStartAdjustedAngle + Math.PI, innerStartAngle - _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.H);
         }
         // The line from point 7 to point 8
-        const p8 = rThetaToXY(outerStartAdjustedRadius, startAngle, x, y);
+        const p8 = rThetaToXY(outerStartAdjustedRadius, outerStartAngle, x, y);
         ctx.lineTo(p8.x, p8.y);
         // The corner segment from point 8 to point 1
         if (outerStart > 0) {
             const pCenter = rThetaToXY(outerStartAdjustedRadius, outerStartAdjustedAngle, x, y);
-            ctx.arc(pCenter.x, pCenter.y, outerStart, startAngle - _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.H, outerStartAdjustedAngle);
+            ctx.arc(pCenter.x, pCenter.y, outerStart, outerStartAngle - _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.H, outerStartAdjustedAngle);
         }
     } else {
         ctx.moveTo(x, y);
@@ -15774,7 +15833,7 @@ function drawArc(ctx, element, offset, spacing, circular) {
             ctx.fill();
         }
         if (!isNaN(circumference)) {
-            endAngle = startAngle + (circumference % _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.T || _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.T);
+            endAngle = startAngle + (circumference % _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.T || _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.T);
         }
     }
     pathArc(ctx, element, offset, spacing, endAngle, circular);
@@ -15798,19 +15857,21 @@ function drawBorder(ctx, element, offset, spacing, circular) {
         ctx.lineJoin = borderJoinStyle || 'bevel';
     }
     let endAngle = element.endAngle;
+    const isFullCircle = Math.abs(endAngle - startAngle) >= _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.T - 1e-4;
     if (fullCircles) {
         pathArc(ctx, element, offset, spacing, endAngle, circular);
         for(let i = 0; i < fullCircles; ++i){
             ctx.stroke();
         }
         if (!isNaN(circumference)) {
-            endAngle = startAngle + (circumference % _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.T || _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.T);
+            endAngle = startAngle + (circumference % _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.T || _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.T);
         }
     }
     if (inner) {
         clipArc(ctx, element, endAngle);
     }
-    if (options.selfJoin && endAngle - startAngle >= _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.P && borderRadius === 0 && borderJoinStyle !== 'miter') {
+    const skipSelfClip = isFullCircle && element.innerRadius > 0;
+    if (!skipSelfClip && options.selfJoin && endAngle - startAngle >= _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.P && borderRadius === 0 && borderJoinStyle !== 'miter') {
         clipSelf(ctx, element, endAngle);
     }
     if (!fullCircles) {
@@ -15830,6 +15891,7 @@ class ArcElement extends Element {
         borderWidth: 2,
         offset: 0,
         spacing: 0,
+        spacingMode: 'angular',
         angle: undefined,
         circular: true,
         selfJoin: false
@@ -15848,6 +15910,7 @@ class ArcElement extends Element {
     outerRadius;
     pixelMargin;
     startAngle;
+    circular;
     constructor(cfg){
         super();
         this.options = undefined;
@@ -15858,6 +15921,7 @@ class ArcElement extends Element {
         this.outerRadius = undefined;
         this.pixelMargin = 0;
         this.fullCircles = 0;
+        this.circular = false;
         if (cfg) {
             Object.assign(this, cfg);
         }
@@ -15867,7 +15931,7 @@ class ArcElement extends Element {
             'x',
             'y'
         ], useFinalPosition);
-        const { angle , distance  } = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.D)(point, {
+        const { angle , distance  } = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.D)(point, {
             x: chartX,
             y: chartY
         });
@@ -15879,10 +15943,10 @@ class ArcElement extends Element {
             'circumference'
         ], useFinalPosition);
         const rAdjust = (this.options.spacing + this.options.borderWidth) / 2;
-        const _circumference = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(circumference, endAngle - startAngle);
-        const nonZeroBetween = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.p)(angle, startAngle, endAngle) && startAngle !== endAngle;
-        const betweenAngles = _circumference >= _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.T || nonZeroBetween;
-        const withinRadius = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ak)(distance, innerRadius + rAdjust, outerRadius + rAdjust);
+        const _circumference = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(circumference, endAngle - startAngle);
+        const nonZeroBetween = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.p)(angle, startAngle, endAngle) && startAngle !== endAngle;
+        const betweenAngles = _circumference >= _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.T || nonZeroBetween;
+        const withinRadius = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ak)(distance, innerRadius + rAdjust, outerRadius + rAdjust);
         return betweenAngles && withinRadius;
     }
     getCenterPoint(useFinalPosition) {
@@ -15911,14 +15975,14 @@ class ArcElement extends Element {
         const spacing = (options.spacing || 0) / 2;
         const circular = options.circular;
         this.pixelMargin = options.borderAlign === 'inner' ? 0.33 : 0;
-        this.fullCircles = circumference > _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.T ? Math.floor(circumference / _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.T) : 0;
+        this.fullCircles = circumference > _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.T ? Math.floor(circumference / _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.T) : 0;
         if (circumference === 0 || this.innerRadius < 0 || this.outerRadius < 0) {
             return;
         }
         ctx.save();
         const halfAngle = (this.startAngle + this.endAngle) / 2;
         ctx.translate(Math.cos(halfAngle) * offset, Math.sin(halfAngle) * offset);
-        const fix = 1 - Math.sin(Math.min(_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.P, circumference || 0));
+        const fix = 1 - Math.sin(Math.min(_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.P, circumference || 0));
         const radiusOffset = offset * fix;
         ctx.fillStyle = options.backgroundColor;
         ctx.strokeStyle = options.borderColor;
@@ -15929,22 +15993,22 @@ class ArcElement extends Element {
 }
 
 function setStyle(ctx, options, style = options) {
-    ctx.lineCap = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(style.borderCapStyle, options.borderCapStyle);
-    ctx.setLineDash((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(style.borderDash, options.borderDash));
-    ctx.lineDashOffset = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(style.borderDashOffset, options.borderDashOffset);
-    ctx.lineJoin = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(style.borderJoinStyle, options.borderJoinStyle);
-    ctx.lineWidth = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(style.borderWidth, options.borderWidth);
-    ctx.strokeStyle = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(style.borderColor, options.borderColor);
+    ctx.lineCap = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(style.borderCapStyle, options.borderCapStyle);
+    ctx.setLineDash((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(style.borderDash, options.borderDash));
+    ctx.lineDashOffset = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(style.borderDashOffset, options.borderDashOffset);
+    ctx.lineJoin = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(style.borderJoinStyle, options.borderJoinStyle);
+    ctx.lineWidth = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(style.borderWidth, options.borderWidth);
+    ctx.strokeStyle = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(style.borderColor, options.borderColor);
 }
 function lineTo(ctx, previous, target) {
     ctx.lineTo(target.x, target.y);
 }
  function getLineMethod(options) {
     if (options.stepped) {
-        return _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.at;
+        return _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.at;
     }
     if (options.tension || options.cubicInterpolationMode === 'monotone') {
-        return _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.au;
+        return _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.au;
     }
     return lineTo;
 }
@@ -16039,12 +16103,12 @@ function pathVars(points, segment, params = {}) {
 }
  function _getInterpolationMethod(options) {
     if (options.stepped) {
-        return _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aq;
+        return _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aq;
     }
     if (options.tension || options.cubicInterpolationMode === 'monotone') {
-        return _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ar;
+        return _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ar;
     }
-    return _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.as;
+    return _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.as;
 }
 function strokePathWithCache(ctx, line, start, count) {
     let path = line._path;
@@ -16124,7 +16188,7 @@ class LineElement extends Element {
         const options = this.options;
         if ((options.tension || options.cubicInterpolationMode === 'monotone') && !options.stepped && !this._pointsUpdated) {
             const loop = options.spanGaps ? this._loop : this._fullLoop;
-            (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.an)(this._points, options, chartArea, loop, indexAxis);
+            (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.an)(this._points, options, chartArea, loop, indexAxis);
             this._pointsUpdated = true;
         }
     }
@@ -16138,7 +16202,7 @@ class LineElement extends Element {
         return this._points;
     }
     get segments() {
-        return this._segments || (this._segments = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ao)(this, this.options.segment));
+        return this._segments || (this._segments = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ao)(this, this.options.segment));
     }
  first() {
         const segments = this.segments;
@@ -16155,7 +16219,7 @@ class LineElement extends Element {
         const options = this.options;
         const value = point[property];
         const points = this.points;
-        const segments = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ap)(this, {
+        const segments = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ap)(this, {
             property,
             start: value,
             end: value
@@ -16286,13 +16350,13 @@ class PointElement extends Element {
     }
     draw(ctx, area) {
         const options = this.options;
-        if (this.skip || options.radius < 0.1 || !(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.C)(this, area, this.size(options) / 2)) {
+        if (this.skip || options.radius < 0.1 || !(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.C)(this, area, this.size(options) / 2)) {
             return;
         }
         ctx.strokeStyle = options.borderColor;
         ctx.lineWidth = options.borderWidth;
         ctx.fillStyle = options.backgroundColor;
-        (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.av)(ctx, options, this.x, this.y);
+        (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.av)(ctx, options, this.x, this.y);
     }
     getRange() {
         const options = this.options || {};
@@ -16331,12 +16395,12 @@ function getBarBounds(bar, useFinalPosition) {
     };
 }
 function skipOrLimit(skip, value, min, max) {
-    return skip ? 0 : (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.S)(value, min, max);
+    return skip ? 0 : (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.S)(value, min, max);
 }
 function parseBorderWidth(bar, maxW, maxH) {
     const value = bar.options.borderWidth;
     const skip = bar.borderSkipped;
-    const o = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ax)(value);
+    const o = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ax)(value);
     return {
         t: skipOrLimit(skip.top, o.top, 0, maxH),
         r: skipOrLimit(skip.right, o.right, 0, maxW),
@@ -16349,10 +16413,10 @@ function parseBorderRadius(bar, maxW, maxH) {
         'enableBorderRadius'
     ]);
     const value = bar.options.borderRadius;
-    const o = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ay)(value);
+    const o = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ay)(value);
     const maxR = Math.min(maxW, maxH);
     const skip = bar.borderSkipped;
-    const enableBorder = enableBorderRadius || (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.i)(value);
+    const enableBorder = enableBorderRadius || (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.i)(value);
     return {
         topLeft: skipOrLimit(!enableBorder || skip.top || skip.left, o.topLeft, 0, maxR),
         topRight: skipOrLimit(!enableBorder || skip.top || skip.right, o.topRight, 0, maxR),
@@ -16393,7 +16457,7 @@ function inRange(bar, x, y, useFinalPosition) {
     const skipY = y === null;
     const skipBoth = skipX && skipY;
     const bounds = bar && !skipBoth && getBarBounds(bar, useFinalPosition);
-    return bounds && (skipX || (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ak)(x, bounds.left, bounds.right)) && (skipY || (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ak)(y, bounds.top, bounds.bottom));
+    return bounds && (skipX || (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ak)(x, bounds.left, bounds.right)) && (skipY || (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ak)(y, bounds.top, bounds.bottom));
 }
 function hasRadius(radius) {
     return radius.topLeft || radius.topRight || radius.bottomLeft || radius.bottomRight;
@@ -16442,7 +16506,7 @@ class BarElement extends Element {
     draw(ctx) {
         const { inflateAmount , options: { borderColor , backgroundColor  }  } = this;
         const { inner , outer  } = boundingRects(this);
-        const addRectPath = hasRadius(outer.radius) ? _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aw : addNormalRectPath;
+        const addRectPath = hasRadius(outer.radius) ? _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aw : addNormalRectPath;
         ctx.save();
         if (outer.w !== inner.w || outer.h !== inner.h) {
             ctx.beginPath();
@@ -16548,7 +16612,7 @@ function containsColorsDefinition(descriptor) {
     return descriptor && (descriptor.borderColor || descriptor.backgroundColor);
 }
 function containsDefaultColorsDefenitions() {
-    return _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.d.borderColor !== 'rgba(0,0,0,0.1)' || _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.d.backgroundColor !== 'rgba(0,0,0,0.1)';
+    return _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.d.borderColor !== 'rgba(0,0,0,0.1)' || _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.d.backgroundColor !== 'rgba(0,0,0,0.1)';
 }
 var plugin_colors = {
     id: 'colors',
@@ -16639,7 +16703,7 @@ function minMaxDecimation(data, start, count, availableWidth) {
             avgX = (countX * avgX + point.x) / ++countX;
         } else {
             const lastIndex = i - 1;
-            if (!(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.k)(minIndex) && !(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.k)(maxIndex)) {
+            if (!(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.k)(minIndex) && !(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.k)(maxIndex)) {
                 const intermediateIndex1 = Math.min(minIndex, maxIndex);
                 const intermediateIndex2 = Math.max(minIndex, maxIndex);
                 if (intermediateIndex1 !== startIndex && intermediateIndex1 !== lastIndex) {
@@ -16692,10 +16756,10 @@ function getStartAndCountOfVisiblePointsSimplified(meta, points) {
     const { iScale  } = meta;
     const { min , max , minDefined , maxDefined  } = iScale.getUserBounds();
     if (minDefined) {
-        start = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.S)((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.B)(points, iScale.axis, min).lo, 0, pointCount - 1);
+        start = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.S)((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.B)(points, iScale.axis, min).lo, 0, pointCount - 1);
     }
     if (maxDefined) {
-        count = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.S)((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.B)(points, iScale.axis, max).hi + 1, start, pointCount) - start;
+        count = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.S)((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.B)(points, iScale.axis, max).hi + 1, start, pointCount) - start;
     } else {
         count = pointCount - start;
     }
@@ -16720,7 +16784,7 @@ var plugin_decimation = {
             const { _data , indexAxis  } = dataset;
             const meta = chart.getDatasetMeta(datasetIndex);
             const data = _data || dataset.data;
-            if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a)([
+            if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a)([
                 indexAxis,
                 chart.options.indexAxis
             ]) === 'y') {
@@ -16742,7 +16806,7 @@ var plugin_decimation = {
                 cleanDecimatedDataset(dataset);
                 return;
             }
-            if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.k)(_data)) {
+            if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.k)(_data)) {
                 dataset._data = data;
                 delete dataset.data;
                 Object.defineProperty(dataset, 'data', {
@@ -16793,10 +16857,10 @@ function _segments(line, target, property) {
             });
             continue;
         }
-        const targetSegments = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ap)(target, bounds);
+        const targetSegments = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ap)(target, bounds);
         for (const tgt of targetSegments){
             const subBounds = _getBounds(property, tpoints[tgt.start], tpoints[tgt.end], tgt.loop);
-            const fillSources = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.az)(segment, points, subBounds);
+            const fillSources = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.az)(segment, points, subBounds);
             for (const fillSource of fillSources){
                 parts.push({
                     source: fillSource,
@@ -16820,8 +16884,8 @@ function _getBounds(property, first, last, loop) {
     let start = first[property];
     let end = last[property];
     if (property === 'angle') {
-        start = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.al)(start);
-        end = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.al)(end);
+        start = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.al)(start);
+        end = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.al)(end);
     }
     return {
         property,
@@ -16878,7 +16942,7 @@ function _getEdge(a, b, prop, fn) {
 function _createBoundaryLine(boundary, line) {
     let points = [];
     let _loop = false;
-    if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.b)(boundary)) {
+    if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.b)(boundary)) {
         _loop = true;
         points = boundary;
     } else {
@@ -16908,7 +16972,7 @@ function _resolveTarget(sources, index, propagate) {
         return fill;
     }
     while(fill !== false && visited.indexOf(fill) === -1){
-        if (!(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.g)(fill)) {
+        if (!(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.g)(fill)) {
             return fill;
         }
         target = sources[fill];
@@ -16925,11 +16989,11 @@ function _resolveTarget(sources, index, propagate) {
 }
  function _decodeFill(line, index, count) {
      const fill = parseFillOption(line);
-    if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.i)(fill)) {
+    if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.i)(fill)) {
         return isNaN(fill.value) ? false : fill;
     }
     let target = parseFloat(fill);
-    if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.g)(target) && Math.floor(target) === target) {
+    if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.g)(target) && Math.floor(target) === target) {
         return decodeTargetIndex(fill[0], index, target, count);
     }
     return [
@@ -16955,7 +17019,7 @@ function decodeTargetIndex(firstCh, index, target, count) {
         pixel = scale.bottom;
     } else if (fill === 'end') {
         pixel = scale.top;
-    } else if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.i)(fill)) {
+    } else if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.i)(fill)) {
         pixel = scale.getPixelForValue(fill.value);
     } else if (scale.getBasePixel) {
         pixel = scale.getBasePixel();
@@ -16968,7 +17032,7 @@ function decodeTargetIndex(firstCh, index, target, count) {
         value = startValue;
     } else if (fill === 'end') {
         value = scale.options.reverse ? scale.min : scale.max;
-    } else if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.i)(fill)) {
+    } else if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.i)(fill)) {
         value = fill.value;
     } else {
         value = scale.getBaseValue();
@@ -16978,7 +17042,7 @@ function decodeTargetIndex(firstCh, index, target, count) {
  function parseFillOption(line) {
     const options = line.options;
     const fillOption = options.fill;
-    let fill = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(fillOption && fillOption.target, fillOption);
+    let fill = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(fillOption && fillOption.target, fillOption);
     if (fill === undefined) {
         fill = !!options.backgroundColor;
     }
@@ -17059,7 +17123,7 @@ function _buildStackLine(source) {
         const segment = segments[i];
         const firstValue = linePoints[segment.start][property];
         const lastValue = linePoints[segment.end][property];
-        if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ak)(pointValue, firstValue, lastValue)) {
+        if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ak)(pointValue, firstValue, lastValue)) {
             first = pointValue === firstValue;
             last = pointValue === lastValue;
             break;
@@ -17082,7 +17146,7 @@ class simpleArc {
         const { x , y , radius  } = this;
         bounds = bounds || {
             start: 0,
-            end: _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.T
+            end: _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.T
         };
         ctx.arc(x, y, radius, bounds.end, bounds.start, true);
         return !opts.bounds;
@@ -17100,7 +17164,7 @@ class simpleArc {
 
 function _getTarget(source) {
     const { chart , fill , line  } = source;
-    if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.g)(fill)) {
+    if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.g)(fill)) {
         return getLineByIndex(chart, fill);
     }
     if (fill === 'stack') {
@@ -17130,7 +17194,7 @@ function computeBoundary(source) {
 function computeLinearBoundary(source) {
     const { scale ={} , fill  } = source;
     const pixel = _getTargetPixel(fill, scale);
-    if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.g)(pixel)) {
+    if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.g)(pixel)) {
         const horizontal = scale.isHorizontal();
         return {
             x: horizontal ? pixel : null,
@@ -17168,9 +17232,9 @@ function _drawfill(ctx, source, area) {
     const color = lineOpts.backgroundColor;
     const { above =color , below =color  } = fillOption || {};
     const meta = chart.getDatasetMeta(index);
-    const clip = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ah)(chart, meta);
+    const clip = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ah)(chart, meta);
     if (target && line.points.length) {
-        (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Y)(ctx, area);
+        (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Y)(ctx, clipToIndexBounds(area, meta.iScale));
         doFill(ctx, {
             line,
             target,
@@ -17181,8 +17245,26 @@ function _drawfill(ctx, source, area) {
             axis,
             clip
         });
-        (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.$)(ctx);
+        (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.$)(ctx);
     }
+}
+function clipToIndexBounds(area, iScale) {
+    if (!iScale || iScale.getPointPositionForValue) {
+        return area;
+    }
+    const p1 = iScale.getPixelForValue(iScale.min);
+    const p2 = iScale.getPixelForValue(iScale.max);
+    const lo = Math.min(p1, p2);
+    const hi = Math.max(p1, p2);
+    return iScale.isHorizontal() ? {
+        ...area,
+        left: Math.max(area.left, lo),
+        right: Math.min(area.right, hi)
+    } : {
+        ...area,
+        top: Math.max(area.top, lo),
+        bottom: Math.min(area.bottom, hi)
+    };
 }
 function doFill(ctx, cfg) {
     const { line , target , above , below , area , scale , clip  } = cfg;
@@ -17485,7 +17567,7 @@ class Legend extends Element {
     }
     buildLabels() {
         const labelOpts = this.options.labels || {};
-        let legendItems = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Q)(labelOpts.generateLabels, [
+        let legendItems = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Q)(labelOpts.generateLabels, [
             this.chart
         ], this) || [];
         if (labelOpts.filter) {
@@ -17506,7 +17588,7 @@ class Legend extends Element {
             return;
         }
         const labelOpts = options.labels;
-        const labelFont = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a0)(labelOpts.font);
+        const labelFont = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a0)(labelOpts.font);
         const fontSize = labelFont.size;
         const titleHeight = this._computeTitleHeight();
         const { boxWidth , itemHeight  } = getBoxSize(labelOpts, fontSize);
@@ -17598,14 +17680,14 @@ class Legend extends Element {
         }
         const titleHeight = this._computeTitleHeight();
         const { legendHitBoxes: hitboxes , options: { align , labels: { padding  } , rtl  }  } = this;
-        const rtlHelper = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aA)(rtl, this.left, this.width);
+        const rtlHelper = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aA)(rtl, this.left, this.width);
         if (this.isHorizontal()) {
             let row = 0;
-            let left = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a2)(align, this.left + padding, this.right - this.lineWidths[row]);
+            let left = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a2)(align, this.left + padding, this.right - this.lineWidths[row]);
             for (const hitbox of hitboxes){
                 if (row !== hitbox.row) {
                     row = hitbox.row;
-                    left = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a2)(align, this.left + padding, this.right - this.lineWidths[row]);
+                    left = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a2)(align, this.left + padding, this.right - this.lineWidths[row]);
                 }
                 hitbox.top += this.top + titleHeight + padding;
                 hitbox.left = rtlHelper.leftForLtr(rtlHelper.x(left), hitbox.width);
@@ -17613,11 +17695,11 @@ class Legend extends Element {
             }
         } else {
             let col = 0;
-            let top = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a2)(align, this.top + titleHeight + padding, this.bottom - this.columnSizes[col].height);
+            let top = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a2)(align, this.top + titleHeight + padding, this.bottom - this.columnSizes[col].height);
             for (const hitbox of hitboxes){
                 if (hitbox.col !== col) {
                     col = hitbox.col;
-                    top = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a2)(align, this.top + titleHeight + padding, this.bottom - this.columnSizes[col].height);
+                    top = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a2)(align, this.top + titleHeight + padding, this.bottom - this.columnSizes[col].height);
                 }
                 hitbox.top = top;
                 hitbox.left += this.left + padding;
@@ -17632,17 +17714,17 @@ class Legend extends Element {
     draw() {
         if (this.options.display) {
             const ctx = this.ctx;
-            (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Y)(ctx, this);
+            (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Y)(ctx, this);
             this._draw();
-            (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.$)(ctx);
+            (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.$)(ctx);
         }
     }
  _draw() {
         const { options: opts , columnSizes , lineWidths , ctx  } = this;
         const { align , labels: labelOpts  } = opts;
-        const defaultColor = _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.d.color;
-        const rtlHelper = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aA)(opts.rtl, this.left, this.width);
-        const labelFont = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a0)(labelOpts.font);
+        const defaultColor = _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.d.color;
+        const rtlHelper = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aA)(opts.rtl, this.left, this.width);
+        const labelFont = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a0)(labelOpts.font);
         const { padding  } = labelOpts;
         const fontSize = labelFont.size;
         const halfFontSize = fontSize / 2;
@@ -17658,14 +17740,14 @@ class Legend extends Element {
                 return;
             }
             ctx.save();
-            const lineWidth = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(legendItem.lineWidth, 1);
-            ctx.fillStyle = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(legendItem.fillStyle, defaultColor);
-            ctx.lineCap = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(legendItem.lineCap, 'butt');
-            ctx.lineDashOffset = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(legendItem.lineDashOffset, 0);
-            ctx.lineJoin = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(legendItem.lineJoin, 'miter');
+            const lineWidth = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(legendItem.lineWidth, 1);
+            ctx.fillStyle = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(legendItem.fillStyle, defaultColor);
+            ctx.lineCap = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(legendItem.lineCap, 'butt');
+            ctx.lineDashOffset = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(legendItem.lineDashOffset, 0);
+            ctx.lineJoin = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(legendItem.lineJoin, 'miter');
             ctx.lineWidth = lineWidth;
-            ctx.strokeStyle = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(legendItem.strokeStyle, defaultColor);
-            ctx.setLineDash((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(legendItem.lineDash, []));
+            ctx.strokeStyle = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(legendItem.strokeStyle, defaultColor);
+            ctx.setLineDash((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(legendItem.lineDash, []));
             if (labelOpts.usePointStyle) {
                 const drawOptions = {
                     radius: boxHeight * Math.SQRT2 / 2,
@@ -17675,14 +17757,14 @@ class Legend extends Element {
                 };
                 const centerX = rtlHelper.xPlus(x, boxWidth / 2);
                 const centerY = y + halfFontSize;
-                (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aE)(ctx, drawOptions, centerX, centerY, labelOpts.pointStyleWidth && boxWidth);
+                (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aE)(ctx, drawOptions, centerX, centerY, labelOpts.pointStyleWidth && boxWidth);
             } else {
                 const yBoxTop = y + Math.max((fontSize - boxHeight) / 2, 0);
                 const xBoxLeft = rtlHelper.leftForLtr(x, boxWidth);
-                const borderRadius = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ay)(legendItem.borderRadius);
+                const borderRadius = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ay)(legendItem.borderRadius);
                 ctx.beginPath();
                 if (Object.values(borderRadius).some((v)=>v !== 0)) {
-                    (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aw)(ctx, {
+                    (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aw)(ctx, {
                         x: xBoxLeft,
                         y: yBoxTop,
                         w: boxWidth,
@@ -17700,7 +17782,7 @@ class Legend extends Element {
             ctx.restore();
         };
         const fillText = function(x, y, legendItem) {
-            (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Z)(ctx, legendItem.text, x, y + itemHeight / 2, labelFont, {
+            (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Z)(ctx, legendItem.text, x, y + itemHeight / 2, labelFont, {
                 strikethrough: legendItem.hidden,
                 textAlign: rtlHelper.textAlign(legendItem.textAlign)
             });
@@ -17709,18 +17791,18 @@ class Legend extends Element {
         const titleHeight = this._computeTitleHeight();
         if (isHorizontal) {
             cursor = {
-                x: (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a2)(align, this.left + padding, this.right - lineWidths[0]),
+                x: (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a2)(align, this.left + padding, this.right - lineWidths[0]),
                 y: this.top + padding + titleHeight,
                 line: 0
             };
         } else {
             cursor = {
                 x: this.left + padding,
-                y: (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a2)(align, this.top + titleHeight + padding, this.bottom - columnSizes[0].height),
+                y: (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a2)(align, this.top + titleHeight + padding, this.bottom - columnSizes[0].height),
                 line: 0
             };
         }
-        ;(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aB)(this.ctx, opts.textDirection);
+        ;(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aB)(this.ctx, opts.textDirection);
         const lineHeight = itemHeight + padding;
         this.legendItems.forEach((legendItem, i)=>{
             ctx.strokeStyle = legendItem.fontColor;
@@ -17735,16 +17817,16 @@ class Legend extends Element {
                 if (i > 0 && x + width + padding > this.right) {
                     y = cursor.y += lineHeight;
                     cursor.line++;
-                    x = cursor.x = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a2)(align, this.left + padding, this.right - lineWidths[cursor.line]);
+                    x = cursor.x = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a2)(align, this.left + padding, this.right - lineWidths[cursor.line]);
                 }
             } else if (i > 0 && y + lineHeight > this.bottom) {
                 x = cursor.x = x + columnSizes[cursor.line].width + padding;
                 cursor.line++;
-                y = cursor.y = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a2)(align, this.top + titleHeight + padding, this.bottom - columnSizes[cursor.line].height);
+                y = cursor.y = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a2)(align, this.top + titleHeight + padding, this.bottom - columnSizes[cursor.line].height);
             }
             const realX = rtlHelper.x(x);
             drawLegendBox(realX, y, legendItem);
-            x = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aC)(textAlign, x + boxWidth + halfFontSize, isHorizontal ? x + width : this.right, opts.rtl);
+            x = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aC)(textAlign, x + boxWidth + halfFontSize, isHorizontal ? x + width : this.right, opts.rtl);
             fillText(rtlHelper.x(x), y, legendItem);
             if (isHorizontal) {
                 cursor.x += width + padding;
@@ -17755,17 +17837,17 @@ class Legend extends Element {
                 cursor.y += lineHeight;
             }
         });
-        (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aD)(this.ctx, opts.textDirection);
+        (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aD)(this.ctx, opts.textDirection);
     }
  drawTitle() {
         const opts = this.options;
         const titleOpts = opts.title;
-        const titleFont = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a0)(titleOpts.font);
-        const titlePadding = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.E)(titleOpts.padding);
+        const titleFont = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a0)(titleOpts.font);
+        const titlePadding = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.E)(titleOpts.padding);
         if (!titleOpts.display) {
             return;
         }
-        const rtlHelper = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aA)(opts.rtl, this.left, this.width);
+        const rtlHelper = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aA)(opts.rtl, this.left, this.width);
         const ctx = this.ctx;
         const position = titleOpts.position;
         const halfFontSize = titleFont.size / 2;
@@ -17776,32 +17858,32 @@ class Legend extends Element {
         if (this.isHorizontal()) {
             maxWidth = Math.max(...this.lineWidths);
             y = this.top + topPaddingPlusHalfFontSize;
-            left = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a2)(opts.align, left, this.right - maxWidth);
+            left = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a2)(opts.align, left, this.right - maxWidth);
         } else {
             const maxHeight = this.columnSizes.reduce((acc, size)=>Math.max(acc, size.height), 0);
-            y = topPaddingPlusHalfFontSize + (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a2)(opts.align, this.top, this.bottom - maxHeight - opts.labels.padding - this._computeTitleHeight());
+            y = topPaddingPlusHalfFontSize + (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a2)(opts.align, this.top, this.bottom - maxHeight - opts.labels.padding - this._computeTitleHeight());
         }
-        const x = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a2)(position, left, left + maxWidth);
-        ctx.textAlign = rtlHelper.textAlign((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a1)(position));
+        const x = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a2)(position, left, left + maxWidth);
+        ctx.textAlign = rtlHelper.textAlign((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a1)(position));
         ctx.textBaseline = 'middle';
         ctx.strokeStyle = titleOpts.color;
         ctx.fillStyle = titleOpts.color;
         ctx.font = titleFont.string;
-        (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Z)(ctx, titleOpts.text, x, y, titleFont);
+        (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Z)(ctx, titleOpts.text, x, y, titleFont);
     }
  _computeTitleHeight() {
         const titleOpts = this.options.title;
-        const titleFont = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a0)(titleOpts.font);
-        const titlePadding = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.E)(titleOpts.padding);
+        const titleFont = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a0)(titleOpts.font);
+        const titlePadding = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.E)(titleOpts.padding);
         return titleOpts.display ? titleFont.lineHeight + titlePadding.height : 0;
     }
  _getLegendItemAt(x, y) {
         let i, hitBox, lh;
-        if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ak)(x, this.left, this.right) && (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ak)(y, this.top, this.bottom)) {
+        if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ak)(x, this.left, this.right) && (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ak)(y, this.top, this.bottom)) {
             lh = this.legendHitBoxes;
             for(i = 0; i < lh.length; ++i){
                 hitBox = lh[i];
-                if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ak)(x, hitBox.left, hitBox.left + hitBox.width) && (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ak)(y, hitBox.top, hitBox.top + hitBox.height)) {
+                if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ak)(x, hitBox.left, hitBox.left + hitBox.width) && (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ak)(y, hitBox.top, hitBox.top + hitBox.height)) {
                     return this.legendItems[i];
                 }
             }
@@ -17818,7 +17900,7 @@ class Legend extends Element {
             const previous = this._hoveredItem;
             const sameItem = itemsEqual(previous, hoveredItem);
             if (previous && !sameItem) {
-                (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Q)(opts.onLeave, [
+                (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Q)(opts.onLeave, [
                     e,
                     previous,
                     this
@@ -17826,14 +17908,14 @@ class Legend extends Element {
             }
             this._hoveredItem = hoveredItem;
             if (hoveredItem && !sameItem) {
-                (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Q)(opts.onHover, [
+                (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Q)(opts.onHover, [
                     e,
                     hoveredItem,
                     this
                 ], this);
             }
         } else if (hoveredItem) {
-            (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Q)(opts.onClick, [
+            (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Q)(opts.onClick, [
                 e,
                 hoveredItem,
                 this
@@ -17936,7 +18018,7 @@ var plugin_legend = {
                 const { labels: { usePointStyle , pointStyle , textAlign , color , useBorderRadius , borderRadius  }  } = chart.legend.options;
                 return chart._getSortedDatasetMetas().map((meta)=>{
                     const style = meta.controller.getStyle(usePointStyle ? 0 : undefined);
-                    const borderWidth = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.E)(style.borderWidth);
+                    const borderWidth = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.E)(style.borderWidth);
                     return {
                         text: datasets[meta.index].label,
                         fillStyle: style.backgroundColor,
@@ -18003,9 +18085,9 @@ class Title extends Element {
         }
         this.width = this.right = maxWidth;
         this.height = this.bottom = maxHeight;
-        const lineCount = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.b)(opts.text) ? opts.text.length : 1;
-        this._padding = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.E)(opts.padding);
-        const textSize = lineCount * (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a0)(opts.font).lineHeight + this._padding.height;
+        const lineCount = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.b)(opts.text) ? opts.text.length : 1;
+        this._padding = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.E)(opts.padding);
+        const textSize = lineCount * (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a0)(opts.font).lineHeight + this._padding.height;
         if (this.isHorizontal()) {
             this.height = textSize;
         } else {
@@ -18022,18 +18104,18 @@ class Title extends Element {
         let rotation = 0;
         let maxWidth, titleX, titleY;
         if (this.isHorizontal()) {
-            titleX = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a2)(align, left, right);
+            titleX = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a2)(align, left, right);
             titleY = top + offset;
             maxWidth = right - left;
         } else {
             if (options.position === 'left') {
                 titleX = left + offset;
-                titleY = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a2)(align, bottom, top);
-                rotation = _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.P * -0.5;
+                titleY = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a2)(align, bottom, top);
+                rotation = _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.P * -0.5;
             } else {
                 titleX = right - offset;
-                titleY = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a2)(align, top, bottom);
-                rotation = _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.P * 0.5;
+                titleY = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a2)(align, top, bottom);
+                rotation = _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.P * 0.5;
             }
             maxWidth = bottom - top;
         }
@@ -18050,15 +18132,15 @@ class Title extends Element {
         if (!opts.display) {
             return;
         }
-        const fontOpts = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a0)(opts.font);
+        const fontOpts = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a0)(opts.font);
         const lineHeight = fontOpts.lineHeight;
         const offset = lineHeight / 2 + this._padding.top;
         const { titleX , titleY , maxWidth , rotation  } = this._drawArgs(offset);
-        (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Z)(ctx, opts.text, 0, 0, fontOpts, {
+        (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Z)(ctx, opts.text, 0, 0, fontOpts, {
             color: opts.color,
             maxWidth,
             rotation,
-            textAlign: (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a1)(opts.align),
+            textAlign: (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a1)(opts.align),
             textBaseline: 'middle',
             translation: [
                 titleX,
@@ -18198,7 +18280,7 @@ const positioners = {
             const el = items[i].element;
             if (el && el.hasValue()) {
                 const center = el.getCenterPoint();
-                const d = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aF)(eventPosition, center);
+                const d = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aF)(eventPosition, center);
                 if (d < minDistance) {
                     minDistance = d;
                     nearestElement = el;
@@ -18218,7 +18300,7 @@ const positioners = {
 };
 function pushOrConcat(base, toPush) {
     if (toPush) {
-        if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.b)(toPush)) {
+        if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.b)(toPush)) {
             Array.prototype.push.apply(base, toPush);
         } else {
             base.push(toPush);
@@ -18252,13 +18334,13 @@ function pushOrConcat(base, toPush) {
     const ctx = tooltip.chart.ctx;
     const { body , footer , title  } = tooltip;
     const { boxWidth , boxHeight  } = options;
-    const bodyFont = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a0)(options.bodyFont);
-    const titleFont = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a0)(options.titleFont);
-    const footerFont = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a0)(options.footerFont);
+    const bodyFont = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a0)(options.bodyFont);
+    const titleFont = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a0)(options.titleFont);
+    const footerFont = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a0)(options.footerFont);
     const titleLineCount = title.length;
     const footerLineCount = footer.length;
     const bodyLineItemCount = body.length;
-    const padding = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.E)(options.padding);
+    const padding = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.E)(options.padding);
     let height = padding.height;
     let width = 0;
     let combinedBodyLength = body.reduce((count, bodyItem)=>count + bodyItem.before.length + bodyItem.lines.length + bodyItem.after.length, 0);
@@ -18279,18 +18361,18 @@ function pushOrConcat(base, toPush) {
     };
     ctx.save();
     ctx.font = titleFont.string;
-    (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.F)(tooltip.title, maxLineWidth);
+    (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.F)(tooltip.title, maxLineWidth);
     ctx.font = bodyFont.string;
-    (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.F)(tooltip.beforeBody.concat(tooltip.afterBody), maxLineWidth);
+    (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.F)(tooltip.beforeBody.concat(tooltip.afterBody), maxLineWidth);
     widthPadding = options.displayColors ? boxWidth + 2 + options.boxPadding : 0;
-    (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.F)(body, (bodyItem)=>{
-        (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.F)(bodyItem.before, maxLineWidth);
-        (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.F)(bodyItem.lines, maxLineWidth);
-        (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.F)(bodyItem.after, maxLineWidth);
+    (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.F)(body, (bodyItem)=>{
+        (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.F)(bodyItem.before, maxLineWidth);
+        (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.F)(bodyItem.lines, maxLineWidth);
+        (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.F)(bodyItem.after, maxLineWidth);
     });
     widthPadding = 0;
     ctx.font = footerFont.string;
-    (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.F)(tooltip.footer, maxLineWidth);
+    (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.F)(tooltip.footer, maxLineWidth);
     ctx.restore();
     width += padding.width;
     return {
@@ -18364,7 +18446,7 @@ function alignY(size, yAlign, paddingAndSize) {
     const { caretSize , caretPadding , cornerRadius  } = options;
     const { xAlign , yAlign  } = alignment;
     const paddingAndSize = caretSize + caretPadding;
-    const { topLeft , topRight , bottomLeft , bottomRight  } = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ay)(cornerRadius);
+    const { topLeft , topRight , bottomLeft , bottomRight  } = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ay)(cornerRadius);
     let x = alignX(size, xAlign);
     const y = alignY(size, yAlign, paddingAndSize);
     if (yAlign === 'center') {
@@ -18379,19 +18461,19 @@ function alignY(size, yAlign, paddingAndSize) {
         x += Math.max(topRight, bottomRight) + caretSize;
     }
     return {
-        x: (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.S)(x, 0, chart.width - size.width),
-        y: (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.S)(y, 0, chart.height - size.height)
+        x: (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.S)(x, 0, chart.width - size.width),
+        y: (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.S)(y, 0, chart.height - size.height)
     };
 }
 function getAlignedX(tooltip, align, options) {
-    const padding = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.E)(options.padding);
+    const padding = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.E)(options.padding);
     return align === 'center' ? tooltip.x + tooltip.width / 2 : align === 'right' ? tooltip.x + tooltip.width - padding.right : tooltip.x + padding.left;
 }
  function getBeforeAfterBodyLines(callback) {
     return pushOrConcat([], splitNewlines(callback));
 }
 function createTooltipContext(parent, tooltip, tooltipItems) {
-    return (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.j)(parent, {
+    return (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.j)(parent, {
         tooltip,
         tooltipItems,
         type: 'tooltip'
@@ -18402,7 +18484,7 @@ function overrideCallbacks(callbacks, context) {
     return override ? callbacks.override(override) : callbacks;
 }
 const defaultCallbacks = {
-    beforeTitle: _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aG,
+    beforeTitle: _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aG,
     title (tooltipItems) {
         if (tooltipItems.length > 0) {
             const item = tooltipItems[0];
@@ -18418,9 +18500,9 @@ const defaultCallbacks = {
         }
         return '';
     },
-    afterTitle: _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aG,
-    beforeBody: _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aG,
-    beforeLabel: _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aG,
+    afterTitle: _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aG,
+    beforeBody: _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aG,
+    beforeLabel: _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aG,
     label (tooltipItem) {
         if (this && this.options && this.options.mode === 'dataset') {
             return tooltipItem.label + ': ' + tooltipItem.formattedValue || tooltipItem.formattedValue;
@@ -18430,7 +18512,7 @@ const defaultCallbacks = {
             label += ': ';
         }
         const value = tooltipItem.formattedValue;
-        if (!(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.k)(value)) {
+        if (!(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.k)(value)) {
             label += value;
         }
         return label;
@@ -18458,11 +18540,11 @@ const defaultCallbacks = {
             rotation: options.rotation
         };
     },
-    afterLabel: _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aG,
-    afterBody: _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aG,
-    beforeFooter: _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aG,
-    footer: _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aG,
-    afterFooter: _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aG
+    afterLabel: _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aG,
+    afterBody: _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aG,
+    beforeFooter: _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aG,
+    footer: _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aG,
+    afterFooter: _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aG
 };
  function invokeCallbackWithFallback(callbacks, name, ctx, arg) {
     const result = callbacks[name].call(ctx, arg);
@@ -18542,7 +18624,7 @@ class Tooltip extends Element {
     getBody(tooltipItems, options) {
         const { callbacks  } = options;
         const bodyItems = [];
-        (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.F)(tooltipItems, (context)=>{
+        (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.F)(tooltipItems, (context)=>{
             const bodyItem = {
                 before: [],
                 lines: [],
@@ -18587,7 +18669,7 @@ class Tooltip extends Element {
         if (options.itemSort) {
             tooltipItems = tooltipItems.sort((a, b)=>options.itemSort(a, b, data));
         }
-        ;(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.F)(tooltipItems, (context)=>{
+        ;(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.F)(tooltipItems, (context)=>{
             const scoped = overrideCallbacks(options.callbacks, context);
             labelColors.push(invokeCallbackWithFallback(scoped, 'labelColor', this, context));
             labelPointStyles.push(invokeCallbackWithFallback(scoped, 'labelPointStyle', this, context));
@@ -18656,7 +18738,7 @@ class Tooltip extends Element {
     getCaretPosition(tooltipPoint, size, options) {
         const { xAlign , yAlign  } = this;
         const { caretSize , cornerRadius  } = options;
-        const { topLeft , topRight , bottomLeft , bottomRight  } = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ay)(cornerRadius);
+        const { topLeft , topRight , bottomLeft , bottomRight  } = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ay)(cornerRadius);
         const { x: ptX , y: ptY  } = tooltipPoint;
         const { width , height  } = size;
         let x1, x2, x3, y1, y2, y3;
@@ -18709,11 +18791,11 @@ class Tooltip extends Element {
         const length = title.length;
         let titleFont, titleSpacing, i;
         if (length) {
-            const rtlHelper = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aA)(options.rtl, this.x, this.width);
+            const rtlHelper = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aA)(options.rtl, this.x, this.width);
             pt.x = getAlignedX(this, options.titleAlign, options);
             ctx.textAlign = rtlHelper.textAlign(options.titleAlign);
             ctx.textBaseline = 'middle';
-            titleFont = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a0)(options.titleFont);
+            titleFont = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a0)(options.titleFont);
             titleSpacing = options.titleSpacing;
             ctx.fillStyle = options.titleColor;
             ctx.font = titleFont.string;
@@ -18730,7 +18812,7 @@ class Tooltip extends Element {
         const labelColor = this.labelColors[i];
         const labelPointStyle = this.labelPointStyles[i];
         const { boxHeight , boxWidth  } = options;
-        const bodyFont = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a0)(options.bodyFont);
+        const bodyFont = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a0)(options.bodyFont);
         const colorX = getAlignedX(this, 'left', options);
         const rtlColorX = rtlHelper.x(colorX);
         const yOffSet = boxHeight < bodyFont.lineHeight ? (bodyFont.lineHeight - boxHeight) / 2 : 0;
@@ -18746,22 +18828,22 @@ class Tooltip extends Element {
             const centerY = colorY + boxHeight / 2;
             ctx.strokeStyle = options.multiKeyBackground;
             ctx.fillStyle = options.multiKeyBackground;
-            (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.av)(ctx, drawOptions, centerX, centerY);
+            (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.av)(ctx, drawOptions, centerX, centerY);
             ctx.strokeStyle = labelColor.borderColor;
             ctx.fillStyle = labelColor.backgroundColor;
-            (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.av)(ctx, drawOptions, centerX, centerY);
+            (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.av)(ctx, drawOptions, centerX, centerY);
         } else {
-            ctx.lineWidth = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.i)(labelColor.borderWidth) ? Math.max(...Object.values(labelColor.borderWidth)) : labelColor.borderWidth || 1;
+            ctx.lineWidth = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.i)(labelColor.borderWidth) ? Math.max(...Object.values(labelColor.borderWidth)) : labelColor.borderWidth || 1;
             ctx.strokeStyle = labelColor.borderColor;
             ctx.setLineDash(labelColor.borderDash || []);
             ctx.lineDashOffset = labelColor.borderDashOffset || 0;
             const outerX = rtlHelper.leftForLtr(rtlColorX, boxWidth);
             const innerX = rtlHelper.leftForLtr(rtlHelper.xPlus(rtlColorX, 1), boxWidth - 2);
-            const borderRadius = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ay)(labelColor.borderRadius);
+            const borderRadius = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ay)(labelColor.borderRadius);
             if (Object.values(borderRadius).some((v)=>v !== 0)) {
                 ctx.beginPath();
                 ctx.fillStyle = options.multiKeyBackground;
-                (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aw)(ctx, {
+                (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aw)(ctx, {
                     x: outerX,
                     y: colorY,
                     w: boxWidth,
@@ -18772,7 +18854,7 @@ class Tooltip extends Element {
                 ctx.stroke();
                 ctx.fillStyle = labelColor.backgroundColor;
                 ctx.beginPath();
-                (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aw)(ctx, {
+                (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aw)(ctx, {
                     x: innerX,
                     y: colorY + 1,
                     w: boxWidth - 2,
@@ -18793,10 +18875,10 @@ class Tooltip extends Element {
     drawBody(pt, ctx, options) {
         const { body  } = this;
         const { bodySpacing , bodyAlign , displayColors , boxHeight , boxWidth , boxPadding  } = options;
-        const bodyFont = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a0)(options.bodyFont);
+        const bodyFont = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a0)(options.bodyFont);
         let bodyLineHeight = bodyFont.lineHeight;
         let xLinePadding = 0;
-        const rtlHelper = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aA)(options.rtl, this.x, this.width);
+        const rtlHelper = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aA)(options.rtl, this.x, this.width);
         const fillLineOfText = function(line) {
             ctx.fillText(line, rtlHelper.x(pt.x + xLinePadding), pt.y + bodyLineHeight / 2);
             pt.y += bodyLineHeight + bodySpacing;
@@ -18808,13 +18890,13 @@ class Tooltip extends Element {
         ctx.font = bodyFont.string;
         pt.x = getAlignedX(this, bodyAlignForCalculation, options);
         ctx.fillStyle = options.bodyColor;
-        (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.F)(this.beforeBody, fillLineOfText);
+        (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.F)(this.beforeBody, fillLineOfText);
         xLinePadding = displayColors && bodyAlignForCalculation !== 'right' ? bodyAlign === 'center' ? boxWidth / 2 + boxPadding : boxWidth + 2 + boxPadding : 0;
         for(i = 0, ilen = body.length; i < ilen; ++i){
             bodyItem = body[i];
             textColor = this.labelTextColors[i];
             ctx.fillStyle = textColor;
-            (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.F)(bodyItem.before, fillLineOfText);
+            (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.F)(bodyItem.before, fillLineOfText);
             lines = bodyItem.lines;
             if (displayColors && lines.length) {
                 this._drawColorBox(ctx, pt, i, rtlHelper, options);
@@ -18824,11 +18906,11 @@ class Tooltip extends Element {
                 fillLineOfText(lines[j]);
                 bodyLineHeight = bodyFont.lineHeight;
             }
-            ;(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.F)(bodyItem.after, fillLineOfText);
+            ;(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.F)(bodyItem.after, fillLineOfText);
         }
         xLinePadding = 0;
         bodyLineHeight = bodyFont.lineHeight;
-        (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.F)(this.afterBody, fillLineOfText);
+        (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.F)(this.afterBody, fillLineOfText);
         pt.y -= bodySpacing;
     }
     drawFooter(pt, ctx, options) {
@@ -18836,12 +18918,12 @@ class Tooltip extends Element {
         const length = footer.length;
         let footerFont, i;
         if (length) {
-            const rtlHelper = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aA)(options.rtl, this.x, this.width);
+            const rtlHelper = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aA)(options.rtl, this.x, this.width);
             pt.x = getAlignedX(this, options.footerAlign, options);
             pt.y += options.footerMarginTop;
             ctx.textAlign = rtlHelper.textAlign(options.footerAlign);
             ctx.textBaseline = 'middle';
-            footerFont = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a0)(options.footerFont);
+            footerFont = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a0)(options.footerFont);
             ctx.fillStyle = options.footerColor;
             ctx.font = footerFont.string;
             for(i = 0; i < length; ++i){
@@ -18854,7 +18936,7 @@ class Tooltip extends Element {
         const { xAlign , yAlign  } = this;
         const { x , y  } = pt;
         const { width , height  } = tooltipSize;
-        const { topLeft , topRight , bottomLeft , bottomRight  } = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ay)(options.cornerRadius);
+        const { topLeft , topRight , bottomLeft , bottomRight  } = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ay)(options.cornerRadius);
         ctx.fillStyle = options.backgroundColor;
         ctx.strokeStyle = options.borderColor;
         ctx.lineWidth = options.borderWidth;
@@ -18930,18 +19012,18 @@ class Tooltip extends Element {
             y: this.y
         };
         opacity = Math.abs(opacity) < 1e-3 ? 0 : opacity;
-        const padding = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.E)(options.padding);
+        const padding = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.E)(options.padding);
         const hasTooltipContent = this.title.length || this.beforeBody.length || this.body.length || this.afterBody.length || this.footer.length;
         if (options.enabled && hasTooltipContent) {
             ctx.save();
             ctx.globalAlpha = opacity;
             this.drawBackground(pt, ctx, tooltipSize, options);
-            (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aB)(ctx, options.textDirection);
+            (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aB)(ctx, options.textDirection);
             pt.y += padding.top;
             this.drawTitle(pt, ctx, options);
             this.drawBody(pt, ctx, options);
             this.drawFooter(pt, ctx, options);
-            (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aD)(ctx, options.textDirection);
+            (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aD)(ctx, options.textDirection);
             ctx.restore();
         }
     }
@@ -18961,7 +19043,7 @@ class Tooltip extends Element {
                 index
             };
         });
-        const changed = !(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ai)(lastActive, active);
+        const changed = !(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ai)(lastActive, active);
         const positionChanged = this._positionChanged(active, eventPosition);
         if (changed || positionChanged) {
             this._active = active;
@@ -18979,7 +19061,7 @@ class Tooltip extends Element {
         const lastActive = this._active || [];
         const active = this._getActiveElements(e, lastActive, replay, inChartArea);
         const positionChanged = this._positionChanged(active, e);
-        const changed = replay || !(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ai)(active, lastActive) || positionChanged;
+        const changed = replay || !(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ai)(active, lastActive) || positionChanged;
         if (changed) {
             this._active = active;
             if (options.enabled || options.external) {
@@ -19170,7 +19252,7 @@ function findOrAddLabel(labels, raw, index, addedLabels) {
     const last = labels.lastIndexOf(raw);
     return first !== last ? index : first;
 }
-const validIndex = (index, max)=>index === null ? null : (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.S)(Math.round(index), 0, max);
+const validIndex = (index, max)=>index === null ? null : (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.S)(Math.round(index), 0, max);
 function _getLabelForValue(value) {
     const labels = this.getLabels();
     if (value >= 0 && value < labels.length) {
@@ -19205,11 +19287,11 @@ class CategoryScale extends Scale {
         super.init(scaleOptions);
     }
     parse(raw, index) {
-        if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.k)(raw)) {
+        if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.k)(raw)) {
             return null;
         }
         const labels = this.getLabels();
-        index = isFinite(index) && labels[index] === raw ? index : findOrAddLabel(labels, raw, (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(index, raw), this._addedLabels);
+        index = isFinite(index) && labels[index] === raw ? index : findOrAddLabel(labels, raw, (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(index, raw), this._addedLabels);
         return validIndex(index, labels.length - 1);
     }
     determineDataLimits() {
@@ -19279,11 +19361,11 @@ function generateTicks$1(generationOptions, dataRange) {
     const unit = step || 1;
     const maxSpaces = maxTicks - 1;
     const { min: rmin , max: rmax  } = dataRange;
-    const minDefined = !(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.k)(min);
-    const maxDefined = !(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.k)(max);
-    const countDefined = !(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.k)(count);
+    const minDefined = !(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.k)(min);
+    const maxDefined = !(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.k)(max);
+    const countDefined = !(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.k)(count);
     const minSpacing = (rmax - rmin) / (maxDigits + 1);
-    let spacing = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aI)((rmax - rmin) / maxSpaces / unit) * unit;
+    let spacing = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aI)((rmax - rmin) / maxSpaces / unit) * unit;
     let factor, niceMin, niceMax, numSpaces;
     if (spacing < MIN_SPACING && !minDefined && !maxDefined) {
         return [
@@ -19297,9 +19379,9 @@ function generateTicks$1(generationOptions, dataRange) {
     }
     numSpaces = Math.ceil(rmax / spacing) - Math.floor(rmin / spacing);
     if (numSpaces > maxSpaces) {
-        spacing = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aI)(numSpaces * spacing / maxSpaces / unit) * unit;
+        spacing = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aI)(numSpaces * spacing / maxSpaces / unit) * unit;
     }
-    if (!(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.k)(precision)) {
+    if (!(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.k)(precision)) {
         factor = Math.pow(10, precision);
         spacing = Math.ceil(spacing * factor) / factor;
     }
@@ -19310,7 +19392,7 @@ function generateTicks$1(generationOptions, dataRange) {
         niceMin = rmin;
         niceMax = rmax;
     }
-    if (minDefined && maxDefined && step && (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aJ)((max - min) / step, spacing / 1000)) {
+    if (minDefined && maxDefined && step && (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aJ)((max - min) / step, spacing / 1000)) {
         numSpaces = Math.round(Math.min((max - min) / spacing, maxTicks));
         spacing = (max - min) / numSpaces;
         niceMin = min;
@@ -19322,14 +19404,14 @@ function generateTicks$1(generationOptions, dataRange) {
         spacing = (niceMax - niceMin) / numSpaces;
     } else {
         numSpaces = (niceMax - niceMin) / spacing;
-        if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aK)(numSpaces, Math.round(numSpaces), spacing / 1000)) {
+        if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aK)(numSpaces, Math.round(numSpaces), spacing / 1000)) {
             numSpaces = Math.round(numSpaces);
         } else {
             numSpaces = Math.ceil(numSpaces);
         }
     }
-    const decimalPlaces = Math.max((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aL)(spacing), (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aL)(niceMin));
-    factor = Math.pow(10, (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.k)(precision) ? decimalPlaces : precision);
+    const decimalPlaces = Math.max((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aL)(spacing), (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aL)(niceMin));
+    factor = Math.pow(10, (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.k)(precision) ? decimalPlaces : precision);
     niceMin = Math.round(niceMin * factor) / factor;
     niceMax = Math.round(niceMax * factor) / factor;
     let j = 0;
@@ -19341,7 +19423,7 @@ function generateTicks$1(generationOptions, dataRange) {
             if (niceMin < min) {
                 j++;
             }
-            if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aK)(Math.round((niceMin + j * spacing) * factor) / factor, min, relativeLabelSize(min, minSpacing, generationOptions))) {
+            if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aK)(Math.round((niceMin + j * spacing) * factor) / factor, min, relativeLabelSize(min, minSpacing, generationOptions))) {
                 j++;
             }
         } else if (niceMin < min) {
@@ -19358,7 +19440,7 @@ function generateTicks$1(generationOptions, dataRange) {
         });
     }
     if (maxDefined && includeBounds && niceMax !== max) {
-        if (ticks.length && (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aK)(ticks[ticks.length - 1].value, max, relativeLabelSize(max, minSpacing, generationOptions))) {
+        if (ticks.length && (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aK)(ticks[ticks.length - 1].value, max, relativeLabelSize(max, minSpacing, generationOptions))) {
             ticks[ticks.length - 1].value = max;
         } else {
             ticks.push({
@@ -19373,7 +19455,7 @@ function generateTicks$1(generationOptions, dataRange) {
     return ticks;
 }
 function relativeLabelSize(value, minSpacing, { horizontal , minRotation  }) {
-    const rad = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.t)(minRotation);
+    const rad = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.t)(minRotation);
     const ratio = (horizontal ? Math.sin(rad) : Math.cos(rad)) || 0.001;
     const length = 0.75 * minSpacing * ('' + value).length;
     return Math.min(minSpacing / ratio, length);
@@ -19388,7 +19470,7 @@ class LinearScaleBase extends Scale {
         this._valueRange = 0;
     }
     parse(raw, index) {
-        if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.k)(raw)) {
+        if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.k)(raw)) {
             return null;
         }
         if ((typeof raw === 'number' || raw instanceof Number) && !isFinite(+raw)) {
@@ -19403,8 +19485,8 @@ class LinearScaleBase extends Scale {
         const setMin = (v)=>min = minDefined ? min : v;
         const setMax = (v)=>max = maxDefined ? max : v;
         if (beginAtZero) {
-            const minSign = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.s)(min);
-            const maxSign = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.s)(max);
+            const minSign = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.s)(min);
+            const maxSign = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.s)(max);
             if (minSign < 0 && maxSign < 0) {
                 setMax(0);
             } else if (minSign > 0 && maxSign > 0) {
@@ -19464,7 +19546,7 @@ class LinearScaleBase extends Scale {
         const dataRange = this._range || this;
         const ticks = generateTicks$1(numericGeneratorOptions, dataRange);
         if (opts.bounds === 'ticks') {
-            (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aH)(ticks, this, 'value');
+            (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aH)(ticks, this, 'value');
         }
         if (opts.reverse) {
             ticks.reverse();
@@ -19491,7 +19573,7 @@ class LinearScaleBase extends Scale {
         this._valueRange = end - start;
     }
     getLabelForValue(value) {
-        return (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.o)(value, this.chart.options.locale, this.options.ticks.format);
+        return (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.o)(value, this.chart.options.locale, this.options.ticks.format);
     }
 }
 
@@ -19499,19 +19581,19 @@ class LinearScale extends LinearScaleBase {
     static id = 'linear';
  static defaults = {
         ticks: {
-            callback: _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aM.formatters.numeric
+            callback: _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aM.formatters.numeric
         }
     };
     determineDataLimits() {
         const { min , max  } = this.getMinMax(true);
-        this.min = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.g)(min) ? min : 0;
-        this.max = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.g)(max) ? max : 1;
+        this.min = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.g)(min) ? min : 0;
+        this.max = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.g)(max) ? max : 1;
         this.handleTickRangeOptions();
     }
  computeTickLimit() {
         const horizontal = this.isHorizontal();
         const length = horizontal ? this.width : this.height;
-        const minRotation = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.t)(this.options.ticks.minRotation);
+        const minRotation = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.t)(this.options.ticks.minRotation);
         const ratio = (horizontal ? Math.sin(minRotation) : Math.cos(minRotation)) || 0.001;
         const tickFont = this._resolveTickFontOptions(0);
         return Math.ceil(length / Math.min(40, tickFont.lineHeight / ratio));
@@ -19524,7 +19606,7 @@ class LinearScale extends LinearScaleBase {
     }
 }
 
-const log10Floor = (v)=>Math.floor((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aN)(v));
+const log10Floor = (v)=>Math.floor((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aN)(v));
 const changeExponent = (v, m)=>Math.pow(10, log10Floor(v) + m);
 function isMajor(tickVal) {
     const remain = tickVal / Math.pow(10, log10Floor(tickVal));
@@ -19548,7 +19630,7 @@ function startExp(min, max) {
     return Math.min(rangeExp, log10Floor(min));
 }
  function generateTicks(generationOptions, { min , max  }) {
-    min = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.O)(generationOptions.min, min);
+    min = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.O)(generationOptions.min, min);
     const ticks = [];
     const minExp = log10Floor(min);
     let exp = startExp(min, max);
@@ -19558,7 +19640,7 @@ function startExp(min, max) {
     const start = Math.round((min - base) * precision) / precision;
     const offset = Math.floor((min - base) / stepSize / 10) * stepSize * 10;
     let significand = Math.floor((start - offset) / Math.pow(10, exp));
-    let value = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.O)(generationOptions.min, Math.round((base + offset + significand * Math.pow(10, exp)) * precision) / precision);
+    let value = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.O)(generationOptions.min, Math.round((base + offset + significand * Math.pow(10, exp)) * precision) / precision);
     while(value < max){
         ticks.push({
             value,
@@ -19577,7 +19659,7 @@ function startExp(min, max) {
         }
         value = Math.round((base + offset + significand * Math.pow(10, exp)) * precision) / precision;
     }
-    const lastTick = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.O)(generationOptions.max, value);
+    const lastTick = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.O)(generationOptions.max, value);
     ticks.push({
         value: lastTick,
         major: isMajor(lastTick),
@@ -19589,7 +19671,7 @@ class LogarithmicScale extends Scale {
     static id = 'logarithmic';
  static defaults = {
         ticks: {
-            callback: _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aM.formatters.logarithmic,
+            callback: _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aM.formatters.logarithmic,
             major: {
                 enabled: true
             }
@@ -19611,16 +19693,16 @@ class LogarithmicScale extends Scale {
             this._zero = true;
             return undefined;
         }
-        return (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.g)(value) && value > 0 ? value : null;
+        return (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.g)(value) && value > 0 ? value : null;
     }
     determineDataLimits() {
         const { min , max  } = this.getMinMax(true);
-        this.min = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.g)(min) ? Math.max(0, min) : null;
-        this.max = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.g)(max) ? Math.max(0, max) : null;
+        this.min = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.g)(min) ? Math.max(0, min) : null;
+        this.max = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.g)(max) ? Math.max(0, max) : null;
         if (this.options.beginAtZero) {
             this._zero = true;
         }
-        if (this._zero && this.min !== this._suggestedMin && !(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.g)(this._userMin)) {
+        if (this._zero && this.min !== this._suggestedMin && !(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.g)(this._userMin)) {
             this.min = min === changeExponent(this.min, 0) ? changeExponent(this.min, -1) : changeExponent(this.min, 0);
         }
         this.handleTickRangeOptions();
@@ -19657,7 +19739,7 @@ class LogarithmicScale extends Scale {
         };
         const ticks = generateTicks(generationOptions, this);
         if (opts.bounds === 'ticks') {
-            (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aH)(ticks, this, 'value');
+            (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aH)(ticks, this, 'value');
         }
         if (opts.reverse) {
             ticks.reverse();
@@ -19670,13 +19752,13 @@ class LogarithmicScale extends Scale {
         return ticks;
     }
  getLabelForValue(value) {
-        return value === undefined ? '0' : (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.o)(value, this.chart.options.locale, this.options.ticks.format);
+        return value === undefined ? '0' : (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.o)(value, this.chart.options.locale, this.options.ticks.format);
     }
  configure() {
         const start = this.min;
         super.configure();
-        this._startValue = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aN)(start);
-        this._valueRange = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aN)(this.max) - (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aN)(start);
+        this._startValue = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aN)(start);
+        this._valueRange = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aN)(this.max) - (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aN)(start);
     }
     getPixelForValue(value) {
         if (value === undefined || value === 0) {
@@ -19685,7 +19767,7 @@ class LogarithmicScale extends Scale {
         if (value === null || isNaN(value)) {
             return NaN;
         }
-        return this.getPixelForDecimal(value === this.min ? 0 : ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aN)(value) - this._startValue) / this._valueRange);
+        return this.getPixelForDecimal(value === this.min ? 0 : ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aN)(value) - this._startValue) / this._valueRange);
     }
     getValueForPixel(pixel) {
         const decimal = this.getDecimalForPixel(pixel);
@@ -19696,17 +19778,17 @@ class LogarithmicScale extends Scale {
 function getTickBackdropHeight(opts) {
     const tickOpts = opts.ticks;
     if (tickOpts.display && opts.display) {
-        const padding = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.E)(tickOpts.backdropPadding);
-        return (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(tickOpts.font && tickOpts.font.size, _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.d.font.size) + padding.height;
+        const padding = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.E)(tickOpts.backdropPadding);
+        return (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(tickOpts.font && tickOpts.font.size, _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.d.font.size) + padding.height;
     }
     return 0;
 }
 function measureLabelSize(ctx, font, label) {
-    label = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.b)(label) ? label : [
+    label = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.b)(label) ? label : [
         label
     ];
     return {
-        w: (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aO)(ctx, font.string, label),
+        w: (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aO)(ctx, font.string, label),
         h: label.length * font.lineHeight
     };
 }
@@ -19739,16 +19821,16 @@ function determineLimits(angle, pos, size, min, max) {
     const padding = [];
     const valueCount = scale._pointLabels.length;
     const pointLabelOpts = scale.options.pointLabels;
-    const additionalAngle = pointLabelOpts.centerPointLabels ? _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.P / valueCount : 0;
+    const additionalAngle = pointLabelOpts.centerPointLabels ? _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.P / valueCount : 0;
     for(let i = 0; i < valueCount; i++){
         const opts = pointLabelOpts.setContext(scale.getPointLabelContext(i));
         padding[i] = opts.padding;
         const pointPosition = scale.getPointPosition(i, scale.drawingArea + padding[i], additionalAngle);
-        const plFont = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a0)(opts.font);
+        const plFont = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a0)(opts.font);
         const textSize = measureLabelSize(scale.ctx, plFont, scale._pointLabels[i]);
         labelSizes[i] = textSize;
-        const angleRadians = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.al)(scale.getIndexAngle(i) + additionalAngle);
-        const angle = Math.round((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.U)(angleRadians));
+        const angleRadians = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.al)(scale.getIndexAngle(i) + additionalAngle);
+        const angle = Math.round((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.U)(angleRadians));
         const hLimits = determineLimits(angle, pointPosition.x, textSize.w, 0, 180);
         const vLimits = determineLimits(angle, pointPosition.y, textSize.h, 90, 270);
         updateLimits(limits, orig, angleRadians, hLimits, vLimits);
@@ -19780,7 +19862,7 @@ function createPointLabelItem(scale, index, itemOpts) {
     const outerDistance = scale.drawingArea;
     const { extra , additionalAngle , padding , size  } = itemOpts;
     const pointLabelPosition = scale.getPointPosition(index, outerDistance + extra + padding, additionalAngle);
-    const angle = Math.round((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.U)((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.al)(pointLabelPosition.angle + _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.H)));
+    const angle = Math.round((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.U)((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.al)(pointLabelPosition.angle + _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.H)));
     const y = yForAngle(pointLabelPosition.y, size.h, angle);
     const textAlign = getTextAlignForAngle(angle);
     const left = leftForTextAlign(pointLabelPosition.x, size.w, textAlign);
@@ -19800,16 +19882,16 @@ function isNotOverlapped(item, area) {
         return true;
     }
     const { left , top , right , bottom  } = item;
-    const apexesInArea = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.C)({
+    const apexesInArea = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.C)({
         x: left,
         y: top
-    }, area) || (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.C)({
+    }, area) || (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.C)({
         x: left,
         y: bottom
-    }, area) || (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.C)({
+    }, area) || (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.C)({
         x: right,
         y: top
-    }, area) || (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.C)({
+    }, area) || (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.C)({
         x: right,
         y: bottom
     }, area);
@@ -19822,7 +19904,7 @@ function buildPointLabelItems(scale, labelSizes, padding) {
     const { centerPointLabels , display  } = opts.pointLabels;
     const itemOpts = {
         extra: getTickBackdropHeight(opts) / 2,
-        additionalAngle: centerPointLabels ? _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.P / valueCount : 0
+        additionalAngle: centerPointLabels ? _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.P / valueCount : 0
     };
     let area;
     for(let i = 0; i < valueCount; i++){
@@ -19866,9 +19948,9 @@ function yForAngle(y, h, angle) {
 function drawPointLabelBox(ctx, opts, item) {
     const { left , top , right , bottom  } = item;
     const { backdropColor  } = opts;
-    if (!(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.k)(backdropColor)) {
-        const borderRadius = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ay)(opts.borderRadius);
-        const padding = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.E)(opts.backdropPadding);
+    if (!(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.k)(backdropColor)) {
+        const borderRadius = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ay)(opts.borderRadius);
+        const padding = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.E)(opts.backdropPadding);
         ctx.fillStyle = backdropColor;
         const backdropLeft = left - padding.left;
         const backdropTop = top - padding.top;
@@ -19876,7 +19958,7 @@ function drawPointLabelBox(ctx, opts, item) {
         const backdropHeight = bottom - top + padding.height;
         if (Object.values(borderRadius).some((v)=>v !== 0)) {
             ctx.beginPath();
-            (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aw)(ctx, {
+            (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aw)(ctx, {
                 x: backdropLeft,
                 y: backdropTop,
                 w: backdropWidth,
@@ -19898,9 +19980,9 @@ function drawPointLabels(scale, labelCount) {
         }
         const optsAtIndex = pointLabels.setContext(scale.getPointLabelContext(i));
         drawPointLabelBox(ctx, optsAtIndex, item);
-        const plFont = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a0)(optsAtIndex.font);
+        const plFont = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a0)(optsAtIndex.font);
         const { x , y , textAlign  } = item;
-        (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Z)(ctx, scale._pointLabels[i], x, y + plFont.lineHeight / 2, plFont, {
+        (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Z)(ctx, scale._pointLabels[i], x, y + plFont.lineHeight / 2, plFont, {
             color: optsAtIndex.color,
             textAlign: textAlign,
             textBaseline: 'middle'
@@ -19910,7 +19992,7 @@ function drawPointLabels(scale, labelCount) {
 function pathRadiusLine(scale, radius, circular, labelCount) {
     const { ctx  } = scale;
     if (circular) {
-        ctx.arc(scale.xCenter, scale.yCenter, radius, 0, _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.T);
+        ctx.arc(scale.xCenter, scale.yCenter, radius, 0, _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.T);
     } else {
         let pointPosition = scale.getPointPosition(0, radius);
         ctx.moveTo(pointPosition.x, pointPosition.y);
@@ -19939,7 +20021,7 @@ function drawRadiusLine(scale, gridLineOpts, radius, labelCount, borderOpts) {
     ctx.restore();
 }
 function createPointLabelContext(parent, index, label) {
-    return (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.j)(parent, {
+    return (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.j)(parent, {
         label,
         index,
         type: 'pointLabel'
@@ -19963,7 +20045,7 @@ class RadialLinearScale extends LinearScaleBase {
         startAngle: 0,
         ticks: {
             showLabelBackdrop: true,
-            callback: _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aM.formatters.numeric
+            callback: _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aM.formatters.numeric
         },
         pointLabels: {
             backdropColor: undefined,
@@ -19998,7 +20080,7 @@ class RadialLinearScale extends LinearScaleBase {
         this._pointLabelItems = [];
     }
     setDimensions() {
-        const padding = this._padding = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.E)(getTickBackdropHeight(this.options) / 2);
+        const padding = this._padding = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.E)(getTickBackdropHeight(this.options) / 2);
         const w = this.width = this.maxWidth - padding.width;
         const h = this.height = this.maxHeight - padding.height;
         this.xCenter = Math.floor(this.left + w / 2 + padding.left);
@@ -20007,8 +20089,8 @@ class RadialLinearScale extends LinearScaleBase {
     }
     determineDataLimits() {
         const { min , max  } = this.getMinMax(false);
-        this.min = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.g)(min) && !isNaN(min) ? min : 0;
-        this.max = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.g)(max) && !isNaN(max) ? max : 0;
+        this.min = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.g)(min) && !isNaN(min) ? min : 0;
+        this.max = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.g)(max) && !isNaN(max) ? max : 0;
         this.handleTickRangeOptions();
     }
  computeTickLimit() {
@@ -20017,7 +20099,7 @@ class RadialLinearScale extends LinearScaleBase {
     generateTickLabels(ticks) {
         LinearScaleBase.prototype.generateTickLabels.call(this, ticks);
         this._pointLabels = this.getLabels().map((value, index)=>{
-            const label = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Q)(this.options.pointLabels.callback, [
+            const label = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Q)(this.options.pointLabels.callback, [
                 value,
                 index
             ], this);
@@ -20038,12 +20120,12 @@ class RadialLinearScale extends LinearScaleBase {
         this.drawingArea -= Math.min(this.drawingArea / 2, Math.max(leftMovement, rightMovement, topMovement, bottomMovement));
     }
     getIndexAngle(index) {
-        const angleMultiplier = _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.T / (this._pointLabels.length || 1);
+        const angleMultiplier = _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.T / (this._pointLabels.length || 1);
         const startAngle = this.options.startAngle || 0;
-        return (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.al)(index * angleMultiplier + (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.t)(startAngle));
+        return (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.al)(index * angleMultiplier + (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.t)(startAngle));
     }
     getDistanceFromCenterForValue(value) {
-        if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.k)(value)) {
+        if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.k)(value)) {
             return NaN;
         }
         const scalingFactor = this.drawingArea / (this.max - this.min);
@@ -20053,7 +20135,7 @@ class RadialLinearScale extends LinearScaleBase {
         return (value - this.min) * scalingFactor;
     }
     getValueForDistanceFromCenter(distance) {
-        if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.k)(distance)) {
+        if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.k)(distance)) {
             return NaN;
         }
         const scaledDistance = distance / (this.drawingArea / (this.max - this.min));
@@ -20067,7 +20149,7 @@ class RadialLinearScale extends LinearScaleBase {
         }
     }
     getPointPosition(index, distanceFromCenter, additionalAngle = 0) {
-        const angle = this.getIndexAngle(index) - _chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.H + additionalAngle;
+        const angle = this.getIndexAngle(index) - _chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.H + additionalAngle;
         return {
             x: Math.cos(angle) * distanceFromCenter + this.xCenter,
             y: Math.sin(angle) * distanceFromCenter + this.yCenter,
@@ -20164,16 +20246,16 @@ class RadialLinearScale extends LinearScaleBase {
                 return;
             }
             const optsAtIndex = tickOpts.setContext(this.getContext(index));
-            const tickFont = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.a0)(optsAtIndex.font);
+            const tickFont = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.a0)(optsAtIndex.font);
             offset = this.getDistanceFromCenterForValue(this.ticks[index].value);
             if (optsAtIndex.showLabelBackdrop) {
                 ctx.font = tickFont.string;
                 width = ctx.measureText(tick.label).width;
                 ctx.fillStyle = optsAtIndex.backdropColor;
-                const padding = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.E)(optsAtIndex.backdropPadding);
+                const padding = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.E)(optsAtIndex.backdropPadding);
                 ctx.fillRect(-width / 2 - padding.left, -offset - tickFont.size / 2 - padding.top, width + padding.width, tickFont.size + padding.height);
             }
-            ;(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Z)(ctx, tick.label, 0, -offset, tickFont, {
+            ;(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Z)(ctx, tick.label, 0, -offset, tickFont, {
                 color: optsAtIndex.color,
                 strokeColor: optsAtIndex.textStrokeColor,
                 strokeWidth: optsAtIndex.textStrokeWidth
@@ -20235,7 +20317,7 @@ const INTERVALS = {
     return a - b;
 }
  function parse(scale, input) {
-    if ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.k)(input)) {
+    if ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.k)(input)) {
         return null;
     }
     const adapter = scale._adapter;
@@ -20244,14 +20326,14 @@ const INTERVALS = {
     if (typeof parser === 'function') {
         value = parser(value);
     }
-    if (!(0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.g)(value)) {
+    if (!(0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.g)(value)) {
         value = typeof parser === 'string' ? adapter.parse(value, parser) : adapter.parse(value);
     }
     if (value === null) {
         return null;
     }
     if (round) {
-        value = round === 'week' && ((0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.x)(isoWeekday) || isoWeekday === true) ? adapter.startOf(value, 'isoWeek', isoWeekday) : adapter.startOf(value, round);
+        value = round === 'week' && ((0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.x)(isoWeekday) || isoWeekday === true) ? adapter.startOf(value, 'isoWeek', isoWeekday) : adapter.startOf(value, round);
     }
     return +value;
 }
@@ -20286,7 +20368,7 @@ const INTERVALS = {
     if (!timestamps) {
         ticks[time] = true;
     } else if (timestamps.length) {
-        const { lo , hi  } = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aQ)(timestamps, time);
+        const { lo , hi  } = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aQ)(timestamps, time);
         const timestamp = timestamps[lo] >= time ? timestamps[lo] : timestamps[hi];
         ticks[timestamp] = true;
     }
@@ -20357,7 +20439,7 @@ class TimeScale extends Scale {
         const time = scaleOpts.time || (scaleOpts.time = {});
          const adapter = this._adapter = new adapters._date(scaleOpts.adapters.date);
         adapter.init(opts);
-        (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.ab)(time.displayFormats, adapter.formats());
+        (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.ab)(time.displayFormats, adapter.formats());
         this._parseOpts = {
             parser: time.parser,
             round: time.round,
@@ -20399,8 +20481,8 @@ class TimeScale extends Scale {
                 _applyBounds(this.getMinMax(false));
             }
         }
-        min = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.g)(min) && !isNaN(min) ? min : +adapter.startOf(Date.now(), unit);
-        max = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.g)(max) && !isNaN(max) ? max : +adapter.endOf(Date.now(), unit) + 1;
+        min = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.g)(min) && !isNaN(min) ? min : +adapter.startOf(Date.now(), unit);
+        max = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.g)(max) && !isNaN(max) ? max : +adapter.endOf(Date.now(), unit) + 1;
         this.min = Math.min(min, max - 1);
         this.max = Math.max(min + 1, max);
     }
@@ -20428,7 +20510,7 @@ class TimeScale extends Scale {
         }
         const min = this.min;
         const max = this.max;
-        const ticks = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.aP)(timestamps, min, max);
+        const ticks = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.aP)(timestamps, min, max);
         this._unit = timeOpts.unit || (tickOpts.autoSkip ? determineUnitForAutoTicks(timeOpts.minUnit, this.min, this.max, this._getLabelCapacity(min)) : determineUnitForFormatting(this, ticks.length, timeOpts.minUnit, this.min, this.max));
         this._majorUnit = !tickOpts.major.enabled || this._unit === 'year' ? undefined : determineMajorUnit(this._unit);
         this.initOffsets(timestamps);
@@ -20461,8 +20543,8 @@ class TimeScale extends Scale {
             }
         }
         const limit = timestamps.length < 3 ? 0.5 : 0.25;
-        start = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.S)(start, 0, limit);
-        end = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.S)(end, 0, limit);
+        start = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.S)(start, 0, limit);
+        end = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.S)(end, 0, limit);
         this._offsets = {
             start,
             end,
@@ -20476,9 +20558,9 @@ class TimeScale extends Scale {
         const options = this.options;
         const timeOpts = options.time;
         const minor = timeOpts.unit || determineUnitForAutoTicks(timeOpts.minUnit, min, max, this._getLabelCapacity(min));
-        const stepSize = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.v)(options.ticks.stepSize, 1);
+        const stepSize = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.v)(options.ticks.stepSize, 1);
         const weekday = minor === 'week' ? timeOpts.isoWeekday : false;
-        const hasWeekday = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.x)(weekday) || weekday === true;
+        const hasWeekday = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.x)(weekday) || weekday === true;
         const ticks = {};
         let first = min;
         let time, count;
@@ -20517,7 +20599,7 @@ class TimeScale extends Scale {
         const options = this.options;
         const formatter = options.ticks.callback;
         if (formatter) {
-            return (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.Q)(formatter, [
+            return (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.Q)(formatter, [
                 time,
                 index,
                 ticks
@@ -20555,7 +20637,7 @@ class TimeScale extends Scale {
  _getLabelSize(label) {
         const ticksOpts = this.options.ticks;
         const tickLabelWidth = this.ctx.measureText(label).width;
-        const angle = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.t)(this.isHorizontal() ? ticksOpts.maxRotation : ticksOpts.minRotation);
+        const angle = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.t)(this.isHorizontal() ? ticksOpts.maxRotation : ticksOpts.minRotation);
         const cosRotation = Math.cos(angle);
         const sinRotation = Math.sin(angle);
         const tickFontSize = this._resolveTickFontOptions(0).size;
@@ -20603,7 +20685,7 @@ class TimeScale extends Scale {
         return this._cache.labels = this._normalized ? timestamps : this.normalize(timestamps);
     }
  normalize(values) {
-        return (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__._)(values.sort(sorter));
+        return (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__._)(values.sort(sorter));
     }
 }
 
@@ -20613,13 +20695,13 @@ function interpolate(table, val, reverse) {
     let prevSource, nextSource, prevTarget, nextTarget;
     if (reverse) {
         if (val >= table[lo].pos && val <= table[hi].pos) {
-            ({ lo , hi  } = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.B)(table, 'pos', val));
+            ({ lo , hi  } = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.B)(table, 'pos', val));
         }
         ({ pos: prevSource , time: prevTarget  } = table[lo]);
         ({ pos: nextSource , time: nextTarget  } = table[hi]);
     } else {
         if (val >= table[lo].time && val <= table[hi].time) {
-            ({ lo , hi  } = (0,_chunks_helpers_dataset_js__WEBPACK_IMPORTED_MODULE_0__.B)(table, 'time', val));
+            ({ lo , hi  } = (0,_chunks_index_js__WEBPACK_IMPORTED_MODULE_0__.B)(table, 'time', val));
         }
         ({ time: prevSource , pos: prevTarget  } = table[lo]);
         ({ time: nextSource , pos: nextTarget  } = table[hi]);
@@ -20739,10 +20821,10 @@ const registerables = [
 
 /***/ },
 
-/***/ "./node_modules/chart.js/dist/chunks/helpers.dataset.js"
-/*!**************************************************************!*\
-  !*** ./node_modules/chart.js/dist/chunks/helpers.dataset.js ***!
-  \**************************************************************/
+/***/ "./node_modules/chart.js/dist/chunks/index.js"
+/*!****************************************************!*\
+  !*** ./node_modules/chart.js/dist/chunks/index.js ***!
+  \****************************************************/
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -20877,9 +20959,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _kurkle_color__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @kurkle/color */ "./node_modules/@kurkle/color/dist/color.esm.js");
 /*!
- * Chart.js v4.5.1
+ * Chart.js v4.6.1
  * https://www.chartjs.org
- * (c) 2025 Chart.js Contributors
+ * (c) 2026 Chart.js Contributors
  * Released under the MIT License
  */
 
@@ -23202,10 +23284,12 @@ function getMaximumSize(canvas, bbWidth, bbHeight, aspectRatio) {
         canvas.style.height = `${chart.height}px`;
         canvas.style.width = `${chart.width}px`;
     }
-    if (chart.currentDevicePixelRatio !== pixelRatio || canvas.height !== deviceHeight || canvas.width !== deviceWidth) {
+    const canvasHeight = Math.floor(deviceHeight);
+    const canvasWidth = Math.floor(deviceWidth);
+    if (chart.currentDevicePixelRatio !== pixelRatio || canvas.height !== canvasHeight || canvas.width !== canvasWidth) {
         chart.currentDevicePixelRatio = pixelRatio;
-        canvas.height = deviceHeight;
-        canvas.width = deviceWidth;
+        canvas.height = canvasHeight;
+        canvas.width = canvasWidth;
         chart.ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
         return true;
     }
@@ -23662,8 +23746,8 @@ function getDatasetClipArea(chart, meta) {
     };
 }
 
-
-//# sourceMappingURL=helpers.dataset.js.map
+;
+//# sourceMappingURL=index.js.map
 
 
 /***/ }
@@ -23702,59 +23786,33 @@ function getDatasetClipArea(chart, meta) {
 /******/ 	
 /************************************************************************/
 /******/ 	/* webpack/runtime/compat get default export */
-/******/ 	(() => {
-/******/ 		// getDefaultExport function for compatibility with non-harmony modules
-/******/ 		__webpack_require__.n = (module) => {
-/******/ 			const getter = module && module.__esModule ?
-/******/ 				() => (module['default']) :
-/******/ 				() => (module);
-/******/ 			__webpack_require__.d(getter, { a: getter });
-/******/ 			return getter;
-/******/ 		};
-/******/ 	})();
+/******/ 	// getDefaultExport function for compatibility with non-harmony modules
+/******/ 	__webpack_require__.n = (module) => {
+/******/ 		const getter = module && module.__esModule ?
+/******/ 			() => (module['default']) :
+/******/ 			() => (module);
+/******/ 		__webpack_require__.d(getter, { a: getter });
+/******/ 		return getter;
+/******/ 	};
 /******/ 	
 /******/ 	/* webpack/runtime/define property getters */
-/******/ 	(() => {
-/******/ 		// define getter/value functions for harmony exports
-/******/ 		__webpack_require__.d = (exports, definition) => {
-/******/ 			if(Array.isArray(definition)) {
-/******/ 				var i = 0;
-/******/ 				while(i < definition.length) {
-/******/ 					var key = definition[i++];
-/******/ 					var binding = definition[i++];
-/******/ 					if(!__webpack_require__.o(exports, key)) {
-/******/ 						if(binding === 0) {
-/******/ 							Object.defineProperty(exports, key, { enumerable: true, value: definition[i++] });
-/******/ 						} else {
-/******/ 							Object.defineProperty(exports, key, { enumerable: true, get: binding });
-/******/ 						}
-/******/ 					} else if(binding === 0) { i++; }
-/******/ 				}
-/******/ 			} else {
-/******/ 				for(var key in definition) {
-/******/ 					if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
-/******/ 						Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
-/******/ 					}
-/******/ 				}
+/******/ 	// define getter/value functions for harmony exports
+/******/ 	__webpack_require__.d = (exports, definition) => {
+/******/ 		for(var key in definition) {
+/******/ 			if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 				Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
 /******/ 			}
-/******/ 		};
-/******/ 	})();
+/******/ 		}
+/******/ 	};
 /******/ 	
 /******/ 	/* webpack/runtime/hasOwnProperty shorthand */
-/******/ 	(() => {
-/******/ 		__webpack_require__.o = (obj, prop) => (Object.hasOwn(obj, prop))
-/******/ 	})();
+/******/ 	__webpack_require__.o = (obj, prop) => (Object.hasOwn(obj, prop));
 /******/ 	
 /******/ 	/* webpack/runtime/make namespace object */
-/******/ 	(() => {
-/******/ 		// define __esModule on exports
-/******/ 		__webpack_require__.r = (exports) => {
-/******/ 			if(Symbol.toStringTag) {
-/******/ 				Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
-/******/ 			}
-/******/ 			Object.defineProperty(exports, '__esModule', { value: true });
-/******/ 		};
-/******/ 	})();
+/******/ 	// define __esModule on exports
+/******/ 	__webpack_require__.r = (exports) => {
+/******/ 		Object.defineProperties(exports, { [Symbol.toStringTag]: { value: 'Module' }, __esModule: { value: true } });
+/******/ 	};
 /******/ 	
 /************************************************************************/
 let __webpack_exports__ = {};

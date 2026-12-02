@@ -313,7 +313,7 @@ class LP_REST_Users_Controller extends LP_Abstract_REST_Controller {
 			$quiz_id    = absint( $request['item_id'] ?? 0 );
 			$course_id  = absint( $request['course_id'] ?? 0 );
 			$answered   = $request['answered'] ?? [];
-			$time_spend = $request['time_spend'] ?? 0;
+			$time_spend = absint( $request['time_spend'] ?? 0 );
 			$userModel  = UserModel::find( $user_id, true );
 
 			$courseModel = CourseModel::find( $course_id, true );
@@ -343,13 +343,20 @@ class LP_REST_Users_Controller extends LP_Abstract_REST_Controller {
 				$userQuizModelFake->ref_type  = LP_COURSE_CPT;
 				$result                       = $userQuizModelFake->calculate_quiz_result( $answered );
 
-				// Set time spent
+				// Set time spent capped by quiz duration
+				if ( class_exists( 'LP_Duration' ) ) {
+					$duration = ( new LP_Duration( $quizPostModel->get_duration() ) )->get();
+					if ( $duration > 0 ) {
+						$time_spend = min( $time_spend, $duration );
+					}
+				}
 				$interval             = gmdate( 'H:i:s', $time_spend );
 				$result['time_spend'] = $interval;
 				// End
 
-				$result['status'] = UserItemModel::STATUS_COMPLETED;
-				//$result['answered']  = $result['questions'];
+				// Guest: summary only, result of each question is not sent (not leak answer key, review can be disabled).
+				$result              = array_diff_key( $result, array_flip( [ 'questions', 'answered', 'results', 'attempts' ] ) );
+				$result['status']    = UserItemModel::STATUS_COMPLETED;
 				$result['attempts']  = [];
 				$result['results']   = $result;
 				$response['status']  = 'success';
@@ -374,10 +381,20 @@ class LP_REST_Users_Controller extends LP_Abstract_REST_Controller {
 			];
 			$result    = $userQuizModel->handle_finish( $data_send );
 
+			// Never send question snapshot (answers_config has is_true) to client.
+			$result = UserQuizModel::remove_questions_snapshot( $result );
+
+			// Correct answer only when quiz allow review and show correct answer.
+			$show_correct_answer = $quizPostModel->has_review()
+				&& $quizPostModel->has_show_correct_review();
+
 			// Run code old to
 			$question_ids = $quizPostModel->get_question_ids();
 			foreach ( $question_ids as $question_id ) {
 				$questionPostModel = QuestionPostModel::find( $question_id, true );
+				if ( ! $questionPostModel instanceof QuestionPostModel ) {
+					continue;
+				}
 
 				if ( $quizPostModel->has_instant_check() ) {
 					$result['questions'][ $question_id ]['explanation'] = $questionPostModel->get_explanation();
@@ -387,7 +404,7 @@ class LP_REST_Users_Controller extends LP_Abstract_REST_Controller {
 					$questionPostModel,
 					array(
 						'include_is_true'     => true,
-						'show_correct_answer' => $quizPostModel->has_show_correct_review(),
+						'show_correct_answer' => $show_correct_answer,
 						'answer'              => $answered[ $question_id ] ?? '',
 					)
 				);
@@ -409,7 +426,7 @@ class LP_REST_Users_Controller extends LP_Abstract_REST_Controller {
 	 * @param WP_REST_Request $request
 	 * @return WP_Error|WP_HTTP_Response|WP_REST_Response
 	 * @since 4.1.4.1
-	 * @version 1.0.3
+	 * @version 1.0.4
 	 */
 	public function check_answer( WP_REST_Request $request ) {
 		$response = array(
@@ -467,7 +484,8 @@ class LP_REST_Users_Controller extends LP_Abstract_REST_Controller {
 				}
 
 				$userQuizModel = $userCourseModel->get_item_attend( $quiz_id, LP_QUIZ_CPT );
-				if ( ! $userQuizModel instanceof UserQuizModel ) {
+				// Check on quiz completed will change result saved.
+				if ( ! $userQuizModel instanceof UserQuizModel || ! $userQuizModel->has_started() ) {
 					throw new Exception( esc_html__( 'User quiz is invalid!', 'learnpress' ) );
 				}
 

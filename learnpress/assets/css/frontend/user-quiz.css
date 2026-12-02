@@ -339,7 +339,6 @@ button[data-counter]::after {
   display: flex;
   box-sizing: border-box;
   width: 100%;
-  max-width: 792px;
   padding: 16px;
   border-radius: var(--lp-border-radius, 5px);
   background: var(--lp-white-grey, #F1F2F8);
@@ -856,8 +855,38 @@ button[data-counter]::after {
 #learn-press-user-quiz .lp-button:disabled {
   cursor: not-allowed;
 }
+@media (max-width: 768px) {
+  #learn-press-user-quiz .quiz-doing-bar-info {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-bottom: 24px;
+    padding: 12px;
+  }
+  #learn-press-user-quiz .quiz-doing-bar-info__right {
+    flex: 1 1 auto;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+  #learn-press-user-quiz .quiz-doing-bar-info .countdown {
+    min-height: 0;
+  }
+}
+@media (max-width: 480px) {
+  #learn-press-user-quiz .quiz-doing-bar-info .questions-index {
+    flex: 1 1 100%;
+  }
+  #learn-press-user-quiz .quiz-doing-bar-info__right {
+    flex-basis: 100%;
+    justify-content: space-between;
+  }
+  #learn-press-user-quiz .quiz-doing-bar-info .submit-quiz .lp-button {
+    padding: 8px 16px;
+    white-space: normal;
+  }
+}
 #learn-press-user-quiz .questions-pagination .learn-press-pagination {
-  margin: 6px 0 0;
+  margin: 0;
+  display: block;
 }
 #learn-press-user-quiz .questions-pagination ul.page-numbers {
   display: flex;
@@ -989,6 +1018,10 @@ button[data-counter]::after {
 .questions-pagination ul.page-numbers {
   width: auto !important;
   height: auto !important;
+  border: none !important;
+}
+.questions-pagination ul.page-numbers:hover {
+  background: none !important;
 }
 .questions-pagination ul.page-numbers .next::before, .questions-pagination ul.page-numbers .prev::before {
   display: none !important;
@@ -996,4 +1029,31 @@ button[data-counter]::after {
 
 .question-answers input:checked:before {
   display: none !important;
+}
+.question-answers input {
+  left: 0 !important;
+}
+
+@media (min-width: 769px) {
+  body:not(.lp-sidebar-toggle__close) .thim-ekit-single-item__data .questions-pagination {
+    left: var(--thim-width-sidebar-items, 449px) !important;
+  }
+}
+.lp-sidebar-toggle__close .questions-pagination {
+  left: 0;
+}
+
+@media (max-width: 768px) {
+  body:not(.lp-sidebar-toggle__open) .questions-pagination {
+    left: 0 !important;
+  }
+  .questions-pagination {
+    padding: 8px 12px;
+  }
+  .questions-pagination ul.page-numbers {
+    gap: 4px;
+  }
+  .questions-pagination .page-numbers:not(ul) {
+    padding: 10px 12px !important;
+  }
 }

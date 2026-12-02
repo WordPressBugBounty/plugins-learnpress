@@ -3,7 +3,7 @@
         'name' => 'learnpress/learnpress',
         'pretty_version' => 'dev-develop',
         'version' => 'dev-develop',
-        'reference' => 'b3b352df1b0f8a21adef754fb8d481b1d3776903',
+        'reference' => 'de7e9f69e1b733edcee31eaed23ef054a6e21618',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'learnpress/learnpress' => array(
             'pretty_version' => 'dev-develop',
             'version' => 'dev-develop',
-            'reference' => 'b3b352df1b0f8a21adef754fb8d481b1d3776903',
+            'reference' => 'de7e9f69e1b733edcee31eaed23ef054a6e21618',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

@@ -4,7 +4,7 @@
  * Plugin URI: https://thimpress.com/learnpress
  * Description: LearnPress is a WordPress complete solution for creating a Learning Management System (LMS). It can help you to create courses, lessons and quizzes.
  * Author: ThimPress
- * Version: 4.5.0
+ * Version: 4.5.1
  * Author URI: http://thimpress.com
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -38,6 +38,7 @@ use LearnPress\Ajax\Webhook\WebhooksAjax;
 use LearnPress\Ajax\CourseBuilder\CBEditCourseAjax;
 use LearnPress\Ajax\SendEmailAjax;
 use LearnPress\Ajax\UserQuizAjax;
+use LearnPress\Ajax\UserItem\UserCourseAjax;
 use LearnPress\Background\LPBackgroundTrigger;
 use LearnPress\ExternalPlugin\Elementor\LPElementor;
 use LearnPress\ExternalPlugin\RankMath\LPRankMath;
@@ -106,6 +107,7 @@ use LearnPress\TemplateHooks\Profile\ProfileStudentStatisticsTemplate;
 use LearnPress\TemplateHooks\Course\CourseAIAssistantTemplate;
 use LearnPress\TemplateHooks\Course\CourseNoteTemplate;
 use LearnPress\Services\NoteService;
+use LearnPress\Services\CourseItemStatusService;
 use LearnPress\Widgets\LPRegisterWidget;
 use LearnPress\WPGDPR\ErasePersonalData;
 use LearnPress\WPGDPR\ExportPersonalData;
@@ -442,6 +444,8 @@ if ( ! class_exists( 'LearnPress' ) ) {
 			ExportPersonalData::instance();
 			// Student Notes: delete notes together with their user / course / lesson.
 			NoteService::instance();
+			// Course items keep position on status change, refresh curriculum of courses.
+			CourseItemStatusService::instance();
 
 			// Models
 			include_once 'inc/Models/class-lp-rest-response.php';
@@ -456,7 +460,7 @@ if ( ! class_exists( 'LearnPress' ) ) {
 			// LP Cache
 			include_once 'inc/Cache/class-lp-cache.php';
 			include_once 'inc/Cache/class-lp-courses-cache.php';
-			include_once 'inc/Cache/class-lp-course-cache.php';
+			//include_once 'inc/Cache/class-lp-course-cache.php';
 			include_once 'inc/Cache/class-lp-quiz-cache.php';
 			include_once 'inc/Cache/class-lp-question-cache.php';
 			include_once 'inc/Cache/class-lp-session-cache.php';
@@ -806,6 +810,7 @@ if ( ! class_exists( 'LearnPress' ) ) {
 					CBEditCourseAjax::catch_lp_ajax();
 					CourseToolsAjax::catch_lp_ajax();
 					UserQuizAjax::catch_lp_ajax();
+					UserCourseAjax::catch_lp_ajax();
 
 					do_action( 'learn-press/register-ajax-handlers' );
 				},

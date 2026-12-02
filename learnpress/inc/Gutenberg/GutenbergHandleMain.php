@@ -99,12 +99,22 @@ class GutenbergHandleMain {
 				$block_template->ancestor = null;
 			}*/
 
+			$default_version = defined( 'LEARNPRESS_VERSION' ) ? (string) LEARNPRESS_VERSION : '1.0.0';
+			$asset           = method_exists( $block_template, 'get_asset_metadata' )
+				? $block_template->get_asset_metadata()
+				: [
+					'dependencies' => [],
+					'version'      => $default_version,
+				];
+			$is_debug        = class_exists( \LP_Debug::class ) && \LP_Debug::is_debug();
+			$script_version  = $is_debug ? uniqid() : $asset['version'];
+
 			// Register script to load on the Backend Edit.
 			wp_register_script(
 				$block_template->name, // Block name
 				$block_template->source_js, // Block script
-				[], // Dependencies
-				uniqid(), // Version,
+				$asset['dependencies'], // Dependencies
+				$script_version, // Version
 				[ 'strategy' => 'defer' ]
 			);
 
@@ -113,20 +123,22 @@ class GutenbergHandleMain {
 				$args[ $property ] = $value;
 			}
 
-			$block_type = $block_template->name;
 			/**
 			 * register_block_type_from_metadata
 			 *
 			 * For case declare path to file block.json
 			 */
 			if ( ! empty( $block_template->path_block_json ) ) {
-				$block_type = $block_template->path_block_json;
+				register_block_type_from_metadata(
+					$block_template->path_block_json,
+					$args
+				);
+			} else {
+				register_block_type(
+					$block_template->name,
+					$args
+				);
 			}
-
-			register_block_type(
-				$block_type,
-				$args
-			);
 		}
 	}
 

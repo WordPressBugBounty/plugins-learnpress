@@ -18,6 +18,25 @@ defined( 'ABSPATH' ) || exit;
  */
 class WebhooksAjax extends AbstractAjax {
 	/**
+	 * Methods allowed to call via 'lp-load-ajax'.
+	 *
+	 * @var string[]
+	 */
+	protected static $actions = [
+		'create_webhook',
+		'update_webhook',
+		'delete_webhook',
+		'regenerate_webhook_secret',
+	];
+
+	/**
+	 * Nonce required for all actions of class, see AbstractAjax::$action_nonce.
+	 *
+	 * @var string
+	 */
+	protected static $action_nonce = 'lp_webhooks_nonce';
+
+	/**
 	 * @var string
 	 */
 	protected static $required_capability = 'manage_options';

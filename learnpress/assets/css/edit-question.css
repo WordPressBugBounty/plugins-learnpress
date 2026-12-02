@@ -194,7 +194,7 @@
   bottom: 0;
   left: 0;
   height: 4px;
-  width: 0%;
+  width: 0;
   background-color: #38bdf8;
   animation: lineLoad 2s ease-in-out infinite;
 }

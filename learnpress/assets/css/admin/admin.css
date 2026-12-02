@@ -52,7 +52,7 @@
   bottom: 0;
   left: 0;
   height: 4px;
-  width: 0%;
+  width: 0;
   background-color: #38bdf8;
   animation: lineLoad 2s ease-in-out infinite;
 }
@@ -109,10 +109,10 @@
   display: flex;
   align-items: center;
   margin: 0 !important;
-  padding: 10px;
+  padding: 10px 12px;
   border-radius: var(--lp-border-radius, 5px);
   background-color: #E5F7FF;
-  color: #007AFF;
+  color: #111111;
   max-width: 100%;
 }
 .learn-press-message::before {
@@ -128,18 +128,16 @@
   display: none;
 }
 .learn-press-message.error {
-  background-color: #FEE5E5;
-  color: #FF3B30;
+  background-color: #FFEBED;
   border: 1px solid #E31A1A;
-  padding: 10px 20px;
+  padding: 10px 12px;
 }
 .learn-press-message.error::before {
   content: "\f071";
   color: #E31A1A;
 }
 .learn-press-message.warning {
-  background-color: #FEF7E6;
-  color: #FF9500;
+  background-color: #FEF8E1;
   border: 1px solid #F8A100;
 }
 .learn-press-message.warning::before {
@@ -147,8 +145,7 @@
   color: #F8A100;
 }
 .learn-press-message.success {
-  background-color: #EBF8E5;
-  color: #3AB500;
+  background-color: #E7F6E9;
   border: 1px solid #28A746;
 }
 .learn-press-message.success::before {
@@ -156,8 +153,7 @@
   color: #28A746;
 }
 .learn-press-message.info {
-  background-color: rgba(0, 122, 255, 0.1019607843);
-  color: #007AFF;
+  background-color: #E3F1FE;
   border: 1px solid #2E91FA;
 }
 .learn-press-message.info::before {
@@ -166,10 +162,59 @@
 }
 .learn-press-message a {
   text-decoration: underline;
+  color: #712DB3 !important;
+  font-weight: bold;
+}
+.learn-press-message.lp-be {
+  /*border-radius: unset;
+  --lp-msg-color: #2E91FA;
+  --lp-msg-tag-bg: #E3F1FE;
+
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-left: 4px solid var(--lp-msg-color);
+  //border-right: 1px solid #ccd0d4;
+  //border-top: 1px solid #ccd0d4;
+  //border-bottom: 1px solid #ccd0d4;
+  border-right: 1px solid var(--lp-msg-color);
+  border-top: 1px solid var(--lp-msg-color);
+  border-bottom: 1px solid var(--lp-msg-color);
+  //border-radius: 8px;
+  background-color: #fff;
+  color: #111;
+  font-size: 14px;
+  line-height: 1.4;
+
+  &::before {
+  	margin-right: 0;
+  	color: var(--lp-msg-color);
+  	font-size: 18px;
+  }
+
+  &.error {
+  	--lp-msg-color: #E31A1A;
+  	--lp-msg-tag-bg: #FFEBED;
+  }
+
+  &.warning {
+  	--lp-msg-color: #F8A100;
+  	--lp-msg-tag-bg: #FFF4DE;
+  }
+
+  &.success {
+  	--lp-msg-color: #28A746;
+  	--lp-msg-tag-bg: #E7F6E9;
+  }
+
+  &.info {
+  	--lp-msg-color: #2E91FA;
+  	--lp-msg-tag-bg: #E3F1FE;
+  }*/
 }
 
 .lp-toast.toastify {
-  background: #EBF8E5;
+  background: #E7F6E9;
   color: #3AB500;
   border-radius: var(--lp-border-radius, 5px);
   box-shadow: 0 0 0;
@@ -192,21 +237,21 @@
   opacity: 1;
 }
 .lp-toast.toastify.error {
-  background-color: #FEE5E5;
+  background-color: #FFEBED;
   color: #FF3B30;
   padding: 12px 20px;
   border: none;
   margin: 0 auto;
 }
 .lp-toast.toastify.warning {
-  background-color: #FEF7E6;
+  background-color: #FEF8E1;
   color: #fb9422;
   padding: 12px 20px;
   border: none;
   margin: 0 auto;
 }
 .lp-toast.toastify.info {
-  background-color: rgba(0, 122, 255, 0.1019607843);
+  background-color: #E3F1FE;
   color: #277afc;
   padding: 12px 20px;
   border: none;
@@ -731,7 +776,7 @@ ul .clearfix {
 
 @font-face {
   font-family: "lp-icon";
-  src: url("../../src/css/vendor/fonts/lp-icon/lp-icon.woff2?v=180") format("woff2");
+  src: url("../../src/css/vendor/fonts/lp-icon/lp-icon.woff2?v=153") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -8404,7 +8449,7 @@ body.lp-item-moving {
   bottom: 0;
   left: 0;
   height: 4px;
-  width: 0%;
+  width: 0;
   background-color: #38bdf8;
   animation: lineLoad 2s ease-in-out infinite;
 }
@@ -9963,6 +10008,7 @@ table.lp-material--table tr:nth-child(even) {
   content: "\f107";
 }
 .course-extra-box__content {
+  height: 0;
   overflow: hidden;
   transition: height 0.3s ease;
 }
@@ -10702,16 +10748,20 @@ body .content-item-summary .form-button-finish-course, body .lp-quiz-buttons .fo
   }
 }
 
+.info-learning {
+  display: grid;
+  gap: 10px;
+  /*> div {
+  	margin-bottom: 8px;
+  	&:last-child{
+  		margin-bottom: 0;
+  	}
+  }*/
+}
 .info-learning .course-progress > div {
   margin-bottom: 8px;
 }
 .info-learning .course-progress > div:last-child {
-  margin-bottom: 0;
-}
-.info-learning > div {
-  margin-bottom: 8px;
-}
-.info-learning > div:last-child {
   margin-bottom: 0;
 }
 
@@ -13751,6 +13801,65 @@ html.lp-full-screen-active body {
     transform: rotate(360deg);
   }
 }
+ul.lp-be-nav-tab {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 2px;
+  min-height: 0;
+  margin: 20px 0;
+  padding: 0;
+  list-style: none;
+  border: 0;
+  border-bottom: 1px solid #e0e0e0;
+  border-radius: 0;
+  background: transparent;
+  white-space: normal;
+  cursor: default;
+}
+ul.lp-be-nav-tab:hover, ul.lp-be-nav-tab:focus, ul.lp-be-nav-tab:active {
+  border-color: #e0e0e0;
+  background: transparent;
+}
+ul.lp-be-nav-tab .lp-be-nav-tab__item {
+  margin: 0 0 -1px;
+  padding: 0;
+  list-style: none;
+}
+ul.lp-be-nav-tab .lp-be-nav-tab__item a {
+  display: block;
+  padding: 8px 12px;
+  border-bottom: 1px solid transparent;
+  background-clip: padding-box;
+  border-radius: 10px 10px 0 0;
+  color: #808080;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+ul.lp-be-nav-tab .lp-be-nav-tab__item a:hover {
+  color: #6b00d5;
+  background-color: #faf5ff;
+  box-shadow: none;
+  border-bottom-color: transparent;
+}
+ul.lp-be-nav-tab .lp-be-nav-tab__item a:focus {
+  color: #6b00d5;
+  background-color: #faf5ff;
+  box-shadow: none;
+}
+ul.lp-be-nav-tab .lp-be-nav-tab__item a:focus-visible {
+  outline: none;
+  outline-offset: -2px;
+}
+ul.lp-be-nav-tab .lp-be-nav-tab__item a.active {
+  border-bottom-color: #8b35ff;
+  background-color: #faf5ff;
+  color: #6b00d5;
+}
+
 /**
  * Input search suggest (autocomplete).
  * HTML: AdminInputSearchSuggest::layout(), JS: assets/src/js/lp-input-search-suggest.js

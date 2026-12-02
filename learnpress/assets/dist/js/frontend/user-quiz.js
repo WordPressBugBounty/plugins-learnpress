@@ -10093,64 +10093,36 @@ if (typeof this !== 'undefined' && this.Sweetalert2){this.swal = this.sweetAlert
 /******/ 	
 /************************************************************************/
 /******/ 	/* webpack/runtime/compat get default export */
-/******/ 	(() => {
-/******/ 		// getDefaultExport function for compatibility with non-harmony modules
-/******/ 		__webpack_require__.n = (module) => {
-/******/ 			const getter = module && module.__esModule ?
-/******/ 				() => (module['default']) :
-/******/ 				() => (module);
-/******/ 			__webpack_require__.d(getter, { a: getter });
-/******/ 			return getter;
-/******/ 		};
-/******/ 	})();
+/******/ 	// getDefaultExport function for compatibility with non-harmony modules
+/******/ 	__webpack_require__.n = (module) => {
+/******/ 		const getter = module && module.__esModule ?
+/******/ 			() => (module['default']) :
+/******/ 			() => (module);
+/******/ 		__webpack_require__.d(getter, { a: getter });
+/******/ 		return getter;
+/******/ 	};
 /******/ 	
 /******/ 	/* webpack/runtime/define property getters */
-/******/ 	(() => {
-/******/ 		// define getter/value functions for harmony exports
-/******/ 		__webpack_require__.d = (exports, definition) => {
-/******/ 			if(Array.isArray(definition)) {
-/******/ 				var i = 0;
-/******/ 				while(i < definition.length) {
-/******/ 					var key = definition[i++];
-/******/ 					var binding = definition[i++];
-/******/ 					if(!__webpack_require__.o(exports, key)) {
-/******/ 						if(binding === 0) {
-/******/ 							Object.defineProperty(exports, key, { enumerable: true, value: definition[i++] });
-/******/ 						} else {
-/******/ 							Object.defineProperty(exports, key, { enumerable: true, get: binding });
-/******/ 						}
-/******/ 					} else if(binding === 0) { i++; }
-/******/ 				}
-/******/ 			} else {
-/******/ 				for(var key in definition) {
-/******/ 					if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
-/******/ 						Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
-/******/ 					}
-/******/ 				}
+/******/ 	// define getter/value functions for harmony exports
+/******/ 	__webpack_require__.d = (exports, definition) => {
+/******/ 		for(var key in definition) {
+/******/ 			if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 				Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
 /******/ 			}
-/******/ 		};
-/******/ 	})();
+/******/ 		}
+/******/ 	};
 /******/ 	
 /******/ 	/* webpack/runtime/hasOwnProperty shorthand */
-/******/ 	(() => {
-/******/ 		__webpack_require__.o = (obj, prop) => (Object.hasOwn(obj, prop))
-/******/ 	})();
+/******/ 	__webpack_require__.o = (obj, prop) => (Object.hasOwn(obj, prop));
 /******/ 	
 /******/ 	/* webpack/runtime/make namespace object */
-/******/ 	(() => {
-/******/ 		// define __esModule on exports
-/******/ 		__webpack_require__.r = (exports) => {
-/******/ 			if(Symbol.toStringTag) {
-/******/ 				Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
-/******/ 			}
-/******/ 			Object.defineProperty(exports, '__esModule', { value: true });
-/******/ 		};
-/******/ 	})();
+/******/ 	// define __esModule on exports
+/******/ 	__webpack_require__.r = (exports) => {
+/******/ 		Object.defineProperties(exports, { [Symbol.toStringTag]: { value: 'Module' }, __esModule: { value: true } });
+/******/ 	};
 /******/ 	
 /******/ 	/* webpack/runtime/nonce */
-/******/ 	(() => {
-/******/ 		__webpack_require__.nc = undefined;
-/******/ 	})();
+/******/ 	__webpack_require__.nc = undefined;
 /******/ 	
 /************************************************************************/
 let __webpack_exports__ = {};
@@ -10181,7 +10153,7 @@ __webpack_require__.r(__webpack_exports__);
  * - Guest (not logged in, course no required enroll): see ./user-quiz/guest.js.
  *
  * @since 4.5.0
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 
@@ -10298,8 +10270,8 @@ class UserQuiz {
     elBtnHint: '.btn-show-hint',
     elBtnReview: '.lp-button.review-quiz',
     elBtnBackResult: '.lp-button.back-quiz',
-    elBtnPage: '.questions-pagination a.page-numbers',
-    elPaginationItem: '.questions-pagination__item',
+    elBtnPage: '.questions-pagination a.page-numbers:not(.current)',
+    elPagination: '.questions-pagination',
     elQuestionsIndex: '.questions-index',
     elCountdown: '.countdown',
     elInputTimeSpend: 'input[name="lp-quiz-time-spend"]',
@@ -10331,8 +10303,12 @@ class UserQuiz {
       this.courseId = parseInt(elWrap.dataset.courseId) || 0;
       this.userId = parseInt(window.lpData?.user_id) || 0;
       this.isGuest = 0 === this.userId;
-      // Localized by LP_Assets::_get_script_data() (handle lp-user-quiz).
-      this.i18n = window.lpUserQuizSettings?.i18n || {};
+      // Text from data-text-* of wrapper (UserQuizTemplate).
+      this.i18n = {
+        yes: elWrap.dataset.textYes || '',
+        cancel: elWrap.dataset.textCancel || '',
+        error: elWrap.dataset.textError || ''
+      };
       this.onScreenRendered();
       this.events();
       this.guest.maybeRestoreCompleted();
@@ -10528,14 +10504,14 @@ class UserQuiz {
       return;
     }
 
-    // Link of page ends with '#page-{n}', paginate_links() can add query of current URL before it (AJAX request).
+    // Link of page is '#page-{n}' (UserQuizTemplate::html_questions_pagination).
     args.e.preventDefault();
     this.showPage(elScope, parseInt(elBtn.getAttribute('href')?.match(/#page-(\d+)$/)?.[1]) || 1);
     this.scrollToTop();
   }
 
   /**
-   * Show questions of page, build page links, update questions index, finish button.
+   * Show questions of page, toggle page links, update questions index, finish button.
    *
    * @param {Element} elScope .lp-quiz-doing or .lp-quiz-review
    * @param {number}  page
@@ -10550,9 +10526,22 @@ class UserQuiz {
       elQuestion.classList.toggle('lp-hidden', (parseInt(elQuestion.dataset.page) || 1) !== page);
     });
 
-    // Pagination of each page is rendered by PHP, show the one of current page.
-    elScope.querySelectorAll(UserQuiz.selectors.elPaginationItem).forEach(elItem => {
-      elItem.hidden = (parseInt(elItem.dataset.page) || 1) !== page;
+    // Pagination is one list (all page numbers) rendered by PHP, move current page and toggle prev / next.
+    elScope.querySelectorAll(UserQuiz.selectors.elPagination).forEach(elPagination => {
+      elPagination.querySelectorAll('a.page-numbers:not(.prev):not(.next)').forEach(elLink => {
+        const num = parseInt(elLink.getAttribute('href').match(/#page-(\d+)$/)?.[1]);
+        elLink.classList.toggle('current', num === page);
+        if (num === page) {
+          elLink.setAttribute('aria-current', 'page');
+        } else {
+          elLink.removeAttribute('aria-current');
+        }
+      });
+      [['a.prev', page - 1], ['a.next', page + 1]].forEach(([selector, toPage]) => {
+        const elLink = elPagination.querySelector(selector);
+        elLink?.setAttribute('href', `#page-${toPage}`);
+        elLink?.parentElement.classList.toggle('lp-hidden', toPage < 1 || toPage > numPages);
+      });
     });
     const elIndex = elScope.querySelector(UserQuiz.selectors.elQuestionsIndex);
     if (elIndex) {

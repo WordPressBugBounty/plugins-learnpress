@@ -383,26 +383,11 @@ abstract class LP_Abstract_Post_Type {
 	 * @return void
 	 * @author tungnx
 	 * @since 4.1.6.9
-	 * @version 1.0.2
+	 * @version 1.0.3
 	 */
 	public function before_trash_post( int $post_id ) {
-		try {
-			// Case move item's course to trash
-			$course_item_types = CourseModel::item_types_support();
-			$item_type         = get_post_type( $post_id );
-			if ( ! in_array( $item_type, $course_item_types ) ) {
-				return;
-			}
-
-			// Set course id of item when item assign on course is trashed
-			$courses_from_item = CourseSectionItemModel::get_courses_from_item_id( $post_id, $item_type );
-			$course_of_item    = $courses_from_item[0]->section_course_id ?? 0;
-			if ( $course_of_item ) {
-				$this->course_of_item_trashed = $course_of_item;
-			}
-		} catch ( Throwable $e ) {
-			error_log( $e->getMessage() );
-		}
+		// Implement from child.
+		// Course item trashed keep position in sections, courses refreshed by CourseItemStatusService, since 4.5.1.
 	}
 
 	/**
@@ -434,19 +419,8 @@ abstract class LP_Abstract_Post_Type {
 	 * @author tungnx
 	 */
 	public function trashed_post( int $post_id ) {
-		// Implement from child
-		// Check is item type of course
-		$course_item_types = learn_press_get_course_item_types();
-		if ( ! in_array( get_post_type( $post_id ), $course_item_types ) ) {
-			return;
-		}
-
-		if ( $this->course_of_item_trashed ) {
-			// Save course when item assign on course is trashed
-			$course_id = $this->course_of_item_trashed;
-			LP_Course_Post_Type::instance()->save_post( $course_id, null, true );
-			$this->course_of_item_trashed = 0;
-		}
+		// Implement from child.
+		// Course item trashed keep position in sections, courses refreshed by CourseItemStatusService, since 4.3.3.
 	}
 
 	public function column_instructor( $post_id = 0 ) {
@@ -595,7 +569,7 @@ abstract class LP_Abstract_Post_Type {
 
 			$course_id = $wpdb->get_var( $query );
 			if ( $course_id ) {
-				return __( 'This item has already been assigned to the course. It will be removed from the course if it is not published.', 'learnpress' );
+				return __( 'This item has already been assigned to the course. It will be hidden on the frontend if it is not published.', 'learnpress' );
 			}
 		} elseif ( LP_QUESTION_CPT === $post_type ) {
 			$query = $wpdb->prepare(
@@ -634,46 +608,9 @@ abstract class LP_Abstract_Post_Type {
 	 * @param WP_Post $post
 	 *
 	 * @editor tungnx
-	 * @todo Review and move to place correct
 	 */
 	public function maybe_remove_assigned( $post = null ) {
-		global $wpdb;
-
-		if ( ! $post ) {
-			return;
-		}
-
-		$post_type   = $post->post_type;
-		$post_status = $post->post_status;
-
-		// If we are updating question
-		if ( LP_QUESTION_CPT === $post_type ) {
-
-			// If question is not published then delete it from quizzes
-			if ( $post_status !== 'publish' ) {
-				$query = $wpdb->prepare(
-					"
-                    DELETE FROM {$wpdb->learnpress_quiz_questions}
-                    WHERE question_id = %d
-                	",
-					$post->ID
-				);
-				$wpdb->query( $query );
-			}
-		} elseif ( learn_press_is_support_course_item_type( $post_type ) ) {
-
-			// If item is not published then delete it from courses
-			if ( $post_status !== 'publish' ) {
-				$query = $wpdb->prepare(
-					"
-                    DELETE FROM {$wpdb->learnpress_section_items}
-                    WHERE item_id = %d
-                	",
-					$post->ID
-				);
-				$wpdb->query( $query );
-			}
-		}
+		// Implement from child.
 	}
 
 	/**

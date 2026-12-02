@@ -7,7 +7,7 @@
  * Another fields for query list courses faster
  *
  * @package LearnPress/Classes
- * @version 1.0.5
+ * @version 1.0.6
  * @since 4.2.6.9
  */
 
@@ -15,21 +15,19 @@ namespace LearnPress\Models;
 
 use Exception;
 use LearnPress\Databases\Course\CourseSectionItemsDB;
+use LearnPress\Databases\CourseSectionDB;
 use LearnPress\Databases\UserItemsDB;
 use LearnPress\Filters\PostFilter;
 use LearnPress\Models\UserItems\UserCourseModel;
 use LearnPress\Models\UserItems\UserItemModel;
 use LearnPress\Cache\LPCourseCache;
-use LP_Course_DB;
-use LP_Course_Item;
-use LP_Course_JSON_DB;
-use LP_Course_JSON_Filter;
-use LP_Datetime;
+use LearnPress\Databases\Course\CourseJsonDB;
+use LearnPress\Filters\Course\CourseJsonFilter;
+use LearnPress\Helpers\LPDateTime;
 use LP_Debug;
 use LP_Helper;
 use LP_Meta_Box_Course;
 use LP_Meta_Box_Field;
-use LP_Section_Items_Filter;
 use LP_Settings;
 use stdClass;
 use Throwable;
@@ -102,9 +100,15 @@ class CourseModel {
 	 */
 	public $total_items;
 	/**
-	 * @var array list sections items
+	 * @var array list sections items (only items publish), use for frontend.
 	 */
 	public $sections_items;
+	/**
+	 * @var array|null list sections items for edit curriculum (items publish, draft, pending, private, future, trash).
+	 * Saved to json of course, only valid when $sections_items is set.
+	 * @since 4.5.1
+	 */
+	public $sections_items_edit;
 	/**
 	 * @var array|null cached items of course (per instance)
 	 */
@@ -348,9 +352,9 @@ class CourseModel {
 
 		// Check in days sale
 		if ( $has_sale_price && ! empty( $start_date ) && ! empty( $end_date ) ) {
-			$nowObj = new LP_Datetime();
+			$nowObj = new LPDateTime();
 			// Compare via timezone WP
-			$nowStr = $nowObj->toSql( true );
+			$nowStr = $nowObj->format( LPDateTime::FORMAT_MYSQL, 'gmt_to_local' );
 			$now    = strtotime( $nowStr );
 			$end    = strtotime( $end_date );
 			$start  = strtotime( $start_date );
@@ -430,7 +434,7 @@ class CourseModel {
 		}
 
 		try {
-			$this->first_item_id = LP_Course_DB::getInstance()->get_first_item_id( $this->get_id() );
+			$this->first_item_id = CourseSectionItemsDB::getInstance()->get_first_item_id( $this->get_id() );
 		} catch ( Throwable $e ) {
 			$this->first_item_id = 0;
 		}
@@ -443,13 +447,13 @@ class CourseModel {
 	 *
 	 * @return null|object
 	 */
-	public function get_total_items() {
+	public function get_total_items(): ?object {
 		if ( isset( $this->total_items ) ) {
 			return $this->total_items;
 		}
 
 		try {
-			$this->total_items = LP_Course_DB::getInstance()->get_total_items( $this->get_id() );
+			$this->total_items = CourseSectionItemsDB::getInstance()->get_total_items( $this->get_id() );
 		} catch ( Throwable $e ) {
 			$this->total_items = null;
 		}
@@ -480,6 +484,9 @@ class CourseModel {
 			return $this->sections_items;
 		}
 
+		// sections_items was reset, so any cached sections_items_edit is stale too.
+		$this->sections_items_edit = null;
+
 		try {
 			$this->sections_items = $this->get_sections_and_items_course_from_db_and_sort();
 		} catch ( Throwable $e ) {
@@ -487,6 +494,35 @@ class CourseModel {
 		}
 
 		return $this->sections_items;
+	}
+
+	/**
+	 * Get sections and items of course for edit curriculum (admin).
+	 *
+	 * Include items of all statuses (not only publish),
+	 * each item has field post_status.
+	 * Read from key 'sections_items_edit' (json of course) if exists, else query from tables sections.
+	 * Key 'sections_items_edit' only valid when 'sections_items' is set,
+	 * when 'sections_items' reset (curriculum changed), it is calculated again.
+	 * Frontend must use get_section_items().
+	 *
+	 * @return array
+	 * @since 4.5.1
+	 * @version 1.0.1
+	 */
+	public function get_section_items_for_edit(): array {
+		if ( isset( $this->sections_items, $this->sections_items_edit )
+			&& is_array( $this->sections_items_edit ) ) {
+			return $this->sections_items_edit;
+		}
+
+		try {
+			$this->sections_items_edit = $this->get_sections_and_items_course_from_db_and_sort( true );
+		} catch ( Throwable $e ) {
+			$this->sections_items_edit = [];
+		}
+
+		return $this->sections_items_edit;
 	}
 
 	/**
@@ -522,13 +558,15 @@ class CourseModel {
 	 * @param int    $item_id
 	 * @param string $item_type Optional. Curriculum item type to match as well. Empty
 	 *                          keeps the legacy ID-only match for callers not yet migrated.
+	 * @param bool   $for_edit  Optional. True to search items of all statuses (admin/edit
+	 *                          context); false keeps publish-only (frontend).
 	 *
 	 * @return int
 	 * @since 4.2.8
-	 * @version 1.1.0
+	 * @version 1.1.1
 	 */
-	public function get_section_of_item( int $item_id, string $item_type = '' ): int {
-		$section_items = $this->get_section_items();
+	public function get_section_of_item( int $item_id, string $item_type = '', bool $for_edit = false ): int {
+		$section_items = $for_edit ? $this->get_section_items_for_edit() : $this->get_section_items();
 
 		foreach ( $section_items as $section ) {
 			if ( empty( $section->items ) ) {
@@ -679,22 +717,26 @@ class CourseModel {
 	 * Get all sections and items from database, then handle sort
 	 * Only call when data change or not set
 	 *
+	 * @param bool $for_edit true: get items of all statuses for edit curriculum (admin), not only publish.
+	 *
 	 * @return array
 	 * @since 4.1.6.9
-	 * @version 1.0.4
+	 * @version 1.0.6
 	 * @author tungnx
 	 */
-	private function get_sections_and_items_course_from_db_and_sort(): array {
-		$sections_items = [];
-		$course_id      = $this->get_id();
-		$lp_course_db   = LP_Course_DB::getInstance();
+	private function get_sections_and_items_course_from_db_and_sort( bool $for_edit = false ): array {
+		$sections_items    = [];
+		$course_id         = $this->get_id();
+		$course_section_db = CourseSectionDB::getInstance();
 
 		try {
-			$sections_results       = $lp_course_db->get_sections( $course_id );
-			$sections_items_results = $lp_course_db->get_full_sections_and_items_course( $course_id );
-			$count_items            = count( $sections_items_results );
-			$index_items_last       = $count_items - 1;
-			$section_current        = 0;
+			$sections_results = $course_section_db->get_sections_of_course( $course_id );
+			// Frontend only get items publish, edit curriculum get items of all statuses.
+			$sections_items_results = $course_section_db->get_sections_items_of_course( $course_id, $for_edit );
+
+			$count_items      = count( $sections_items_results );
+			$index_items_last = $count_items - 1;
+			$section_current  = 0;
 
 			/**
 			 * @var $section_order_plus int
@@ -724,10 +766,15 @@ class CourseModel {
 				$item->item_order = $item_order;
 				$item->type       = $sections_item->item_type;
 				$item->item_type  = $sections_item->item_type;
-				$item_tmp         = LP_Course_Item::get_item( $item->id );
-				if ( $item_tmp ) {
-					$item->title   = html_entity_decode( $item_tmp->get_title() );
-					$item->preview = $item_tmp->is_preview();
+				$item->title = html_entity_decode( $sections_item->post_title ?? '' );
+				if ( $for_edit ) {
+					$item->post_status = $sections_item->post_status ?? '';
+				}
+				if ( LP_LESSON_CPT === $item->item_type ) {
+					$item_tmp = $this->get_item_model( (int) $item->id, (string) $item->type, false );
+					if ( $item_tmp instanceof LessonPostModel ) {
+						$item->preview = $item_tmp->has_preview();
+					}
 				}
 
 				if ( $section_new != $section_current ) {
@@ -870,17 +917,17 @@ class CourseModel {
 	 *
 	 * @return false|mixed
 	 * @since 4.2.6.9
-	 * @version 1.0.2
+	 * @version 1.0.4
 	 */
 	public function get_meta_value_by_key( string $key, $default_value = false, bool $single = true ) {
+		// Meta values are already unserialized by WP; never instantiate objects from them (PHP Object Injection).
 		if ( $this->meta_data instanceof stdClass && isset( $this->meta_data->{$key} ) ) {
-			$value = maybe_unserialize( $this->meta_data->{$key} );
+			$value = LP_Helper::maybe_unserialize( $this->meta_data->{$key} );
 		} else {
 			$coursePost = new CoursePostModel( $this );
 			$value      = $coursePost->get_meta_value_by_key( $key, $default_value, $single );
 		}
 
-		$value                   = maybe_unserialize( $value );
 		$this->meta_data->{$key} = $value;
 
 		return $value;
@@ -935,9 +982,13 @@ class CourseModel {
 	 * @return string
 	 */
 	public function get_external_link(): string {
-		return esc_url_raw(
-			$this->get_meta_value_by_key( CoursePostModel::META_KEY_EXTERNAL_LINK_BY_COURSE, '' )
-		);
+		$link = $this->get_meta_value_by_key( CoursePostModel::META_KEY_EXTERNAL_LINK_BY_COURSE, '' );
+		// Stored value must be a plain URL string; ignore anything else (e.g. legacy serialized payloads).
+		if ( ! is_string( $link ) || '' === $link || is_serialized( $link ) ) {
+			return '';
+		}
+
+		return esc_url_raw( $link );
 	}
 
 	/**
@@ -1298,20 +1349,28 @@ class CourseModel {
 	 * @param int $item_id
 	 * @param string $item_type
 	 * @param bool $check_assign | default true check assign item to course
+	 * @param bool $for_edit | default false. True to check assign against items of all
+	 *             statuses (admin/edit context); false keeps publish-only (frontend).
 	 *
 	 * @return mixed|false|null|WP_Post|PostModel
 	 * @since v4.2.7.6
-	 * @version 1.0.3
+	 * @version 1.0.4
 	 */
-	public function get_item_model( int $item_id, string $item_type, bool $check_assign = true ) {
+	public function get_item_model(
+		int $item_id,
+		string $item_type,
+		bool $check_assign = true,
+		bool $for_edit = false
+	) {
 		try {
 			$item = false;
 
-			// Find item has in section. Match the composite (item_id, item_type) identity,
-			// so a quiz ID can never resolve through a lesson request and vice versa.
-			$section_id = $this->get_section_of_item( $item_id, $item_type );
-			if ( $check_assign && ! $section_id ) {
-				return $item;
+			// Check assign item to course
+			if ( $check_assign ) {
+				$section_id = $this->get_section_of_item( $item_id, $item_type, $for_edit );
+				if ( ! $section_id ) {
+					return $item;
+				}
 			}
 
 			switch ( $item_type ) {
@@ -1322,7 +1381,13 @@ class CourseModel {
 					$item = QuizPostModel::find( $item_id, true );
 					break;
 				default:
-					$item = apply_filters( 'learn-press/course/get-item-model', $item, $item_id, $item_type, $this );
+					$item = apply_filters(
+						'learn-press/course/get-item-model',
+						$item,
+						$item_id,
+						$item_type,
+						$this
+					);
 					break;
 			}
 
@@ -1333,7 +1398,7 @@ class CourseModel {
 				$filter->post_type = $item_type;
 				$item              = PostModel::get_item_model_from_db( $filter );
 			}
-		} catch ( Exception $e ) {
+		} catch ( Throwable $e ) {
 			LP_Debug::error_log( $e );
 		}
 
@@ -1345,13 +1410,13 @@ class CourseModel {
 	 * If not exists, return false.
 	 * If exists, return PostModel.
 	 *
-	 * @param LP_Course_JSON_Filter $filter
+	 * @param CourseJsonFilter $filter
 	 *
 	 * @return CourseModel|false|static
 	 * @since 4.2.6.9
 	 * @version 1.0.2
 	 */
-	public static function get_item_model_from_db( LP_Course_JSON_Filter $filter ) {
+	public static function get_item_model_from_db( CourseJsonFilter $filter ) {
 		$course_model = false;
 
 		try {
@@ -1387,7 +1452,7 @@ class CourseModel {
 			return false;
 		}
 
-		$filter_course     = new LP_Course_JSON_Filter();
+		$filter_course     = new CourseJsonFilter();
 		$filter_course->ID = $course_id;
 		$key_cache         = "courseModel/find/id/{$course_id}";
 		$lp_course_cache   = new LPCourseCache();
@@ -1423,8 +1488,8 @@ class CourseModel {
 	 * @return array|object|stdClass|null
 	 * @throws Exception
 	 */
-	private static function get_course_from_db( LP_Course_JSON_Filter $filter ) {
-		$lp_course_json_db = LP_Course_JSON_DB::getInstance();
+	private static function get_course_from_db( CourseJsonFilter $filter ) {
+		$lp_course_json_db = CourseJsonDB::getInstance();
 		$lp_course_json_db->get_query_single_row( $filter );
 		$query_single_row = $lp_course_json_db->get_courses( $filter );
 
@@ -1447,7 +1512,12 @@ class CourseModel {
 			$this->check_permission();
 		}
 
-		$lp_course_json_db = LP_Course_JSON_DB::getInstance();
+		$lp_course_json_db = CourseJsonDB::getInstance();
+
+		// Sections items changed (reset), sections items for edit must calculate again.
+		if ( ! isset( $this->sections_items ) ) {
+			$this->sections_items_edit = null;
+		}
 
 		$courseObjToJSON = clone $this;
 
@@ -1486,15 +1556,24 @@ class CourseModel {
 			throw new Exception( 'Course ID is invalid!' );
 		}
 
-		$filter              = new LP_Course_JSON_Filter();
+		$filter              = new CourseJsonFilter();
 		$filter->ID          = $this->ID;
 		$filter->only_fields = [ 'ID' ];
 		$course_rs           = self::get_course_from_db( $filter );
+		$args                = [
+			'data'               => $data,
+			'filter'             => new CourseJsonFilter(),
+			'table_name'         => $lp_course_json_db->tb_lp_courses,
+			// Empty: learnpress_courses.ID is not auto-increment, it is the post ID.
+			'key_auto_increment' => '',
+			'where_key'          => CourseJsonFilter::COL_ID,
+		];
+
 		// Check if exists course id.
 		if ( empty( $course_rs ) ) { // Insert data.
-			$lp_course_json_db->insert_data( $data );
+			$lp_course_json_db->insert_data( $args );
 		} else { // Update data.
-			$lp_course_json_db->update_data( $data );
+			$lp_course_json_db->update_data( $args );
 		}
 
 		// Clear cache
@@ -1509,8 +1588,8 @@ class CourseModel {
 	 * @throws Exception
 	 */
 	public function delete() {
-		$lp_course_json_db  = LP_Course_JSON_DB::getInstance();
-		$filter             = new LP_Course_JSON_Filter();
+		$lp_course_json_db  = CourseJsonDB::getInstance();
+		$filter             = new CourseJsonFilter();
 		$filter->where[]    = $lp_course_json_db->wpdb->prepare( 'AND ID = %d', $this->ID );
 		$filter->collection = $lp_course_json_db->tb_lp_courses;
 		$lp_course_json_db->delete_execute( $filter );

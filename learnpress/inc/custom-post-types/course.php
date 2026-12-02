@@ -312,8 +312,8 @@ if ( ! class_exists( 'LP_Course_Post_Type' ) ) {
 						continue;
 					}
 
-					$alias            = 'tr_' . $taxonomy;
-					$filter->join[]   = "INNER JOIN {$post_db->wpdb->term_relationships} {$alias}
+					$alias           = 'tr_' . $taxonomy;
+					$filter->join[]  = "INNER JOIN {$post_db->wpdb->term_relationships} {$alias}
 						ON {$alias}.object_id = p.ID";
 					$filter->where[] = 'AND ' . $alias . '.term_taxonomy_id IN (' . implode( ',', $tt_ids ) . ')';
 				}
@@ -517,9 +517,7 @@ if ( ! class_exists( 'LP_Course_Post_Type' ) ) {
 							if ( ! empty( $value_saved ) ) {
 								$courseModel->meta_data->{$meta_key} = $value_saved;
 							} else {
-								$courseModel->meta_data->{$meta_key} = maybe_unserialize(
-									get_post_meta( $courseModel->ID, $meta_key, true )
-								);
+								$courseModel->meta_data->{$meta_key} = get_post_meta( $courseModel->ID, $meta_key, true );
 							}
 						} elseif ( ! $is_update ) {
 							if ( isset( $courseModel->meta_data->{$meta_key} ) ) {

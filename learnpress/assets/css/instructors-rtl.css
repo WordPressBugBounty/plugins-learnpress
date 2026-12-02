@@ -136,8 +136,8 @@ p:last-child {
 .lp-content-area {
   max-width: var(--lp-container-max-width) !important;
   margin: 0 auto;
-  padding-left: var(--lp-cotainer-padding);
-  padding-right: var(--lp-cotainer-padding);
+  padding-left: var(--lp-container-padding, var(--lp-cotainer-padding));
+  padding-right: var(--lp-container-padding, var(--lp-cotainer-padding));
 }
 .lp-content-area.learn-press-message {
   margin-bottom: 24px;
@@ -178,6 +178,7 @@ body .wp-site-blocks {
 
 .learnpress-v4 .lp-content-area {
   --lp-container-max-width: inherit;
+  --lp-container-padding: 0;
   --lp-cotainer-padding: 0;
 }
 .learnpress-v4 .lp-single-course .lp-content-area {

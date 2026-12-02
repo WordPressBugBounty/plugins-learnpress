@@ -273,7 +273,8 @@ class LP_Meta_Box_Course extends LP_Meta_Box {
 					esc_html__( 'Normally used for offline classes. Ex: link to a contact page. Format: https://google.com', 'learnpress' ),
 					'',
 					array(
-						'desc_tip' => 'You can apply for case: user register form.<br> You accept for user can learn courses by add manual order on backend',
+						'desc_tip'      => 'You can apply for case: user register form.<br> You accept for user can learn courses by add manual order on backend',
+						'sanitize_type' => 'url',
 					)
 				),
 			),
@@ -613,7 +614,7 @@ class LP_Meta_Box_Course extends LP_Meta_Box {
 				$final_quizz_passing = '
 					<div class="lp-metabox-evaluate-final_quiz">
 						<div class="lp-metabox-evaluate-final_quiz__message">'
-					. sprintf( esc_html__( 'Passing Grade: %s', 'learpress' ), $passing_grade . '%' ) .
+					. sprintf( esc_html__( 'Passing Grade: %s', 'learnpress' ), $passing_grade . '%' ) .
 					' - '
 					. sprintf( esc_html__( 'Edit: %s', 'learnpress' ), '<a href="' . esc_url_raw( $url ) . '">' . get_the_title( $final_quiz ) . '</a>' ) .
 					'</div>

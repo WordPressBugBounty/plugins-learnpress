@@ -16,6 +16,24 @@ defined( 'ABSPATH' ) || exit;
  */
 class McpApiKeysAjax extends AbstractAjax {
 	/**
+	 * Methods allowed to call via 'lp-load-ajax'.
+	 *
+	 * @var string[]
+	 */
+	protected static $actions = [
+		'mcp_create_api_key',
+		'mcp_update_api_key',
+		'mcp_regenerate_api_key',
+	];
+
+	/**
+	 * Nonce required for all actions of class, see AbstractAjax::$action_nonce.
+	 *
+	 * @var string
+	 */
+	protected static $action_nonce = 'lp_mcp_api_keys_nonce';
+
+	/**
 	 * @var string
 	 */
 	protected static $required_capability = 'manage_options';

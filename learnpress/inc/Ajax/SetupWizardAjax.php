@@ -28,6 +28,23 @@ defined( 'ABSPATH' ) || exit;
  */
 class SetupWizardAjax extends AbstractAjax {
 	/**
+	 * Methods allowed to call via 'lp-load-ajax'.
+	 *
+	 * @var string[]
+	 */
+	protected static $actions = [
+		'lp_setup_wizard_save_step',
+		'lp_setup_import_demo_course',
+	];
+
+	/**
+	 * Nonce required for all actions of class, see AbstractAjax::$action_nonce.
+	 *
+	 * @var string
+	 */
+	protected static $action_nonce = 'lp_setup_wizard_nonce';
+
+	/**
 	 * Save the current wizard step.
 	 *
 	 * @return void

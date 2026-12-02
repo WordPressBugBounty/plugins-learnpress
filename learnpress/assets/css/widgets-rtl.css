@@ -30,7 +30,7 @@
 
 @font-face {
   font-family: "lp-icon";
-  src: url("../src/css/vendor/fonts/lp-icon/lp-icon.woff2?v=168") format("woff2");
+  src: url("../src/css/vendor/fonts/lp-icon/lp-icon.woff2?v=181") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -1219,7 +1219,8 @@
 
 @media (min-width: 1024px) {
   body.theme-divi {
-    --lp-cotainer-padding:0;
+    --lp-container-padding: 0;
+    --lp-cotainer-padding: 0;
   }
 }
 .learnpress.widget {

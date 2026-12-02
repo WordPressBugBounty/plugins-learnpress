@@ -721,8 +721,7 @@ if ('undefined' !== typeof lpData) {
     apiWidgets: lp_rest_url + 'lp/v1/widgets/api',
     apiCourses: lp_rest_url + 'lp/v1/courses/archive-course',
     // Deprecated API, don't load from v4.3.7
-    apiAJAX: lp_rest_url + 'lp/v1/load_content_via_ajax/',
-    // Deprecated since 4.3.0
+    //apiAJAX: lp_rest_url + 'lp/v1/load_content_via_ajax/', // Deprecated since 4.3.0
     apiProfileCoverImage: lp_rest_url + 'lp/v1/profile/cover-image'
   };
 }
@@ -2654,7 +2653,7 @@ class Sifter {
     }
     ;
 }
-
+;
 
 //# sourceMappingURL=sifter.js.map
 
@@ -2799,6 +2798,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   asciifold: () => (/* binding */ asciifold),
 /* harmony export */   code_points: () => (/* binding */ code_points),
 /* harmony export */   escape_regex: () => (/* reexport safe */ _regex_js__WEBPACK_IMPORTED_MODULE_0__.escape_regex),
+/* harmony export */   folding_code_points: () => (/* binding */ folding_code_points),
 /* harmony export */   generateMap: () => (/* binding */ generateMap),
 /* harmony export */   generateSets: () => (/* binding */ generateSets),
 /* harmony export */   generator: () => (/* binding */ generator),
@@ -2814,6 +2814,9 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const code_points = [[0, 65535]];
+// code_points without blocks that never fold: CJK Unified Ideographs, Yijing,
+// Yi, Lisu, Vai, Hangul, surrogates and private use.
+const folding_code_points = [[0x0000, 0x33FF], [0xA640, 0xABFF], [0xF900, 0xFFFF]];
 const accent_pat = '[\u0300-\u036F\u{b7}\u{2be}\u{2bc}]';
 let unicode_map;
 let multi_char_reg;
@@ -2850,7 +2853,8 @@ const latin_condensed = {
     "p": "ƥᵽꝑꝓꝕρ",
     "q": "ꝗꝙɋ",
     "r": "ɍɽꝛꞧꞃ",
-    "s": "ßȿꞩꞅʂ",
+    "s": "ȿꞩꞅʂ",
+    "ss": "ß",
     "t": "ŧƭʈⱦꞇ",
     "th": "þ",
     "tz": "ꜩ",
@@ -2876,7 +2880,7 @@ const convert_pat = new RegExp(Object.keys(latin_convert).join('|') + '|' + acce
 const initialize = (_code_points) => {
     if (unicode_map !== undefined)
         return;
-    unicode_map = generateMap(_code_points || code_points);
+    unicode_map = generateMap(_code_points || folding_code_points);
 };
 /**
  * Helper method for normalize a string
@@ -2913,6 +2917,11 @@ const _asciifold = (str) => {
 function* generator(code_points) {
     for (const [code_point_min, code_point_max] of code_points) {
         for (let i = code_point_min; i <= code_point_max; i++) {
+            // Skip UTF-16 surrogate code units, which are not valid
+            // Unicode scalar values on their own.
+            if (i >= 0xD800 && i <= 0xDFFF) {
+                continue;
+            }
             let composed = String.fromCharCode(i);
             let folded = asciifold(composed);
             if (folded == composed.toLowerCase()) {
@@ -3896,7 +3905,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (/* binding */ plugin)
 /* harmony export */ });
 /**
-* Tom Select v2.6.2
+* Tom Select v2.7.0
 * Licensed under the Apache License, Version 2.0 (the "License");
 */
 
@@ -4056,7 +4065,7 @@ function plugin () {
   });
 }
 
-
+;
 //# sourceMappingURL=plugin.js.map
 
 
@@ -4074,7 +4083,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (/* binding */ plugin)
 /* harmony export */ });
 /**
-* Tom Select v2.6.2
+* Tom Select v2.7.0
 * Licensed under the Apache License, Version 2.0 (the "License");
 */
 
@@ -4122,7 +4131,7 @@ function plugin () {
   });
 }
 
-
+;
 //# sourceMappingURL=plugin.js.map
 
 
@@ -4140,7 +4149,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (/* binding */ plugin)
 /* harmony export */ });
 /**
-* Tom Select v2.6.2
+* Tom Select v2.7.0
 * Licensed under the Apache License, Version 2.0 (the "License");
 */
 
@@ -4316,7 +4325,7 @@ function plugin (userOptions) {
   });
 }
 
-
+;
 //# sourceMappingURL=plugin.js.map
 
 
@@ -4334,7 +4343,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (/* binding */ plugin)
 /* harmony export */ });
 /**
-* Tom Select v2.6.2
+* Tom Select v2.7.0
 * Licensed under the Apache License, Version 2.0 (the "License");
 */
 
@@ -4407,7 +4416,7 @@ function plugin (userOptions) {
   });
 }
 
-
+;
 //# sourceMappingURL=plugin.js.map
 
 
@@ -4425,7 +4434,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (/* binding */ plugin)
 /* harmony export */ });
 /**
-* Tom Select v2.6.2
+* Tom Select v2.7.0
 * Licensed under the Apache License, Version 2.0 (the "License");
 */
 
@@ -4642,7 +4651,7 @@ function plugin () {
   });
 }
 
-
+;
 //# sourceMappingURL=plugin.js.map
 
 
@@ -4660,7 +4669,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (/* binding */ plugin)
 /* harmony export */ });
 /**
-* Tom Select v2.6.2
+* Tom Select v2.7.0
 * Licensed under the Apache License, Version 2.0 (the "License");
 */
 
@@ -4759,7 +4768,7 @@ function plugin (userOptions) {
   });
 }
 
-
+;
 //# sourceMappingURL=plugin.js.map
 
 
@@ -4777,7 +4786,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (/* binding */ plugin)
 /* harmony export */ });
 /**
-* Tom Select v2.6.2
+* Tom Select v2.7.0
 * Licensed under the Apache License, Version 2.0 (the "License");
 */
 
@@ -4998,7 +5007,7 @@ function plugin () {
   });
 }
 
-
+;
 //# sourceMappingURL=plugin.js.map
 
 
@@ -5016,7 +5025,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (/* binding */ plugin)
 /* harmony export */ });
 /**
-* Tom Select v2.6.2
+* Tom Select v2.7.0
 * Licensed under the Apache License, Version 2.0 (the "License");
 */
 
@@ -5087,7 +5096,7 @@ function plugin () {
   });
 }
 
-
+;
 //# sourceMappingURL=plugin.js.map
 
 
@@ -5105,7 +5114,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (/* binding */ plugin)
 /* harmony export */ });
 /**
-* Tom Select v2.6.2
+* Tom Select v2.7.0
 * Licensed under the Apache License, Version 2.0 (the "License");
 */
 
@@ -5128,7 +5137,7 @@ function plugin () {
   this.hook('instead', 'selectAll', () => {});
 }
 
-
+;
 //# sourceMappingURL=plugin.js.map
 
 
@@ -5146,7 +5155,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (/* binding */ plugin)
 /* harmony export */ });
 /**
-* Tom Select v2.6.2
+* Tom Select v2.7.0
 * Licensed under the Apache License, Version 2.0 (the "License");
 */
 
@@ -5175,7 +5184,7 @@ function plugin () {
   });
 }
 
-
+;
 //# sourceMappingURL=plugin.js.map
 
 
@@ -5193,7 +5202,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (/* binding */ plugin)
 /* harmony export */ });
 /**
-* Tom Select v2.6.2
+* Tom Select v2.7.0
 * Licensed under the Apache License, Version 2.0 (the "License");
 */
 
@@ -5276,7 +5285,7 @@ function plugin () {
   });
 }
 
-
+;
 //# sourceMappingURL=plugin.js.map
 
 
@@ -5294,7 +5303,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (/* binding */ plugin)
 /* harmony export */ });
 /**
-* Tom Select v2.6.2
+* Tom Select v2.7.0
 * Licensed under the Apache License, Version 2.0 (the "License");
 */
 
@@ -5420,7 +5429,7 @@ function plugin (userOptions) {
   });
 }
 
-
+;
 //# sourceMappingURL=plugin.js.map
 
 
@@ -5438,7 +5447,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (/* binding */ plugin)
 /* harmony export */ });
 /**
-* Tom Select v2.6.2
+* Tom Select v2.7.0
 * Licensed under the Apache License, Version 2.0 (the "License");
 */
 
@@ -5477,7 +5486,7 @@ function plugin (userOptions) {
   });
 }
 
-
+;
 //# sourceMappingURL=plugin.js.map
 
 
@@ -5495,7 +5504,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (/* binding */ plugin)
 /* harmony export */ });
 /**
-* Tom Select v2.6.2
+* Tom Select v2.7.0
 * Licensed under the Apache License, Version 2.0 (the "License");
 */
 
@@ -5551,6 +5560,20 @@ const addClasses = (elmts, ...classes) => {
 };
 
 /**
+ * Remove css classes
+ *
+ */
+const removeClasses = (elmts, ...classes) => {
+  var norm_classes = classesArray(classes);
+  elmts = castAsArray(elmts);
+  elmts.map(el => {
+    norm_classes.map(cls => {
+      el.classList.remove(cls);
+    });
+  });
+};
+
+/**
  * Return arguments
  *
  */
@@ -5598,6 +5621,7 @@ function plugin () {
   const orig_canLoad = self.canLoad;
   const orig_clearActiveOption = self.clearActiveOption;
   const orig_loadCallback = self.loadCallback;
+  const orig_load = self.load;
   var pagination = {};
   var dropdown_content;
   var loading_more = false;
@@ -5607,6 +5631,7 @@ function plugin () {
   var default_pagination;
   var default_options = [];
   var html_values = [];
+  var preload_requested = false;
   if (!self.settings.shouldLoadMore) {
     // return true if additional results should be loaded
     self.settings.shouldLoadMore = () => {
@@ -5695,13 +5720,34 @@ function plugin () {
     return canLoadMore(query);
   });
 
-  // wrap the load
-  self.hook('instead', 'loadCallback', (options, optgroups) => {
+  // handle a load() response, knowing which query the request was originally issued for
+  const loadCallbackForQuery = (query, was_loading_more, options, optgroups) => {
+    loading_more = was_loading_more;
+
+    // The response belongs to a query the user has since changed, so applying it would
+    // overwrite the options displayed for the active query. Discard it, performing only the
+    // loading bookkeeping loadCallback() would otherwise do. Reset the stored pagination for
+    // the abandoned query - the load function may have already advanced it past pages that
+    // were never applied - so a later request for the same query starts from the first page.
+    if (query !== self.lastValue) {
+      self.loading = Math.max(self.loading - 1, 0);
+      if (!self.loading) {
+        removeClasses(self.wrapper, self.settings.loadingClass);
+      }
+      pagination[query] = self.settings.firstUrl.call(self, query);
+
+      // if the discarded response was the preload, allow preload() to run again
+      if (query === '' && !default_values_loaded) {
+        self.wrapper.classList.remove('preloaded');
+      }
+      loading_more = false;
+      return;
+    }
     if (!loading_more) {
       // When searching (non-empty query), keep selected items and HTML default options,
       // but remove preloaded remote options so they don't bleed into search results.
       // For empty query, use clearFilter (keeps default_values + items).
-      const activeFilter = self.lastValue !== '' ? (_option, value) => self.items.indexOf(value) >= 0 || html_values.indexOf(value) >= 0 : clearFilter;
+      const activeFilter = query !== '' ? (_option, value) => self.items.indexOf(value) >= 0 || html_values.indexOf(value) >= 0 : clearFilter;
       self.clearOptions(activeFilter);
     } else if (load_more_opt) {
       const first_option = options[0];
@@ -5713,15 +5759,63 @@ function plugin () {
 
     // After the initial preload (empty query), snapshot default_values and option objects
     // so they can be restored when the user clears their search.
-    if (!loading_more && !default_values_loaded) {
+    if (!loading_more && !default_values_loaded && query === '') {
       default_values_loaded = true;
-      if (self.lastValue === '') {
-        default_values = Object.keys(self.options);
-        default_pagination = pagination[''];
-        default_options = Object.values(self.options);
-      }
+      default_values = Object.keys(self.options);
+      default_pagination = pagination[''];
+      default_options = Object.values(self.options);
     }
     loading_more = false;
+
+    // A page can add nothing new to the dropdown (e.g. when all of its options are already
+    // selected), leaving it too short to scroll. No scroll event would then request the
+    // next page, so check straight away.
+    if (self.isOpen) {
+      loadMoreIfNeeded();
+    }
+  };
+
+  // load the next page if the dropdown is scrolled near its end
+  const loadMoreIfNeeded = () => {
+    if (!self.settings.shouldLoadMore.call(self)) {
+      return;
+    }
+
+    // !important: this will get checked again in load() but we still need to check here otherwise loading_more will be set to true
+    if (!canLoadMore(self.lastValue)) {
+      return;
+    }
+
+    // don't call load() too much
+    if (loading_more) return;
+    loading_more = true;
+    self.load.call(self, self.lastValue);
+  };
+
+  // bind the query (and whether this request is loading more results) into the callback of
+  // each load() request - loadCallback() alone cannot tell which request a response answers
+  self.hook('instead', 'load', query => {
+    const was_loading_more = loading_more;
+    const outer_callback = self.loadCallback;
+    self.loadCallback = (options, optgroups) => {
+      loadCallbackForQuery(query, was_loading_more, options, optgroups);
+    };
+    try {
+      return orig_load.call(self, query);
+    } finally {
+      self.loadCallback = outer_callback;
+    }
+  });
+
+  // fallback for loadCallback() invoked directly rather than through a load() request
+  self.hook('instead', 'loadCallback', (options, optgroups) => {
+    loadCallbackForQuery(self.lastValue, loading_more, options, optgroups);
+  });
+
+  // track that a preload was requested, so recovery from a discarded preload response
+  // doesn't issue empty-query requests when preloading was never enabled
+  self.hook('before', 'preload', () => {
+    preload_requested = true;
   });
 
   // as the “loading_more” element will be removed from the dropdown,
@@ -5761,6 +5855,13 @@ function plugin () {
   // Restore preloaded options and pagination when clearing search
   const restoreDefaults = () => {
     if (!default_values_loaded) {
+      // There is nothing to restore. If a preload was requested but its response was
+      // discarded as stale (which removes the 'preloaded' class), request it again so the
+      // first page is fetched; if a preload is still in flight, or was never requested at
+      // all, do nothing - clearing the search must not issue requests of its own.
+      if (preload_requested && !self.wrapper.classList.contains('preloaded') && self.isFocused) {
+        self.preload();
+      }
       return;
     }
     // Re-add preloaded option objects (clearOptions can only remove, not restore)
@@ -5796,25 +5897,11 @@ function plugin () {
     }, self.settings.render);
 
     // watch dropdown content scroll position
-    dropdown_content.addEventListener('scroll', () => {
-      if (!self.settings.shouldLoadMore.call(self)) {
-        return;
-      }
-
-      // !important: this will get checked again in load() but we still need to check here otherwise loading_more will be set to true
-      if (!canLoadMore(self.lastValue)) {
-        return;
-      }
-
-      // don't call load() too much
-      if (loading_more) return;
-      loading_more = true;
-      self.load.call(self, self.lastValue);
-    });
+    dropdown_content.addEventListener('scroll', loadMoreIfNeeded);
   });
 }
 
-
+;
 //# sourceMappingURL=plugin.js.map
 
 
@@ -6992,12 +7079,14 @@ class TomSelect extends (0,_contrib_microplugin_js__WEBPACK_IMPORTED_MODULE_1__[
      */
     getSearchOptions() {
         var settings = this.settings;
-        var sort = settings.sortField;
-        if (typeof settings.sortField === 'string') {
-            sort = [{ field: settings.sortField }];
-        }
+        var fields = typeof settings.searchField === 'string'
+            ? [settings.searchField]
+            : settings.searchField;
+        var sort = typeof settings.sortField === 'string'
+            ? [{ field: settings.sortField }]
+            : settings.sortField;
         return {
-            fields: settings.searchField,
+            fields: fields,
             conjunction: settings.searchConjunction,
             sort: sort,
             nesting: settings.nesting
@@ -7269,6 +7358,7 @@ class TomSelect extends (0,_contrib_microplugin_js__WEBPACK_IMPORTED_MODULE_1__[
             return false;
         }
         data.$order = data.$order || ++self.order;
+        self.order = Math.max(self.order, data.$order); // options parsed from the <select> are numbered separately
         data.$id = self.inputId + '-opt-' + data.$order;
         self.options[key] = data;
         self.isDropdownContentStale = true;
@@ -7303,6 +7393,7 @@ class TomSelect extends (0,_contrib_microplugin_js__WEBPACK_IMPORTED_MODULE_1__[
         if (key === null)
             return false;
         data.$order = data.$order || ++this.order;
+        this.order = Math.max(this.order, data.$order);
         this.optgroups[key] = data;
         return key;
     }
@@ -7590,7 +7681,7 @@ class TomSelect extends (0,_contrib_microplugin_js__WEBPACK_IMPORTED_MODULE_1__[
             return;
         var i, idx;
         const value = item.dataset.value;
-        i = (0,_vanilla_js__WEBPACK_IMPORTED_MODULE_8__.nodeIndex)(item);
+        i = (0,_vanilla_js__WEBPACK_IMPORTED_MODULE_8__.nodeIndex)(item, '.item');
         item.remove();
         if (item.classList.contains('active')) {
             idx = self.activeItems.indexOf(item);
@@ -7748,9 +7839,10 @@ class TomSelect extends (0,_contrib_microplugin_js__WEBPACK_IMPORTED_MODULE_1__[
                 if (!option_el) {
                     option_el = (0,_vanilla_js__WEBPACK_IMPORTED_MODULE_8__.getDom)('<option value="' + (0,_utils_js__WEBPACK_IMPORTED_MODULE_7__.escape_html)(value) + '">' + (0,_utils_js__WEBPACK_IMPORTED_MODULE_7__.escape_html)(label) + '</option>');
                 }
-                // don't move empty option from top of list
-                // fixes bug in firefox https://bugzilla.mozilla.org/show_bug.cgi?id=1725293
-                if (option_el != empty_option) {
+                if (!value) {
+                    self.input.prepend(option_el);
+                }
+                else {
                     self.input.append(option_el);
                 }
                 selected.push(option_el);
@@ -8667,64 +8759,36 @@ const replaceNode = (existing, replacement) => {
 /******/ 	
 /************************************************************************/
 /******/ 	/* webpack/runtime/compat get default export */
-/******/ 	(() => {
-/******/ 		// getDefaultExport function for compatibility with non-harmony modules
-/******/ 		__webpack_require__.n = (module) => {
-/******/ 			const getter = module && module.__esModule ?
-/******/ 				() => (module['default']) :
-/******/ 				() => (module);
-/******/ 			__webpack_require__.d(getter, { a: getter });
-/******/ 			return getter;
-/******/ 		};
-/******/ 	})();
+/******/ 	// getDefaultExport function for compatibility with non-harmony modules
+/******/ 	__webpack_require__.n = (module) => {
+/******/ 		const getter = module && module.__esModule ?
+/******/ 			() => (module['default']) :
+/******/ 			() => (module);
+/******/ 		__webpack_require__.d(getter, { a: getter });
+/******/ 		return getter;
+/******/ 	};
 /******/ 	
 /******/ 	/* webpack/runtime/define property getters */
-/******/ 	(() => {
-/******/ 		// define getter/value functions for harmony exports
-/******/ 		__webpack_require__.d = (exports, definition) => {
-/******/ 			if(Array.isArray(definition)) {
-/******/ 				var i = 0;
-/******/ 				while(i < definition.length) {
-/******/ 					var key = definition[i++];
-/******/ 					var binding = definition[i++];
-/******/ 					if(!__webpack_require__.o(exports, key)) {
-/******/ 						if(binding === 0) {
-/******/ 							Object.defineProperty(exports, key, { enumerable: true, value: definition[i++] });
-/******/ 						} else {
-/******/ 							Object.defineProperty(exports, key, { enumerable: true, get: binding });
-/******/ 						}
-/******/ 					} else if(binding === 0) { i++; }
-/******/ 				}
-/******/ 			} else {
-/******/ 				for(var key in definition) {
-/******/ 					if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
-/******/ 						Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
-/******/ 					}
-/******/ 				}
+/******/ 	// define getter/value functions for harmony exports
+/******/ 	__webpack_require__.d = (exports, definition) => {
+/******/ 		for(var key in definition) {
+/******/ 			if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 				Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
 /******/ 			}
-/******/ 		};
-/******/ 	})();
+/******/ 		}
+/******/ 	};
 /******/ 	
 /******/ 	/* webpack/runtime/hasOwnProperty shorthand */
-/******/ 	(() => {
-/******/ 		__webpack_require__.o = (obj, prop) => (Object.hasOwn(obj, prop))
-/******/ 	})();
+/******/ 	__webpack_require__.o = (obj, prop) => (Object.hasOwn(obj, prop));
 /******/ 	
 /******/ 	/* webpack/runtime/make namespace object */
-/******/ 	(() => {
-/******/ 		// define __esModule on exports
-/******/ 		__webpack_require__.r = (exports) => {
-/******/ 			if(Symbol.toStringTag) {
-/******/ 				Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
-/******/ 			}
-/******/ 			Object.defineProperty(exports, '__esModule', { value: true });
-/******/ 		};
-/******/ 	})();
+/******/ 	// define __esModule on exports
+/******/ 	__webpack_require__.r = (exports) => {
+/******/ 		Object.defineProperties(exports, { [Symbol.toStringTag]: { value: 'Module' }, __esModule: { value: true } });
+/******/ 	};
 /******/ 	
 /******/ 	/* webpack/runtime/nonce */
-/******/ 	(() => {
-/******/ 		__webpack_require__.nc = undefined;
-/******/ 	})();
+/******/ 	__webpack_require__.nc = undefined;
 /******/ 	
 /************************************************************************/
 let __webpack_exports__ = {};

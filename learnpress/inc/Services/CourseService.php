@@ -55,23 +55,23 @@ class CourseService {
 
 	/**
 	 * Update categories for course
-	 * Create categories if not exists
 	 *
-	 * @param $course_id
-	 * @param int[] $category_ids
+	 * @param int   $course_id
+	 * @param array $category_ids
 	 *
 	 * @return void
 	 * @since 4.3.6
-	 * @version 1.0.0
+	 * @version 1.0.1
 	 */
-	public function update_categories( $course_id, array $category_ids ) {
-		// Create categories if not exists
-		foreach ( $category_ids as $category_id ) {
-			$term_check = term_exists( $category_id, CoursePostModel::TAXONOMY_CATEGORY );
-			if ( ! $term_check ) {
-				wp_insert_term( $category_id, CoursePostModel::TAXONOMY_CATEGORY );
+	public function update_categories( int $course_id, array $category_ids ) {
+		foreach ( $category_ids as $key => $category_id ) {
+			$category_id = (int) $category_id;
+			if ( $category_id <= 0 ||
+				! term_exists( $category_id, CoursePostModel::TAXONOMY_CATEGORY ) ) {
+				unset( $category_ids[ $key ] );
 			}
 		}
+
 
 		wp_set_post_terms( $course_id, $category_ids, CoursePostModel::TAXONOMY_CATEGORY );
 	}
@@ -80,19 +80,19 @@ class CourseService {
 	 * Update tags for course
 	 * Create tags if not exists
 	 *
-	 * @param $course_id
+	 * @param int   $course_id
 	 * @param array $tag_ids
 	 *
 	 * @return void
 	 * @since 4.3.6
-	 * @version 1.0.0
+	 * @version 1.0.1
 	 */
-	public function update_tags( $course_id, array $tag_ids ) {
-		// Create tags if not exists
-		foreach ( $tag_ids as $tag_id ) {
-			$term_check = term_exists( $tag_id, CoursePostModel::TAXONOMY_TAG );
-			if ( ! $term_check ) {
-				wp_insert_term( $tag_id, CoursePostModel::TAXONOMY_TAG );
+	public function update_tags( int $course_id, array $tag_ids ) {
+		foreach ( $tag_ids as $key => $tag_id ) {
+			$tag_id = (int) $tag_id;
+			if ( $tag_id <= 0 ||
+				! term_exists( $tag_id, CoursePostModel::TAXONOMY_TAG ) ) {
+				unset( $tag_ids[ $key ] );
 			}
 		}
 
@@ -104,7 +104,7 @@ class CourseService {
 	 *
 	 * @throws Exception
 	 * @since 4.3.6
-	 * @version 1.0.0
+	 * @version 1.0.2
 	 */
 	public function duplicate( CourseModel $courseModel ): CourseModel {
 		$coursePostModel = new CoursePostModel( $courseModel );
@@ -115,7 +115,7 @@ class CourseService {
 		$coursePostModelNew->save();
 
 		// Duplicate sections
-		$sections = $courseModel->get_section_items();
+		$sections = $courseModel->get_section_items_for_edit();
 		foreach ( $sections as $section ) {
 			$section_name        = $section->section_name ?? $section->title ?? '';
 			$section_description = $section->section_description ?? $section->description ?? '';
@@ -130,7 +130,13 @@ class CourseService {
 			// Duplicate items for section
 			$items = $section->items ?? [];
 			foreach ( $items as $item ) {
-				$item_title   = $item->title ?? '';
+				$item_status = (string) ( $item->post_status ?? 'publish' );
+				// Do not duplicate trashed items into the new course.
+				if ( 'trash' === $item_status ) {
+					continue;
+				}
+
+				$item_title   = (string) ( $item->title ?? '' );
 				$item_type    = $item->type ?? $item->item_type ?? '';
 				$item_content = '';
 
@@ -138,6 +144,13 @@ class CourseService {
 				$item_post = get_post( $item->item_id ?? $item->id ?? 0 );
 				if ( $item_post ) {
 					$item_content = $item_post->post_content ?? '';
+					if ( '' === $item_title ) {
+						$item_title = (string) ( $item_post->post_title ?? '' );
+					}
+				}
+
+				if ( '' === trim( $item_title ) ) {
+					$item_title = __( '(no title)', 'learnpress' );
 				}
 
 				$courseSectionModel->create_item_and_add(
@@ -145,12 +158,18 @@ class CourseService {
 						'item_title'   => $item_title,
 						'item_type'    => $item_type,
 						'item_content' => $item_content,
+						'item_status'  => $item_status,
 					]
 				);
 			}
 		}
 
-		return $courseModel;
+		$courseModelNew = CourseModel::find( $coursePostModelNew->get_id(), true );
+		if ( ! $courseModelNew instanceof CourseModel ) {
+			$courseModelNew = new CourseModel( $coursePostModelNew );
+		}
+
+		return $courseModelNew;
 	}
 
 	/**
@@ -161,7 +180,7 @@ class CourseService {
 	 *
 	 * @return void
 	 * @since 4.3.7
-	 * @version 1.0.0
+	 * @version 1.0.1
 	 */
 	public static function handle_params_for_query_list_courses( CourseJsonFilter &$filter, array $param = [] ) {
 		$filter->page       = absint( $param['paged'] ?? 1 );
@@ -221,7 +240,7 @@ class CourseService {
 			}
 
 			if ( ! current_user_can( UserModel::ROLE_ADMINISTRATOR )
-				|| ! current_user_can( UserModel::ROLE_INSTRUCTOR ) ) {
+				&& ! current_user_can( UserModel::ROLE_INSTRUCTOR ) ) {
 				$filter->post_status = [ PostModel::STATUS_PUBLISH ];
 			}
 		}

@@ -1,9 +1,9 @@
-=== LearnPress - WordPress LMS Plugin for Create and Sell Online Courses ===
+=== LearnPress – WordPress LMS Plugin to Create and Sell Online Courses ===
 Contributors: thimpress, tungnx89, nhamdv, nguyenlammanh, tunnhn, phonglq.foobla, thongta, kendy73, leehld
 Donate link:
 Tags: elearning, education, course, lms, learning management system
 Tested up to: 7.1
-Stable tag: 4.5.0
+Stable tag: 4.5.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -303,6 +303,12 @@ https://translate.wordpress.org/projects/wp-plugins/learnpress/
 13. Add-ons: Unlock endless possibilities with our add-ons from additional payment gateways to more managing course options. Tailor to your needs and easily scale as your site grow
 
 == Changelog ==
+
+= 4.5.1 (2026-12-02) =
+* Fix: security.
+* Fix: minor bugs.
+* Add: new feature - updating a course item's status will no longer unassign it from the course.
+* Update: UI/UX.
 
 = 4.5.0 (2026-11-20) =
 * Refactor storing results and question answers for quizzes.

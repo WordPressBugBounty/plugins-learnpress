@@ -8,9 +8,12 @@
  */
 
 use LearnPress\Databases\PostDB;
+use LearnPress\Databases\QuizQuestionsDB;
 use LearnPress\Filters\QuestionPostFilter;
+use LearnPress\Filters\QuizQuestionsFilter;
 use LearnPress\Models\PostModel;
 use LearnPress\Models\Question\QuestionPostModel;
+use LearnPress\Models\Quiz\QuizQuestionModel;
 use LearnPress\Models\WPTables\QuestionsTable;
 
 defined( 'ABSPATH' ) || exit();
@@ -54,6 +57,49 @@ if ( ! class_exists( 'LP_Question_Post_Type' ) ) {
 			// $this->add_map_method( 'before_delete', 'before_delete_question' );
 
 			parent::__construct();
+		}
+
+		/**
+		 * If question is not published then delete it from quizzes.
+		 *
+		 * @param WP_Post|null $post
+		 *
+		 * @since 4.5.1
+		 */
+		public function maybe_remove_assigned( $post = null ) {
+			if ( ! $post || LP_QUESTION_CPT !== $post->post_type
+				|| 'publish' === $post->post_status ) {
+				return;
+			}
+
+			try {
+				$quiz_questions_db       = QuizQuestionsDB::getInstance();
+				$filter                  = new QuizQuestionsFilter();
+				$filter->question_id     = $post->ID;
+				$filter->limit           = -1;
+				$filter->run_query_count = false;
+				$quiz_question_rows      = $quiz_questions_db->get_quiz_questions( $filter );
+
+				if ( empty( $quiz_question_rows ) ) {
+					return;
+				}
+
+				$filter_delete             = new QuizQuestionsFilter();
+				$filter_delete->collection = $quiz_questions_db->tb_lp_quiz_questions;
+				$filter_delete->where[]    = $quiz_questions_db->wpdb->prepare( 'AND question_id = %d', $post->ID );
+				$quiz_questions_db->delete_execute( $filter_delete );
+
+				foreach ( $quiz_question_rows as $row ) {
+					try {
+						$quizQuestionModel = new QuizQuestionModel( $row );
+						$quizQuestionModel->clean_caches();
+					} catch ( Throwable $e ) {
+						LP_Debug::error_log( $e );
+					}
+				}
+			} catch ( Throwable $e ) {
+				LP_Debug::error_log( $e );
+			}
 		}
 
 		/**

@@ -4,14 +4,15 @@
  * Class UserItemModel
  *
  * @package LearnPress/Classes
- * @version 1.0.1
+ * @version 1.0.2
  * @since 4.2.5
  */
 
 namespace LearnPress\Models\UserItems;
 
 use Exception;
-use LearnPress\Filters\UserItemResultsFilter;
+use LearnPress\Cache\LPCache;
+use LearnPress\Databases\UserItemsDB;
 use LearnPress\Filters\UserItemsFilter;
 use LearnPress\Models\CourseModel;
 use LearnPress\Models\CoursePostModel;
@@ -418,21 +419,19 @@ class UserCourseModel extends UserItemModel {
 			}
 
 			if ( $this->is_finished() ) {
-				// Get result from lp_user_item_results
-				//return LP_User_Items_Result_DB::instance()->get_result( $this->get_user_item_id() );
+				// Get result snapshot saved when the course was finished.
 				$userCourseResult = UserItemResultModel::find_by_user_item_id(
 					$this->get_user_item_id(),
 					true
 				);
 				if ( $userCourseResult instanceof UserItemResultModel ) {
-					return array_merge(
-						$results,
-						$userCourseResult->get_result()
-					);
+					$result_saved = $userCourseResult->get_result();
+					if ( ! empty( $result_saved ) && is_array( $result_saved ) ) {
+						return array_merge( $results, $result_saved );
+					}
 				}
-			}
-
-			if ( $this->status !== LP_COURSE_ENROLLED ) {
+				// No snapshot saved (e.g. legacy data): calculate from the current progress below.
+			} elseif ( $this->status !== LP_COURSE_ENROLLED ) {
 				return $results;
 			}
 
@@ -561,10 +560,37 @@ class UserCourseModel extends UserItemModel {
 	/**
 	 * Get retaken count of user attend course.
 	 *
+	 * Read from column extra_data (table learnpress_user_items) first,
+	 * if not exists fallback to user item meta (old data).
+	 *
 	 * @return int
+	 * @since 4.2.7.3
+	 * @version 1.0.1
 	 */
 	public function get_retaken_count(): int {
+		$extra_data = $this->get_extra_data();
+		if ( array_key_exists( self::META_KEY_RETAKEN_COUNT, $extra_data ) ) {
+			return (int) $extra_data[ self::META_KEY_RETAKEN_COUNT ];
+		}
+
 		return (int) $this->get_meta_value_from_key( self::META_KEY_RETAKEN_COUNT, 0 );
+	}
+
+	/**
+	 * Set retaken count of user attend course.
+	 * Store on user item meta and column extra_data with the same key.
+	 *
+	 * Meta is saved immediately, extra_data is saved when call save().
+	 *
+	 * @param int $count
+	 *
+	 * @return void
+	 * @since 4.5.0
+	 * @version 1.0.0
+	 */
+	public function set_retaken_count( int $count ) {
+		$this->set_meta_value_for_key( self::META_KEY_RETAKEN_COUNT, $count );
+		$this->set_extra_data_by_key_value( self::META_KEY_RETAKEN_COUNT, $count );
 	}
 
 	/**
@@ -683,31 +709,28 @@ class UserCourseModel extends UserItemModel {
 	 * @return object
 	 * @modify 4.1.4.1
 	 * @since 4.0.0
-	 * @version 4.0.3
+	 * @version 4.0.4
 	 */
 	public function count_items_completed() {
-		$lp_user_items_db      = LP_User_Items_DB::getInstance();
 		$count_items_completed = new stdClass();
 
 		try {
-			$key_cache_first       = "userCourseModel/count_items_completed/{$this->user_id}/{$this->item_id}";
-			$count_items_completed = LP_Cache::cache_load_first( 'get', $key_cache_first );
-			if ( false !== $count_items_completed ) {
-				return $count_items_completed;
-			}
+			$key_cache_first = "userCourseModel/count_items_completed/{$this->user_id}/{$this->item_id}";
+			$cached          = new LPCache();
+			$cached->get_not_persistent_cache( $key_cache_first );
 
-			$filter_count             = new LP_User_Items_Filter();
+			$filter_count             = new UserItemsFilter();
 			$filter_count->parent_id  = $this->get_user_item_id();
-			$filter_count->item_id    = $this->item_id;
-			$filter_count->user_id    = $this->user_id;
+			$filter_count->ref_id     = (int) $this->item_id;
+			$filter_count->user_id    = (int) $this->user_id;
 			$filter_count->status     = LP_ITEM_COMPLETED;
 			$filter_count->graduation = LP_COURSE_GRADUATION_PASSED;
-			$count_items_completed    = $lp_user_items_db->count_items_of_course_with_status( $filter_count );
+			$count_items_completed    = UserItemsDB::getInstance()->count_items_of_course_with_status( $filter_count );
 
 			// Set cache first
-			LP_Cache::cache_load_first( 'set', $key_cache_first, $count_items_completed );
+			$cached->set_not_persistent_cache( $key_cache_first, $count_items_completed );
 		} catch ( Throwable $e ) {
-			error_log( __METHOD__ . ': ' . $e->getMessage() );
+			LP_Debug::error_log( $e );
 		}
 
 		return $count_items_completed;
@@ -821,7 +844,9 @@ class UserCourseModel extends UserItemModel {
 
 			if ( $quiz_result ) {
 				if ( ! isset( $quiz_result['result'] ) ) {
-					$evaluate['result'] = $quiz_result['user_mark'] * 100 / $quiz_result['mark'];
+					$evaluate['result'] = ! empty( $quiz_result['mark'] )
+						? $quiz_result['user_mark'] * 100 / $quiz_result['mark']
+						: 0;
 				} else {
 					$evaluate['result'] = $quiz_result['result'];
 				}
@@ -995,7 +1020,7 @@ class UserCourseModel extends UserItemModel {
 	 * @return bool|WP_Error
 	 *
 	 * @since 4.2.7.5
-	 * @version 1.0.0
+	 * @version 1.0.1
 	 */
 	public function can_finish() {
 		$can_finish = true;
@@ -1017,7 +1042,7 @@ class UserCourseModel extends UserItemModel {
 					CoursePostModel::META_KEY_HAS_FINISH,
 					'yes'
 				);
-				if ( $allow_finish_when_all_item_completed ) {
+				if ( 'yes' === $allow_finish_when_all_item_completed ) {
 					$course_total_items_obj = $courseModel->get_total_items();
 					if ( $course_total_items_obj && $course_results['completed_items'] < $course_total_items_obj->count_items ) {
 						throw new Exception( __( 'You must complete all items in course', 'learnpress' ) );
@@ -1053,12 +1078,14 @@ class UserCourseModel extends UserItemModel {
 		$this->save();
 
 		// Save the full course results snapshot to user_item_results for history.
+		// Create the row when missing (legacy enrollments may not have one), else the snapshot is lost.
 		$userItemResult = UserItemResultModel::find_by_user_item_id( $this->get_user_item_id() );
-		if ( $userItemResult instanceof UserItemResultModel ) {
-			$userItemResult->set_result( $course_results );
-			$userItemResult->save();
-			//LP_User_Items_Result_DB::instance()->update( $this->get_user_item_id(), wp_json_encode( $course_results ) );
+		if ( ! $userItemResult instanceof UserItemResultModel ) {
+			$userItemResult = new UserItemResultModel( $this );
+			$userItemResult->set_user_item_id( $this->get_user_item_id() );
 		}
+		$userItemResult->set_result( $course_results );
+		$userItemResult->save();
 
 		do_action( 'learn-press/user-course-finished', $this->item_id, $this->user_id, $this->get_user_item_id() );
 		do_action( 'learn-press/user-course/finished', $this );
@@ -1081,7 +1108,7 @@ class UserCourseModel extends UserItemModel {
 		$this->graduation = self::GRADUATION_IN_PROGRESS;
 		$this->start_time = gmdate( LP_Datetime::$format, time() );
 		$this->end_time   = null;
-		$this->set_meta_value_for_key( self::META_KEY_RETAKEN_COUNT, $this->get_retaken_count() + 1 );
+		$this->set_retaken_count( $this->get_retaken_count() + 1 );
 		$this->must_create_new_data_table_result = 1;
 		$this->save();
 
@@ -1122,7 +1149,7 @@ class UserCourseModel extends UserItemModel {
 		$this->graduation = self::GRADUATION_IN_PROGRESS;
 		$this->start_time = gmdate( LP_Datetime::$format, time() );
 		$this->end_time   = null;
-		$this->set_meta_value_for_key( self::META_KEY_RETAKEN_COUNT, 0 );
+		$this->set_retaken_count( 0 );
 		$this->must_create_new_data_table_result = 1;
 		$this->save();
 
