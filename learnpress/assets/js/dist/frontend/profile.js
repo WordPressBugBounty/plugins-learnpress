@@ -51,31 +51,25 @@ class ViewStudentsModal {
     ViewStudentsModal._loadedEvents = true;
     lpAssetsJsPath_utils_js__WEBPACK_IMPORTED_MODULE_1__.eventHandlers('click', [{
       selector: ViewStudentsModal.selectors.courseTrigger,
-      class: this,
-      callBack: this.handleOpenModal.name
+      callBack: this.handleOpenModal.bind(this)
     }, {
       selector: ViewStudentsModal.selectors.searchBtn,
-      class: this,
-      callBack: this.handleModalSearch.name
+      callBack: this.handleModalSearch.bind(this)
     }, {
       selector: ViewStudentsModal.selectors.clearBtn,
-      class: this,
-      callBack: this.handleModalClear.name
+      callBack: this.handleModalClear.bind(this)
     }]);
     lpAssetsJsPath_utils_js__WEBPACK_IMPORTED_MODULE_1__.eventHandlers('keydown', [{
       selector: ViewStudentsModal.selectors.modalSearchFields,
-      class: this,
-      callBack: this.handleModalSearchOnEnter.name,
+      callBack: this.handleModalSearchOnEnter.bind(this),
       checkIsEventEnter: true
     }]);
     lpAssetsJsPath_utils_js__WEBPACK_IMPORTED_MODULE_1__.eventHandlers('change', [{
       selector: ViewStudentsModal.selectors.startDateInput,
-      class: this,
-      callBack: this.checkDatesRange.name
+      callBack: this.checkDatesRange.bind(this)
     }, {
       selector: ViewStudentsModal.selectors.endDateInput,
-      class: this,
-      callBack: this.checkDatesRange.name
+      callBack: this.checkDatesRange.bind(this)
     }]);
   }
   handleOpenModal(args) {
@@ -555,6 +549,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 /* harmony import */ var _utils_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../utils.js */ "./assets/src/js/utils.js");
+/* harmony import */ var _safe_args_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./safe-args.js */ "./assets/src/js/frontend/profile/safe-args.js");
+
 
 
 // Rest API load content course enrolled, created - Nhamdv.
@@ -562,7 +558,7 @@ const courseTab = () => {
   const elements = document.querySelectorAll('.learn-press-course-tab__filter__content');
   const getResponse = (ele, dataset, append = false, viewMoreEle = false) => {
     let url = lpData.lp_rest_url + 'lp/v1/profile/course-tab';
-    url = (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__.lpAddQueryArgs)(url, dataset);
+    url = (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__.lpAddQueryArgs)(url, (0,_safe_args_js__WEBPACK_IMPORTED_MODULE_1__.pickProfileArgs)(dataset));
     const callBack = {
       success: response => {
         const skeleton = ele.querySelector('.lp-skeleton-animation');
@@ -574,9 +570,9 @@ const courseTab = () => {
             ele.innerHTML = response.data;
           }
         } else if (append) {
-          ele.innerHTML += `<div class="lp-ajax-message" style="display:block">${response.message && response.message}</div>`;
+          ele.appendChild((0,_safe_args_js__WEBPACK_IMPORTED_MODULE_1__.messageElement)(response.message));
         } else {
-          ele.innerHTML = `<div class="lp-ajax-message" style="display:block">${response.message && response.message}</div>`;
+          ele.replaceChildren((0,_safe_args_js__WEBPACK_IMPORTED_MODULE_1__.messageElement)(response.message));
         }
         if (viewMoreEle) {
           viewMoreEle.classList.remove('loading');
@@ -1292,6 +1288,40 @@ const profileQuizTab = () => {
 
 /***/ },
 
+/***/ "./assets/src/js/frontend/profile/safe-args.js"
+/*!*****************************************************!*\
+  !*** ./assets/src/js/frontend/profile/safe-args.js ***!
+  \*****************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   messageElement: () => (/* binding */ messageElement),
+/* harmony export */   pickProfileArgs: () => (/* binding */ pickProfileArgs)
+/* harmony export */ });
+/**
+ * Helpers of the profile loaders.
+ * Their params are read from the page, where any author can forge the elements in post content.
+ */
+
+// Args PHP sets for course tab and statistic. lang: WPML, pll-current-lang: Polylang.
+const ALLOWED_ARGS = ['userID', 'query', 'layout', 'paged', 'status', 'lang', 'pll-current-lang'];
+
+// Drop other keys, e.g. rest_route and _method would send the viewer's nonce to another REST route.
+const pickProfileArgs = args => Object.fromEntries(Object.entries(args || {}).filter(([key]) => ALLOWED_ARGS.includes(key)));
+
+// Message of response is text, core REST errors repeat request values.
+const messageElement = (message, className = 'lp-ajax-message') => {
+  const el = document.createElement('div');
+  el.className = className;
+  el.style.display = 'block';
+  el.textContent = message || '';
+  return el;
+};
+
+/***/ },
+
 /***/ "./assets/src/js/frontend/profile/statistic.js"
 /*!*****************************************************!*\
   !*** ./assets/src/js/frontend/profile/statistic.js ***!
@@ -1304,6 +1334,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 /* harmony import */ var _utils_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../utils.js */ "./assets/src/js/utils.js");
+/* harmony import */ var _safe_args_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./safe-args.js */ "./assets/src/js/frontend/profile/safe-args.js");
+
 
 
 // Rest API load content course progress - Nhamdv.
@@ -1321,13 +1353,13 @@ const courseStatistics = () => {
     if (!elArgStatistic) {
       return;
     }
-    const data = JSON.parse(elArgStatistic.value);
+    const args = (0,_safe_args_js__WEBPACK_IMPORTED_MODULE_1__.pickProfileArgs)(JSON.parse(elArgStatistic.value));
     const callBack = {
       success: response => {
         if (response.status === 'success' && response.data) {
           elCourseStatistic.innerHTML = response.data;
         } else {
-          elCourseStatistic.innerHTML = `<div class="lp-ajax-message error" style="display:block">${response.message && response.message}</div>`;
+          elCourseStatistic.replaceChildren((0,_safe_args_js__WEBPACK_IMPORTED_MODULE_1__.messageElement)(response.message, 'lp-ajax-message error'));
         }
       },
       error: error => {
@@ -1335,13 +1367,16 @@ const courseStatistics = () => {
       },
       completed: () => {}
     };
-    apiUrl = (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__.lpAddQueryArgs)(lpData.lp_rest_url + apiUrl, data);
+    apiUrl = (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__.lpAddQueryArgs)(lpData.lp_rest_url + apiUrl, args);
+
+    // Options of fetch are separate from args, args must not set method, body...
+    const options = {};
     if (0 !== parseInt(lpData.user_id)) {
-      data.headers = {
+      options.headers = {
         'X-WP-Nonce': lpData.nonce
       };
     }
-    ;(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__.lpFetchAPI)(apiUrl, data, callBack);
+    ;(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__.lpFetchAPI)(apiUrl, options, callBack);
   };
   (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__.lpOnElementReady)('.learn-press-profile-course__statistic', elCourseStatistic => {
     loadAPICourseStatistic(elCourseStatistic);
@@ -1419,6 +1454,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   fullScreenView: () => (/* binding */ fullScreenView),
 /* harmony export */   getDataOfForm: () => (/* binding */ getDataOfForm),
 /* harmony export */   getFieldKeysOfForm: () => (/* binding */ getFieldKeysOfForm),
+/* harmony export */   initNavTabsToCenter: () => (/* binding */ initNavTabsToCenter),
 /* harmony export */   listenElementCreated: () => (/* binding */ listenElementCreated),
 /* harmony export */   listenElementViewed: () => (/* binding */ listenElementViewed),
 /* harmony export */   lpAddQueryArgs: () => (/* binding */ lpAddQueryArgs),
@@ -1540,7 +1576,7 @@ const listenElementCreated = callback => {
 };
 
 /**
- * Listen element created.
+ * Listen element ready.
  *
  * @param selector
  * @param callback
@@ -1675,7 +1711,7 @@ const mergeDataWithDatForm = (elForm, dataHandle) => {
   keys.forEach(key => {
     if (!dataForm.hasOwnProperty(key)) {
       delete dataHandle[key];
-    } else if (dataForm[key][0] === '') {
+    } else if (dataForm[key] === '') {
       delete dataForm[key];
       delete dataHandle[key];
     }
@@ -1843,7 +1879,11 @@ const toggleEnable = (onToggle = null) => {
       if (!toggle || toggle.classList.contains('is-disabled')) {
         return;
       }
-      e.preventDefault();
+
+      // Keyboard: the click is on the input itself, cancelling it would restore its old checked state.
+      if (!target.matches('.lp-toggle-enable__input')) {
+        e.preventDefault();
+      }
       const isEnabled = !toggle.classList.contains('is-enabled');
       updateUI(toggle, isEnabled);
       if ('function' === typeof onToggle) {
@@ -1928,6 +1968,39 @@ const fullScreenView = () => {
       lpToggleFullscreenView(elTarget, elBtnFullScreen);
     }
   }]);
+};
+
+/**
+ * Nav tabs wider than the screen: keep the active tab in the center of its menu,
+ * at once on page load, sliding on click.
+ *
+ * @param {string} selector CSS selector of the menus, the direct parents of the tabs.
+ */
+const initNavTabsToCenter = selector => {
+  const scrollToCenter = (el, behavior) => {
+    const elNav = el?.closest(selector);
+    const elTab = elNav && [...elNav.children].find(child => child.contains(el));
+    if (!elTab) {
+      return;
+    }
+    const nav = elNav.getBoundingClientRect();
+    const tab = elTab.getBoundingClientRect();
+    elNav.scrollBy({
+      left: tab.left - nav.left - (nav.width - tab.width) / 2,
+      behavior
+    });
+  };
+  const scrollActiveTabs = () => document.querySelectorAll(selector).forEach(elNav => scrollToCenter(elNav.querySelector('.active'), 'instant'));
+
+  // The menu has its full width only when the DOM is parsed.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scrollActiveTabs);
+  } else {
+    scrollActiveTabs();
+  }
+
+  // Capture: the page may stop the event.
+  document.addEventListener('click', e => scrollToCenter(e.target, 'smooth'), true);
 };
 
 /***/ },
@@ -11571,6 +11644,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _profile_quiz__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./profile/quiz */ "./assets/src/js/frontend/profile/quiz.js");
 /* harmony import */ var _profile_order_refund__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./profile/order-refund */ "./assets/src/js/frontend/profile/order-refund.js");
 /* harmony import */ var _admin_courses_view_students_modal__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../admin/courses/view-students-modal */ "./assets/src/js/admin/courses/view-students-modal.js");
+/* harmony import */ var _utils_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../utils.js */ "./assets/src/js/utils.js");
+
 
 
 
@@ -11585,6 +11660,7 @@ __webpack_require__.r(__webpack_exports__);
 (0,_profile_order_recover__WEBPACK_IMPORTED_MODULE_2__["default"])();
 (0,_profile_order_refund__WEBPACK_IMPORTED_MODULE_6__["default"])();
 new _admin_courses_view_students_modal__WEBPACK_IMPORTED_MODULE_7__.ViewStudentsModal();
+(0,_utils_js__WEBPACK_IMPORTED_MODULE_8__.initNavTabsToCenter)('.lp-profile-nav-tabs, .learn-press-tabs__nav, .learn-press-filters');
 document.addEventListener('DOMContentLoaded', function (event) {
   (0,_profile_course_tab__WEBPACK_IMPORTED_MODULE_0__["default"])();
 });

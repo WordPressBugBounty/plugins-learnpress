@@ -88,26 +88,6 @@ class CreateCourseViaAI {
       selector: '.lp-btn-create-course',
       class: this,
       callBack: this.createCourse.name
-    }, {
-      selector: '.lp-btn-close-ai-popup',
-      //class: this,
-      callBack: args => {
-        const {
-          e,
-          target
-        } = args;
-        const message = lpData?.i18n?.confirm_close_ai || 'Are you sure you want to close? Generate data will stop.';
-        if (!lp_is_generating_course_data) {
-          sweetalert2__WEBPACK_IMPORTED_MODULE_1___default().close();
-        } else if (confirm(message)) {
-          sweetalert2__WEBPACK_IMPORTED_MODULE_1___default().close();
-        }
-
-        // Testing custom confirm box
-        /*if ( confirm( message ) ) {
-        	SweetAlert.close();
-        }*/
-      }
     }]);
   }
 
@@ -121,7 +101,7 @@ class CreateCourseViaAI {
     sweetalert2__WEBPACK_IMPORTED_MODULE_1___default().fire({
       html: modalTemplate.innerHTML,
       width: '420px',
-      showCloseButton: false,
+      showCloseButton: true,
       showConfirmButton: false
     });
   }
@@ -134,11 +114,19 @@ class CreateCourseViaAI {
     sweetalert2__WEBPACK_IMPORTED_MODULE_1___default().fire({
       html: modalTemplate.innerHTML,
       width: '60%',
-      showCloseButton: false,
+      showCloseButton: true,
       showConfirmButton: false,
       allowOutsideClick: false,
       allowEscapeKey: false,
       didOpen: () => {
+        // Ask before closing while AI is generating.
+        const elBtnClose = sweetalert2__WEBPACK_IMPORTED_MODULE_1___default().getCloseButton();
+        const closePopup = elBtnClose.onclick;
+        elBtnClose.onclick = () => {
+          if (!lp_is_generating_course_data || confirm(lpData?.i18n?.confirm_close_ai || 'Are you sure you want to close? Generate data will stop.')) {
+            closePopup();
+          }
+        };
         const popup = sweetalert2__WEBPACK_IMPORTED_MODULE_1___default().getPopup();
         popup.click();
         const targetAudience = popup.querySelector('select[name="target_audience"]');
@@ -427,31 +415,25 @@ class ViewStudentsModal {
     ViewStudentsModal._loadedEvents = true;
     lpAssetsJsPath_utils_js__WEBPACK_IMPORTED_MODULE_1__.eventHandlers('click', [{
       selector: ViewStudentsModal.selectors.courseTrigger,
-      class: this,
-      callBack: this.handleOpenModal.name
+      callBack: this.handleOpenModal.bind(this)
     }, {
       selector: ViewStudentsModal.selectors.searchBtn,
-      class: this,
-      callBack: this.handleModalSearch.name
+      callBack: this.handleModalSearch.bind(this)
     }, {
       selector: ViewStudentsModal.selectors.clearBtn,
-      class: this,
-      callBack: this.handleModalClear.name
+      callBack: this.handleModalClear.bind(this)
     }]);
     lpAssetsJsPath_utils_js__WEBPACK_IMPORTED_MODULE_1__.eventHandlers('keydown', [{
       selector: ViewStudentsModal.selectors.modalSearchFields,
-      class: this,
-      callBack: this.handleModalSearchOnEnter.name,
+      callBack: this.handleModalSearchOnEnter.bind(this),
       checkIsEventEnter: true
     }]);
     lpAssetsJsPath_utils_js__WEBPACK_IMPORTED_MODULE_1__.eventHandlers('change', [{
       selector: ViewStudentsModal.selectors.startDateInput,
-      class: this,
-      callBack: this.checkDatesRange.name
+      callBack: this.checkDatesRange.bind(this)
     }, {
       selector: ViewStudentsModal.selectors.endDateInput,
-      class: this,
-      callBack: this.checkDatesRange.name
+      callBack: this.checkDatesRange.bind(this)
     }]);
   }
   handleOpenModal(args) {
@@ -745,6 +727,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   fullScreenView: () => (/* binding */ fullScreenView),
 /* harmony export */   getDataOfForm: () => (/* binding */ getDataOfForm),
 /* harmony export */   getFieldKeysOfForm: () => (/* binding */ getFieldKeysOfForm),
+/* harmony export */   initNavTabsToCenter: () => (/* binding */ initNavTabsToCenter),
 /* harmony export */   listenElementCreated: () => (/* binding */ listenElementCreated),
 /* harmony export */   listenElementViewed: () => (/* binding */ listenElementViewed),
 /* harmony export */   lpAddQueryArgs: () => (/* binding */ lpAddQueryArgs),
@@ -866,7 +849,7 @@ const listenElementCreated = callback => {
 };
 
 /**
- * Listen element created.
+ * Listen element ready.
  *
  * @param selector
  * @param callback
@@ -1001,7 +984,7 @@ const mergeDataWithDatForm = (elForm, dataHandle) => {
   keys.forEach(key => {
     if (!dataForm.hasOwnProperty(key)) {
       delete dataHandle[key];
-    } else if (dataForm[key][0] === '') {
+    } else if (dataForm[key] === '') {
       delete dataForm[key];
       delete dataHandle[key];
     }
@@ -1169,7 +1152,11 @@ const toggleEnable = (onToggle = null) => {
       if (!toggle || toggle.classList.contains('is-disabled')) {
         return;
       }
-      e.preventDefault();
+
+      // Keyboard: the click is on the input itself, cancelling it would restore its old checked state.
+      if (!target.matches('.lp-toggle-enable__input')) {
+        e.preventDefault();
+      }
       const isEnabled = !toggle.classList.contains('is-enabled');
       updateUI(toggle, isEnabled);
       if ('function' === typeof onToggle) {
@@ -1254,6 +1241,39 @@ const fullScreenView = () => {
       lpToggleFullscreenView(elTarget, elBtnFullScreen);
     }
   }]);
+};
+
+/**
+ * Nav tabs wider than the screen: keep the active tab in the center of its menu,
+ * at once on page load, sliding on click.
+ *
+ * @param {string} selector CSS selector of the menus, the direct parents of the tabs.
+ */
+const initNavTabsToCenter = selector => {
+  const scrollToCenter = (el, behavior) => {
+    const elNav = el?.closest(selector);
+    const elTab = elNav && [...elNav.children].find(child => child.contains(el));
+    if (!elTab) {
+      return;
+    }
+    const nav = elNav.getBoundingClientRect();
+    const tab = elTab.getBoundingClientRect();
+    elNav.scrollBy({
+      left: tab.left - nav.left - (nav.width - tab.width) / 2,
+      behavior
+    });
+  };
+  const scrollActiveTabs = () => document.querySelectorAll(selector).forEach(elNav => scrollToCenter(elNav.querySelector('.active'), 'instant'));
+
+  // The menu has its full width only when the DOM is parsed.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scrollActiveTabs);
+  } else {
+    scrollActiveTabs();
+  }
+
+  // Capture: the page may stop the event.
+  document.addEventListener('click', e => scrollToCenter(e.target, 'smooth'), true);
 };
 
 /***/ },

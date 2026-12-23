@@ -114,14 +114,74 @@ class CourseBuilder {
 
 	/**
 	 * Get link for course builder
+	 * Not append path to the link returned, it can have query args (ex: ?lang=vi of Polylang), pass to $sub.
 	 *
 	 * @param string $sub
 	 *
 	 * @return string
+	 * @version 1.0.1
 	 */
 	public static function get_link_course_builder( string $sub = '' ): string {
 		$page = LP_Settings::get_option( 'course_builder', 'course-builder' );
-		return home_url( "{$page}/{$sub}" );
+
+		/**
+		 * Filter link of Course Builder (ex: Polylang add param lang).
+		 *
+		 * @param string $link
+		 * @param string $sub
+		 * @since 4.5.2
+		 */
+		return apply_filters( 'learn-press/course-builder/link', home_url( "{$page}/{$sub}" ), $sub );
+	}
+
+	/**
+	 * Get base link pagination of tab, for paginate_links (ex: .../lessons/page/%#%/?lang=vi).
+	 *
+	 * Link can have query args (ex: ?lang=vi of Polylang), add_query_arg cuts '%#%' at '#' (fragment),
+	 * so build link with a page number placeholder, then replace it with '%#%'.
+	 *
+	 * @param string $tab
+	 *
+	 * @return string
+	 * @since 4.5.2
+	 * @version 1.0.0
+	 */
+	public static function get_tab_link_pagination( string $tab ): string {
+		$page_number_placeholder = '__page_number__';
+		$link                    = self::get_tab_link( $tab, 'page/' . $page_number_placeholder );
+
+		return str_replace( $page_number_placeholder, '%#%', $link );
+	}
+
+	/**
+	 * HTML hidden inputs of query args of url, for form method GET.
+	 * Browser not submit query args of action form method GET.
+	 *
+	 * @param string $url
+	 *
+	 * @return string
+	 * @since 4.5.2
+	 * @version 1.0.0
+	 */
+	public static function html_hidden_inputs_query_url( string $url ): string {
+		$query = wp_parse_url( $url, PHP_URL_QUERY );
+		if ( empty( $query ) ) {
+			return '';
+		}
+
+		$args = [];
+		parse_str( $query, $args );
+
+		$html = '';
+		foreach ( $args as $key => $value ) {
+			if ( ! is_scalar( $value ) ) {
+				continue;
+			}
+
+			$html .= sprintf( '<input type="hidden" name="%s" value="%s">', esc_attr( $key ), esc_attr( $value ) );
+		}
+
+		return $html;
 	}
 
 	/**
@@ -145,44 +205,59 @@ class CourseBuilder {
 	 * @return string
 	 *
 	 * @since 4.3.0
-	 * @version 1.0.0
+	 * @version 1.0.1
 	 */
 	public static function get_tab_link( $tab = false, $post_id = null, $section = false ): string {
-		$link = '';
 		if ( ! $tab ) {
-			return $link;
+			return '';
 		}
 
-		$link = self::get_link_course_builder();
-
-		if ( ! empty( $tab ) ) {
-			$link .= $tab . '/';
-		}
+		$sub = $tab . '/';
 
 		if ( ! empty( $post_id ) ) {
-			$link .= $post_id . '/';
+			$sub .= $post_id . '/';
 		}
 
 		if ( ! empty( $section ) ) {
-			$link .= $section . '/';
+			$sub .= $section . '/';
 		}
 
-		return $link;
+		return self::get_link_course_builder( $sub );
 	}
 
 	/**
 	 * Get item id
 	 *
-	 * @return int|string
+	 * The query var is public (?lp_cb_item_id=...), so only return values the router can produce.
+	 *
+	 * @return int|string Item id, POST_NEW, slug of a sub-menu of the current menu, or empty string.
 	 *
 	 * @since 4.3.6
-	 * @version 1.0.0
+	 * @version 1.0.1
 	 */
 	public static function get_item_id() {
 		/** @var WP_Query $wp_query */
 		global $wp_query;
 
-		return $wp_query->get( self::QUERY_VAR_ITEM_ID );
+		$item_id = $wp_query->get( self::QUERY_VAR_ITEM_ID );
+		if ( ! is_scalar( $item_id ) ) {
+			return '';
+		}
+
+		if ( self::POST_NEW === $item_id ) {
+			return $item_id;
+		}
+
+		$sub_menu = self::get_data( self::get_menu_current() )['sub_menu'] ?? [];
+		foreach ( (array) $sub_menu as $key => $args ) {
+			if ( (string) $item_id === (string) ( $args['slug'] ?? $key ) ) {
+				return $item_id;
+			}
+		}
+
+		$item_id = absint( $item_id );
+
+		return $item_id ? $item_id : '';
 	}
 
 	/**

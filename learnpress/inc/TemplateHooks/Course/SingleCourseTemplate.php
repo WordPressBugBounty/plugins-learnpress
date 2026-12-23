@@ -28,7 +28,6 @@ use LearnPressAssignment\Models\AssignmentPostModel;
 use LP_Checkout;
 use LP_Course;
 use LP_Course_Item;
-use LP_Datetime;
 use LP_Debug;
 use LP_Global;
 use LP_Material_Files_DB;
@@ -758,7 +757,7 @@ class SingleCourseTemplate {
 	 *
 	 * @return string
 	 * @since 4.2.7.2
-	 * @version 1.0.2
+	 * @version 1.0.3
 	 */
 	public function html_btn_purchase_course( CourseModel $courseModel, $userModel ): string {
 		$html_btn     = '';
@@ -770,7 +769,12 @@ class SingleCourseTemplate {
 			);
 			if ( in_array( $can_purchase->get_error_code(), $error_code_show )
 				&& ! empty( $can_purchase->get_error_message() ) ) {
-				$html_btn = Template::print_message( $can_purchase->get_error_message(), 'warning', false );
+				$html_btn = Template::print_message(
+					$can_purchase->get_error_message(),
+					'warning',
+					false,
+					[ 'classes' => 'hidden-icon' ]
+				);
 			}
 		} else {
 			$html_btn = sprintf(
@@ -860,7 +864,7 @@ class SingleCourseTemplate {
 	 *
 	 * @return string
 	 * @since 4.2.7.3
-	 * @version 1.0.0
+	 * @version 1.0.1
 	 */
 	public function html_btn_enroll_course( CourseModel $courseModel, $userModel ): string {
 		$html_btn   = '';
@@ -872,7 +876,12 @@ class SingleCourseTemplate {
 			);
 			if ( in_array( $can_enroll->get_error_code(), $error_code_show )
 				&& ! empty( $can_enroll->get_error_message() ) ) {
-				$html_btn = Template::print_message( $can_enroll->get_error_message(), 'warning', false );
+				$html_btn = Template::print_message(
+					$can_enroll->get_error_message(),
+					'warning',
+					false,
+					[ 'classes' => 'hidden-icon' ]
+				);
 			}
 		} else {
 			$html_btn = sprintf(
@@ -1762,7 +1771,7 @@ class SingleCourseTemplate {
 		$duration_type   = $duration_arr[1] ?? '';
 
 		if ( $duration_number > 0 ) {
-			$item_duration_plural = LP_Datetime::get_string_plural_duration( $duration_number, $duration_type );
+			$item_duration_plural = LPDateTime::get_string_plural_duration( $duration_number, $duration_type );
 
 			$html_item_duration = sprintf(
 				'<span class="duration">%s</span>',

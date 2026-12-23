@@ -104,6 +104,14 @@
   color: black;
 }
 
+:root {
+  --lp-cotainer-max-with: var(--lp-container-max-width);
+}
+
+.wp-block-group {
+  --lp-container-max-width: var(--wp--style--global--wide-size);
+}
+
 .learn-press-message {
   position: relative;
   display: flex;
@@ -114,6 +122,7 @@
   background-color: #E5F7FF;
   color: #111111;
   max-width: 100%;
+  font-size: calc(var(--lp-font-size-base, 1em) * 0.9);
 }
 .learn-press-message::before {
   display: inline-block;
@@ -213,13 +222,32 @@
   }*/
 }
 
+#wpadminbar .learn-press-message {
+  padding: 10px 12px;
+  border-radius: var(--lp-border-radius, 5px);
+  font-size: calc(var(--lp-font-size-base, 1em) * 0.9) !important;
+}
+
 .lp-toast.toastify {
   background: #E7F6E9;
-  color: #3AB500;
+  color: #111111;
+  border: 1px solid #28A746;
   border-radius: var(--lp-border-radius, 5px);
   box-shadow: 0 0 0;
   display: flex;
   align-items: center;
+  padding: 10px 12px;
+}
+.lp-toast.toastify::before {
+  display: inline-block;
+  margin-right: 8px;
+  font-family: "lp-icon";
+  font-size: 20px;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+  content: "\f058";
+  color: #28A746;
 }
 .lp-toast.toastify .toast-close {
   background: transparent !important;
@@ -238,24 +266,33 @@
 }
 .lp-toast.toastify.error {
   background-color: #FFEBED;
-  color: #FF3B30;
-  padding: 12px 20px;
-  border: none;
+  color: #111111;
+  border: 1px solid #E31A1A;
   margin: 0 auto;
+}
+.lp-toast.toastify.error::before {
+  content: "\f071";
+  color: #E31A1A;
 }
 .lp-toast.toastify.warning {
   background-color: #FEF8E1;
-  color: #fb9422;
-  padding: 12px 20px;
-  border: none;
+  color: #111111;
+  border: 1px solid #F8A100;
   margin: 0 auto;
+}
+.lp-toast.toastify.warning::before {
+  content: "\f06a";
+  color: #F8A100;
 }
 .lp-toast.toastify.info {
   background-color: #E3F1FE;
-  color: #277afc;
-  padding: 12px 20px;
-  border: none;
+  color: #111111;
+  border: 1px solid #2E91FA;
   margin: 0 auto;
+}
+.lp-toast.toastify.info::before {
+  content: "\e931";
+  color: #2E91FA;
 }
 
 /**
@@ -776,7 +813,7 @@ ul .clearfix {
 
 @font-face {
   font-family: "lp-icon";
-  src: url("../../src/css/vendor/fonts/lp-icon/lp-icon.woff2?v=153") format("woff2");
+  src: url("../../src/css/vendor/fonts/lp-icon/lp-icon.woff2?v=34") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -3025,7 +3062,7 @@ p.lp-be-page-subtitle,
   overflow: hidden;
   text-indent: -9999px;
 }
-#adminmenu .opensub .wp-submenu {
+#adminmenu .wp-not-current-submenu.opensub .wp-submenu, .folded #adminmenu .opensub .wp-submenu {
   overflow: auto;
   max-height: 800px;
 }
@@ -6275,6 +6312,94 @@ input[name=_lp_course_result]:checked ~ #passing-condition-quiz-result {
   font-size: 14px;
 }
 
+.wrap.learn-press-settings .lp-admin-tab-content:has(.lp-settings-notifications) {
+  padding: 0;
+  background: none;
+}
+.wrap.learn-press-settings .lp-admin-tab-content:has(.lp-settings-notifications) h2 {
+  padding: 0;
+  border-bottom: 0;
+}
+
+.lp-settings-notifications .lp-settings-noti-group {
+  margin-bottom: 16px;
+  padding: 20px;
+  border-radius: 12px;
+  background: #fff;
+}
+.lp-settings-notifications .lp-settings-noti-group--pro {
+  border: 1px solid #7449fe;
+}
+.lp-settings-notifications .lp-settings-noti-group__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+.lp-settings-notifications .lp-settings-noti-group__header h2 {
+  margin: 8px 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.lp-settings-notifications .lp-settings-noti-group__hint {
+  color: #646970;
+  font-size: 12px;
+}
+.lp-settings-notifications .lp-settings-noti-group__badge {
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #7449fe;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.lp-settings-notifications .lp-settings-noti-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 12px 0;
+}
+.lp-settings-notifications .lp-settings-noti-row + .lp-settings-noti-row {
+  border-top: 1px solid #dcdcde;
+}
+.lp-settings-notifications .lp-settings-noti-row.is-disabled h3, .lp-settings-notifications .lp-settings-noti-row.is-disabled p {
+  opacity: 0.6;
+}
+.lp-settings-notifications .lp-settings-noti-row h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.lp-settings-notifications .lp-settings-noti-row h3 a {
+  margin-inline-start: 6px;
+  font-weight: 400;
+}
+.lp-settings-notifications .lp-settings-noti-row p {
+  margin: 0;
+  color: #50575e;
+  font-size: 12px;
+}
+.lp-settings-notifications .lp-settings-noti-row__control {
+  flex-shrink: 0;
+}
+.lp-settings-notifications .lp-settings-noti-row__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+@media (max-width: 782px) {
+  .lp-settings-notifications .lp-settings-noti-row:has(select),
+  .lp-settings-notifications .lp-settings-noti-row:has(button) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
 .lp-install-sample__options {
   margin-bottom: 20px;
   padding: 0 20px;
@@ -8416,8 +8541,8 @@ body.lp-item-moving {
 .lp-select-items-popup {
   padding: 0 !important;
   grid-row: 1 !important;
-  --swal2-close-button-font-size: 32px;
 }
+
 .lp-select-items-html-container {
   padding: 0 !important;
 }
@@ -8598,7 +8723,6 @@ body.lp-item-moving {
   cursor: pointer;
 }
 .lp-popup-items-to-select .pagination li .page-numbers {
-  height: 30px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -8743,133 +8867,92 @@ body.lp-item-moving {
 /**
  * Tooltip - pure CSS, no JavaScript.
  *
- * USAGE
- *   <span class="lp-tooltip" data-tip="message">?</span>
+ *   <span class="lp-tooltip" data-tip="message" data-pos="bottom">?</span>
  *
- * CONFIG (all in HTML)
- *   data-tip="..."        Text shown in the bubble (required).
- *   data-pos="..."        Side of the trigger: top (default), bottom, left, right.
- *   style="--lp-tip-width: 300px"   Max width of the bubble (default 200px).
- *   style="--lp-tip-bg: #0073aa"    Bubble and arrow color (default dark gray).
- *   style="--lp-tip-color: #fff"    Text color.
+ *   data-tip    Text in the bubble (required).
+ *   data-pos    Side of the trigger: top (default), bottom, left, right.
+ *   Optional inline vars: --lp-tip-width (200px), --lp-tip-bg, --lp-tip-color, --lp-tip-delay (0.3s).
  *
- * EXAMPLE
- *   <span class="lp-tooltip" data-tip="Hiện ở dưới" data-pos="bottom">?</span>
- *   <span class="lp-tooltip" data-tip="Dài hơn" style="--lp-tip-width: 320px" tabindex="0">?</span>
- *
- * NOTES
- *   - Shows on hover. Add tabindex="0" to make it show on keyboard focus too.
- *   - Do not put it inside an element with overflow: hidden, or the bubble gets clipped.
- *   - Text wraps automatically inside --lp-tip-width.
+ * Shows on hover; add tabindex="0" for keyboard focus. Do not place it inside
+ * overflow: hidden. Only ::after is used (::before stays free, e.g. .lp-button.loading spinner).
  */
 .lp-tooltip {
-  --lp-tip-bg: #333333;
+  --lp-tip-bg: #333;
   --lp-tip-color: #fff;
   --lp-tip-width: 200px;
   --lp-tip-gap: 8px;
+  --lp-tip-arrow: 6px;
+  --lp-tip-delay: 0.3s;
+  --lp-tip-r: 4px;
+  --lp-tip-rr: calc(var(--lp-tip-r) + var(--lp-tip-arrow));
   position: relative;
   display: inline-block;
 }
-.lp-tooltip::after, .lp-tooltip::before {
+.lp-tooltip::after {
   position: absolute;
   z-index: 99999;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 0.15s ease, transform 0.15s ease;
-}
-.lp-tooltip::after {
   content: attr(data-tip);
   width: max-content;
   max-width: var(--lp-tip-width);
   padding: 6px 10px;
-  border-radius: 4px;
-  background: var(--lp-tip-bg);
+  border-style: solid;
+  border-color: transparent;
   color: var(--lp-tip-color);
   font-size: 12px;
-  font-weight: 400;
-  font-style: normal;
   line-height: 1.4;
   text-align: left;
   white-space: normal;
-}
-.lp-tooltip::before {
-  content: "";
-  width: 0;
-  height: 0;
-  border: 6px solid transparent;
-}
-.lp-tooltip::after {
-  bottom: calc(100% + var(--lp-tip-gap));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  border-width: 0;
+  border-bottom-width: var(--lp-tip-arrow);
+  border-radius: var(--lp-tip-r)/var(--lp-tip-r) var(--lp-tip-r) var(--lp-tip-rr) var(--lp-tip-rr);
+  background: conic-gradient(from -45deg at 50% 100%, var(--lp-tip-bg) 90deg, transparent 0) 50% 100%/calc(var(--lp-tip-arrow) * 2) var(--lp-tip-arrow) no-repeat border-box, linear-gradient(var(--lp-tip-bg), var(--lp-tip-bg)) padding-box;
+  background-origin: border-box;
+  bottom: calc(100% + var(--lp-tip-gap) - var(--lp-tip-arrow));
   left: 50%;
   transform: translate(-50%, 4px);
 }
-.lp-tooltip::before {
-  bottom: calc(100% + var(--lp-tip-gap) - 6px);
-  left: 50%;
-  margin-left: -6px;
-  border-top-color: var(--lp-tip-bg);
-  border-bottom-width: 0;
-}
 .lp-tooltip[data-pos=bottom]::after {
-  top: calc(100% + var(--lp-tip-gap));
+  border-width: 0;
+  border-top-width: var(--lp-tip-arrow);
+  border-radius: var(--lp-tip-r)/var(--lp-tip-rr) var(--lp-tip-rr) var(--lp-tip-r) var(--lp-tip-r);
+  background: conic-gradient(from 135deg at 50% 0, var(--lp-tip-bg) 90deg, transparent 0) 50% 0/calc(var(--lp-tip-arrow) * 2) var(--lp-tip-arrow) no-repeat border-box, linear-gradient(var(--lp-tip-bg), var(--lp-tip-bg)) padding-box;
+  background-origin: border-box;
+  top: calc(100% + var(--lp-tip-gap) - var(--lp-tip-arrow));
   bottom: auto;
   transform: translate(-50%, -4px);
 }
-.lp-tooltip[data-pos=bottom]::before {
-  top: calc(100% + var(--lp-tip-gap) - 6px);
-  bottom: auto;
-  border-top-width: 0;
-  border-bottom-color: var(--lp-tip-bg);
-  border-bottom-width: 6px;
-}
 .lp-tooltip[data-pos=left]::after {
-  right: calc(100% + var(--lp-tip-gap));
+  border-width: 0;
+  border-right-width: var(--lp-tip-arrow);
+  border-radius: var(--lp-tip-r) var(--lp-tip-rr) var(--lp-tip-rr) var(--lp-tip-r)/var(--lp-tip-r);
+  background: conic-gradient(from 225deg at 100% 50%, var(--lp-tip-bg) 90deg, transparent 0) 100% 50%/var(--lp-tip-arrow) calc(var(--lp-tip-arrow) * 2) no-repeat border-box, linear-gradient(var(--lp-tip-bg), var(--lp-tip-bg)) padding-box;
+  background-origin: border-box;
+  top: 50%;
+  right: calc(100% + var(--lp-tip-gap) - var(--lp-tip-arrow));
   bottom: auto;
   left: auto;
-  top: 50%;
   transform: translate(4px, -50%);
 }
-.lp-tooltip[data-pos=left]::before {
-  right: calc(100% + var(--lp-tip-gap) - 6px);
-  bottom: auto;
-  left: auto;
-  top: 50%;
-  margin: -6px 0 0;
-  border-top-width: 6px;
-  border-bottom-width: 6px;
-  border-left-width: 6px;
-  border-right-width: 0;
-  border-left-color: var(--lp-tip-bg);
-}
 .lp-tooltip[data-pos=right]::after {
-  left: calc(100% + var(--lp-tip-gap));
-  bottom: auto;
-  right: auto;
+  border-width: 0;
+  border-left-width: var(--lp-tip-arrow);
+  border-radius: var(--lp-tip-rr) var(--lp-tip-r) var(--lp-tip-r) var(--lp-tip-rr)/var(--lp-tip-r);
+  background: conic-gradient(from 45deg at 0 50%, var(--lp-tip-bg) 90deg, transparent 0) 0 50%/var(--lp-tip-arrow) calc(var(--lp-tip-arrow) * 2) no-repeat border-box, linear-gradient(var(--lp-tip-bg), var(--lp-tip-bg)) padding-box;
+  background-origin: border-box;
   top: 50%;
+  bottom: auto;
+  left: calc(100% + var(--lp-tip-gap) - var(--lp-tip-arrow));
   transform: translate(-4px, -50%);
 }
-.lp-tooltip[data-pos=right]::before {
-  left: calc(100% + var(--lp-tip-gap) - 6px);
-  bottom: auto;
-  right: auto;
-  top: 50%;
-  margin: -6px 0 0;
-  border-top-width: 6px;
-  border-bottom-width: 6px;
-  border-right-width: 6px;
-  border-left-width: 0;
-  border-right-color: var(--lp-tip-bg);
-}
-.lp-tooltip:hover::after, .lp-tooltip:hover::before, .lp-tooltip:focus-visible::after, .lp-tooltip:focus-visible::before {
+.lp-tooltip:hover::after, .lp-tooltip:focus-visible::after {
   opacity: 1;
   visibility: visible;
-}
-.lp-tooltip:hover::after, .lp-tooltip:focus-visible::after {
   transform: translate(-50%, 0);
-}
-.lp-tooltip:hover[data-pos=bottom]::after, .lp-tooltip:focus-visible[data-pos=bottom]::after {
-  transform: translate(-50%, 0);
+  transition-delay: var(--lp-tip-delay);
 }
 .lp-tooltip:hover[data-pos=left]::after, .lp-tooltip:hover[data-pos=right]::after, .lp-tooltip:focus-visible[data-pos=left]::after, .lp-tooltip:focus-visible[data-pos=right]::after {
   transform: translate(0, -50%);
@@ -9855,7 +9938,7 @@ table.lp-material--table tr:nth-child(even) {
 .learnpress-block-pagination .page-numbers,
 .learn-press-pagination .page-numbers {
   display: inline-flex;
-  gap: 5px;
+  gap: 12px;
   flex-wrap: wrap;
   margin: 0;
   padding: 0;
@@ -9872,18 +9955,37 @@ table.lp-material--table tr:nth-child(even) {
 .learnpress-block-pagination .page-numbers > li .page-numbers,
 .learn-press-pagination .page-numbers > li .page-numbers {
   float: unset;
-  padding: 0 12px;
-  color: #666;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 8px;
+  border-radius: 10px;
+  background: #fff;
+  color: #898989;
+  font-size: 16px;
+  font-weight: 500;
   text-decoration: none;
+  box-sizing: border-box;
+}
+.learnpress-block-pagination .page-numbers > li .page-numbers.prev, .learnpress-block-pagination .page-numbers > li .page-numbers.next,
+.learn-press-pagination .page-numbers > li .page-numbers.prev,
+.learn-press-pagination .page-numbers > li .page-numbers.next {
+  background: #f7f7f7;
+}
+.learnpress-block-pagination .page-numbers > li .page-numbers.dots,
+.learn-press-pagination .page-numbers > li .page-numbers.dots {
+  background: transparent;
 }
 .learnpress-block-pagination .page-numbers > li .page-numbers.current,
 .learn-press-pagination .page-numbers > li .page-numbers.current {
-  color: var(--lp-primary-color);
-  font-weight: 400;
+  background: var(--lp-primary-color, #712db3);
+  color: #fff;
 }
-.learnpress-block-pagination .page-numbers > li .page-numbers:hover,
-.learn-press-pagination .page-numbers > li .page-numbers:hover {
-  color: var(--lp-primary-color);
+.learnpress-block-pagination .page-numbers > li .page-numbers:hover:not(.current):not(.dots),
+.learn-press-pagination .page-numbers > li .page-numbers:hover:not(.current):not(.dots) {
+  color: var(--lp-primary-color, #712db3);
 }
 
 .lp-instructor-info {
@@ -12495,19 +12597,6 @@ a.block-editor-block-list__block.wp-block-learnpress-course-button:hover {
   overflow-y: auto;
   margin-bottom: 20px;
 }
-.lp-generate-data-ai-wrap .lp-btn-close-ai-popup {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  background: none;
-  border: none;
-  font-size: 20px;
-  cursor: pointer;
-  color: #ccc;
-}
-.lp-generate-data-ai-wrap .lp-btn-close-ai-popup:hover {
-  color: #f27474;
-}
 .lp-generate-data-ai-wrap .lp-ai-warning-refer {
   border: 1px solid #FCD34D;
   background-color: #FFFBEB;
@@ -12645,11 +12734,6 @@ a.block-editor-block-list__block.wp-block-learnpress-course-button:hover {
   margin-top: 20px;
   text-align: right;
 }
-.lp-must-enable-ai-wrap .button-actions .lp-btn-close-ai-popup {
-  border: none;
-  color: #4B5563;
-  background: none;
-}
 .lp-must-enable-ai-wrap .button-actions .button-primary {
   background-color: #7E6CE2;
   color: #fff;
@@ -12748,6 +12832,9 @@ a.block-editor-block-list__block.wp-block-learnpress-course-button:hover {
 .swal2-container {
   z-index: 99999;
 }
+.swal2-container .swal2-html-container {
+  padding: 24px 24px 12px 24px;
+}
 
 .swal2-popup {
   max-width: 850px;
@@ -12755,7 +12842,7 @@ a.block-editor-block-list__block.wp-block-learnpress-course-button:hover {
 .swal2-popup .content-title {
   margin: 0 0 20px 0;
   padding: 0;
-  text-align: center;
+  text-align: left;
   font-size: 1.5em;
   font-weight: bold;
 }
@@ -12767,33 +12854,58 @@ a.block-editor-block-list__block.wp-block-learnpress-course-button:hover {
   flex: 1;
 }
 .swal2-popup .swal2-actions button.swal2-confirm {
-  background-color: #e02200;
+  background-color: #712DB3;
+  color: #fff;
 }
 .swal2-popup .swal2-actions button.swal2-cancel {
   background-color: transparent;
   border: 1px solid #ccc;
   color: inherit;
 }
-.swal2-popup .swal2-warning {
-  color: #e02200;
-  border-color: transparent;
-  background-color: rgba(223, 0, 0, 0.1019607843);
-}
 .swal2-popup .swal2-icon {
-  width: 50px;
-  height: 50px;
+  width: 30px;
+  height: 30px;
+  margin: 24px auto 0;
+  border-color: transparent;
 }
-.swal2-popup .swal2-icon .swal2-icon-content {
-  font-size: 0;
+.swal2-popup .swal2-icon.swal2-warning > *, .swal2-popup .swal2-icon.swal2-error > *, .swal2-popup .swal2-icon.swal2-success > *, .swal2-popup .swal2-icon.swal2-info > *, .swal2-popup .swal2-icon.swal2-question > * {
+  display: none;
 }
-.swal2-popup .swal2-icon .swal2-icon-content::before {
-  content: "\f071";
+.swal2-popup .swal2-icon.swal2-warning::before, .swal2-popup .swal2-icon.swal2-error::before, .swal2-popup .swal2-icon.swal2-success::before, .swal2-popup .swal2-icon.swal2-info::before, .swal2-popup .swal2-icon.swal2-question::before {
   font-family: "lp-icon";
-  font-size: 24px;
-  display: inline-block;
+  font-size: 30px;
+  line-height: 1;
+}
+.swal2-popup .swal2-icon.swal2-warning {
+  color: #F8A100;
+}
+.swal2-popup .swal2-icon.swal2-warning::before {
+  content: "\f06a";
+}
+.swal2-popup .swal2-icon.swal2-error {
+  color: #E31A1A;
+}
+.swal2-popup .swal2-icon.swal2-error::before {
+  content: "\f071";
+}
+.swal2-popup .swal2-icon.swal2-success {
+  color: #28A746;
+}
+.swal2-popup .swal2-icon.swal2-success::before {
+  content: "\f058";
+}
+.swal2-popup .swal2-icon.swal2-info, .swal2-popup .swal2-icon.swal2-question {
+  color: #2E91FA;
+}
+.swal2-popup .swal2-icon.swal2-info::before, .swal2-popup .swal2-icon.swal2-question::before {
+  content: "\e931";
 }
 .swal2-popup .swal2-title {
   font-size: 1.5em;
+  text-align: left;
+}
+.swal2-popup .swal2-icon-show ~ .swal2-title {
+  text-align: center;
 }
 .swal2-popup .swal2-html-container {
   font-size: 1em;
@@ -12806,9 +12918,25 @@ a.block-editor-block-list__block.wp-block-learnpress-course-button:hover {
   background-color: unset !important;
   outline: none !important;
   color: rgb(204, 204, 204) !important;
-  font-size: 30px;
+  font-size: 0;
   box-shadow: none !important;
   position: absolute;
+  top: 4px;
+  right: 1px;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+}
+.swal2-popup .swal2-close::before {
+  content: "\f00d";
+  font-family: lp-icon;
+  font-size: 20px;
+  line-height: 1;
+}
+.swal2-popup .swal2-close:focus-visible {
+  outline: 2px solid #2271b1 !important;
+  outline-offset: -2px;
 }
 .swal2-popup .swal2-close:hover {
   color: #f27474 !important;
@@ -13063,8 +13191,11 @@ a.block-editor-block-list__block.wp-block-learnpress-course-button:hover {
   background: none;
 }
 
-.lp-course-student-counter {
+a:has(.lp-course-student-counter) {
   margin-top: 10px;
+}
+
+.lp-course-student-counter {
   display: inline-block;
   height: 20px;
   padding: 0 10px;
@@ -13602,10 +13733,6 @@ table.lp-list-table.profile-list-quizzes tfoot td {
   align-items: flex-end;
   gap: 14px;
 }
-.lp-form-filter__fields > * {
-  flex: 1 1 0;
-  min-width: 0;
-}
 @media screen and (max-width: 782px) {
   .lp-form-filter__fields > * {
     flex: 1 1 50%;
@@ -13620,7 +13747,7 @@ table.lp-list-table.profile-list-quizzes tfoot td {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  max-width: 200px;
+  max-width: fit-content;
 }
 .lp-form-filter .filter-field label {
   text-align: left;
@@ -13632,6 +13759,18 @@ table.lp-list-table.profile-list-quizzes tfoot td {
   justify-content: center;
   min-height: 40px;
 }
+.lp-form-filter button.lp-btn-filter {
+  background: #FAF6FE;
+  color: #712DB3;
+  border: none;
+  font-weight: 500;
+}
+.lp-form-filter button.lp-btn-reset {
+  background: none;
+  border: none;
+  color: #712DB3;
+  font-weight: 500;
+}
 .lp-form-filter__actions {
   flex: 0 0 auto;
   display: flex;
@@ -13642,7 +13781,12 @@ table.lp-list-table.profile-list-quizzes tfoot td {
   min-height: 40px;
   padding: 0 12px;
   border-radius: 5px;
-  border: 1px solid #949494;
+  border: 1px solid #E1E1E1;
+}
+.lp-form-filter select {
+  padding-right: 36px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23555' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center/12px 8px;
+  appearance: none;
 }
 .lp-form-filter .lp-tom-select.ts-wrapper {
   width: 100%;
@@ -13816,6 +13960,12 @@ ul.lp-be-nav-tab {
   background: transparent;
   white-space: normal;
   cursor: default;
+  overflow: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+ul.lp-be-nav-tab::-webkit-scrollbar {
+  display: none;
 }
 ul.lp-be-nav-tab:hover, ul.lp-be-nav-tab:focus, ul.lp-be-nav-tab:active {
   border-color: #e0e0e0;
@@ -13825,6 +13975,7 @@ ul.lp-be-nav-tab .lp-be-nav-tab__item {
   margin: 0 0 -1px;
   padding: 0;
   list-style: none;
+  white-space: nowrap;
 }
 ul.lp-be-nav-tab .lp-be-nav-tab__item a {
   display: block;
@@ -13832,7 +13983,7 @@ ul.lp-be-nav-tab .lp-be-nav-tab__item a {
   border-bottom: 1px solid transparent;
   background-clip: padding-box;
   border-radius: 10px 10px 0 0;
-  color: #808080;
+  color: #111111;
   font-size: 13px;
   font-weight: 500;
   line-height: 20px;
@@ -13857,7 +14008,8 @@ ul.lp-be-nav-tab .lp-be-nav-tab__item a:focus-visible {
 ul.lp-be-nav-tab .lp-be-nav-tab__item a.active {
   border-bottom-color: #8b35ff;
   background-color: #faf5ff;
-  color: #6b00d5;
+  color: #712DB3;
+  font-weight: 600;
 }
 
 /**
@@ -13869,6 +14021,16 @@ ul.lp-be-nav-tab .lp-be-nav-tab__item a.active {
   display: inline-block;
   min-width: 250px;
   max-width: 100%;
+  /*.lp-form-filter & .lp-input-search-suggest {
+  	box-sizing: border-box;
+  	min-height: 40px;
+  	padding: 0 12px;
+  	border: 1px solid #E1E1E1;
+  	border-radius: 5px;
+  	background-color: #fff;
+  	box-shadow: none;
+  	appearance: none;
+  }*/
 }
 .lp-wrap-input-search-suggest .lp-input-search-suggest {
   width: 100%;

@@ -90,7 +90,7 @@ class LP_Admin_Assets extends LP_Abstract_Assets {
 				'single_instructor_id'     => learn_press_get_page_id( 'single_instructor' ),
 				'lpAi'                     => array(
 					'config'     => Config::instance()->get( 'open-ai-modal', 'settings' ),
-					'modelImage' => LP_Settings::get_option( 'open_ai_image_model_type', 'gpt-image-1' ),
+					'modelImage' => LP_Settings::get_option( 'open_ai_image_model_type', 'gpt-image-2.6-sunburst' ),
 				),
 				'enable_open_ai'           => LP_Settings::get_option( 'enable_open_ai', 'no' ) === 'yes'
 					&& ! empty( LP_Settings::get_option( 'open_ai_secret_key', '' ) ),
@@ -375,6 +375,15 @@ class LP_Admin_Assets extends LP_Abstract_Assets {
 					'',
 					[ 'strategy' => 'defer' ]
 				),
+				'lp-settings-notifications' => new LP_Asset_Key(
+					$this->url( 'js/dist/admin/settings-notifications' . self::$_min_assets . '.js' ),
+					[ 'lp-load-ajax' ],
+					[ 'learnpress_page_learn-press-settings' ],
+					0,
+					1,
+					'',
+					[ 'strategy' => 'defer' ]
+				),
 				'lp-admin-learnpress' => new LP_Asset_Key(
 					$this->url( 'js/dist/admin/learnpress' . self::$_min_assets . '.js' ),
 					array(
@@ -609,6 +618,24 @@ class LP_Admin_Assets extends LP_Abstract_Assets {
 					'',
 					array( 'strategy' => 'defer' )
 				),
+				'lp-notifications'          => new LP_Asset_Key(
+					$this->url( 'js/dist/frontend/notifications' . self::$_min_assets . '.js' ),
+					array( 'lp-load-ajax' ),
+					array(),
+					0,
+					1, // Only register.
+					'',
+					array( 'strategy' => 'defer' )
+				),
+				'lp-user-notifications-manager' => new LP_Asset_Key(
+					$this->url( 'js/dist/frontend/user-notifications-manager' . self::$_min_assets . '.js' ),
+					array( 'lp-load-ajax' ),
+					array( 'learnpress_page_learn-press-notifications' ),
+					0,
+					0,
+					'',
+					array( 'strategy' => 'defer' )
+				),
 				// Only register, enqueued by AdminInputSearchSuggest::layout().
 				'lp-input-search-suggest'   => new LP_Asset_Key(
 					$this->url( 'dist/js/admin/lp-input-search-suggest' . self::$_min_assets . '.js' ),
@@ -716,6 +743,26 @@ class LP_Admin_Assets extends LP_Abstract_Assets {
 					$this->url( 'css/admin/help-center' . $is_rtl . self::$_min_assets . '.css' ),
 					array(),
 					array( 'learnpress_page_learn-press-help-center' ),
+					0
+				),
+				// Enqueued by NotificationTemplate for the admin bar bell.
+				'lp-notifications-admin-bar' => new LP_Asset_Key(
+					$this->url( 'css/admin/notifications-admin-bar' . $is_rtl . self::$_min_assets . '.css' ),
+					array(),
+					array(),
+					1
+				),
+				// Icon font and input suggest styles come from learn-press-admin.
+				'lp-notifications'      => new LP_Asset_Key(
+					$this->url( 'css/frontend/notifications' . $is_rtl . self::$_min_assets . '.css' ),
+					array(),
+					array( 'learnpress_page_learn-press-notifications' ),
+					0
+				),
+				'lp-user-notifications-manager' => new LP_Asset_Key(
+					$this->url( 'css/frontend/user-notifications-manager' . $is_rtl . self::$_min_assets . '.css' ),
+					array(),
+					array( 'learnpress_page_learn-press-notifications' ),
 					0
 				),
 				'lp-themes'             => new LP_Asset_Key(

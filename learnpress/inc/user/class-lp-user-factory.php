@@ -1,5 +1,6 @@
 <?php
 
+use LearnPress\Ajax\SendEmailAjax;
 use LearnPress\Background\LPBackgroundAjax;
 use LearnPress\Databases\UserItemsDB;
 use LearnPress\Filters\UserItemsFilter;
@@ -227,7 +228,7 @@ class LP_User_Factory {
 				'user_course_ids' => $userCourseIds,
 				'lp-load-ajax'    => 'send_mail_users_enrolled_courses',
 			];
-			LPBackgroundAjax::handle( $data_send );
+			LPBackgroundAjax::handle( $data_send, [], SendEmailAjax::class );
 		}
 	}
 
@@ -257,8 +258,8 @@ class LP_User_Factory {
 				$user_id = 0;
 			}
 
-			/** Get the newest user_item_id of course for allow_repurchase */
-			$userCourse = UserCourseModel::find( $user_id, $course_id, true );
+			/** Get the newest user_item_id of course for allow_repurchase, not use cache: it decides to create or update */
+			$userCourse = UserCourseModel::find( $user_id, $course_id );
 
 			$latest_user_item_id     = 0;
 			$allow_repurchase_option = $courseModel->get_type_repurchase();
@@ -364,6 +365,7 @@ class LP_User_Factory {
 				$userCourse->graduation = $user_item_data['graduation'];
 				$userCourse->start_time = $user_item_data['start_time'];
 				$userCourse->end_time   = null;
+				$userCourse->remove_add_via_manual();
 				$userCourse->save();
 				$userCourseResponse = $userCourse;
 			} else { // Create new user_item
@@ -441,6 +443,7 @@ class LP_User_Factory {
 			// End
 
 			$userCourseModelNew = new UserCourseModel( $user_item_data );
+			$userCourseModelNew->set_extra_data_by_key_value( UserCourseModel::EXTRA_KEY_TYPE, UserCourseModel::TYPE_ADD_VIA_MANUAL );
 			$userCourseModelNew->save();
 			$userCourseResponse = $userCourseModelNew;
 

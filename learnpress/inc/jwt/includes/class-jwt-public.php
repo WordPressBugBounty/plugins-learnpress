@@ -1,5 +1,6 @@
 <?php
 
+use LearnPress\RestApi\Auth\JwtManager;
 use LP\Firebase\JWT\JWT;
 
 /**
@@ -188,7 +189,9 @@ class LP_Jwt_Public {
 			'exp'  => $expire,
 			'data' => array(
 				'user' => array(
-					'id' => $user->data->ID,
+					'id'  => $user->data->ID,
+					// Reload: wp_authenticate() can rehash the password and still return the old hash.
+					'pwd' => JwtManager::password_fingerprint( get_user_by( 'id', $user->ID ) ),
 				),
 			),
 		);
@@ -223,6 +226,10 @@ class LP_Jwt_Public {
 
 		$rest_prefix = trailingslashit( rest_get_url_prefix() );
 		$request_uri = esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ?? '' ) );
+		$plain_route = LP_Request::get_param( 'rest_route', '', 'text', 'get' );
+		if ( is_string( $plain_route ) && '' !== $plain_route ) {
+			$request_uri = '/' . $rest_prefix . ltrim( $plain_route, '/' );
+		}
 
 		/**
 		 * Only process REST requests.
@@ -358,6 +365,14 @@ class LP_Jwt_Public {
 					array(
 						'status' => 401,
 					)
+				);
+			}
+
+			if ( JwtManager::is_revoked( $token ) ) {
+				return new WP_Error(
+					'lp_jwt_revoked',
+					esc_html__( 'The access token was revoked.', 'learnpress' ),
+					array( 'status' => 401 )
 				);
 			}
 

@@ -101,10 +101,6 @@ class AdminEditWithAITemplate {
 		$components = [
 			'wrap-script-template'     => '<script type="text/template" id="lp-tmpl-edit-title-ai">',
 			'wrap'                     => '<div class="lp-generate-data-ai-wrap">',
-			'btn-close'                =>
-				'<button type="button" class="lp-btn-close-ai-popup">
-					<i class="lp-icon-remove"></i>
-				</button>',
 			'h2'                       => sprintf(
 				'<div class="content-title">%s</div>',
 				esc_html__( 'Generate Course Title', 'learnpress' )
@@ -397,10 +393,6 @@ class AdminEditWithAITemplate {
 		$components = [
 			'wrap-script-template'     => '<script type="text/template" id="lp-tmpl-edit-description-ai">',
 			'wrap'                     => '<div class="lp-generate-data-ai-wrap">',
-			'btn-close'                =>
-				'<button type="button" class="lp-btn-close-ai-popup">
-					<i class="lp-icon-remove"></i>
-				</button>',
 			'h2'                       => sprintf(
 				'<div class="content-title">%s</div>',
 				esc_html__( 'Generate Course Description', 'learnpress' )
@@ -647,10 +639,6 @@ class AdminEditWithAITemplate {
 		$components = [
 			'wrap-script-template'     => '<script type="text/template" id="lp-tmpl-edit-image-ai">',
 			'wrap'                     => '<div class="lp-generate-data-ai-wrap">',
-			'btn-close'                =>
-				'<button type="button" class="lp-btn-close-ai-popup">
-					<i class="lp-icon-remove"></i>
-				</button>',
 			'h2'                       => sprintf(
 				'<div class="content-title">%s</div>',
 				esc_html__( 'Generate Course Image', 'learnpress' )
@@ -735,10 +723,9 @@ class AdminEditWithAITemplate {
 	}
 
 	public function html_image_step_1(): string {
-		$model_type   = LP_Settings::instance()->get( 'open_ai_image_model_type' );
 		$options      = $this->config;
-		$size_opts    = $options[ "image-size-$model_type" ] ?? [ 'auto' ];
-		$quality_opts = $options[ "image-quality-$model_type" ] ?? $options['image-quality'] ?? [ 'auto' ];
+		$size_opts    = $options['image-size'] ?? [ 'auto' ];
+		$quality_opts = $options['image-quality'] ?? [ 'auto' ];
 
 		$components = [
 			'step'          => '<div class="step-content active" data-step="1">',

@@ -77,9 +77,21 @@ if ( ! function_exists( 'LP_Install' ) ) {
 			$question_answer_config_table = $tables[ $this->lp_db->tb_lp_question_answer_config ];
 			$this->lp_db->wpdb->query( $question_answer_config_table );
 
+			// Since v4.5.2 - Create notification tables once; the autoloaded flag avoids 2 DDL queries per request.
+			if ( 'yes' !== get_option( 'learn_press_tb_notifications_created' ) ) {
+				$created_messages = $this->lp_db->wpdb->query( $tables[ $this->lp_db->tb_lp_notification_messages ] );
+				$created_users    = $this->lp_db->wpdb->query( $tables[ $this->lp_db->tb_lp_notification_users ] );
+				if ( false !== $created_messages && false !== $created_users ) {
+					update_option( 'learn_press_tb_notifications_created', 'yes', true );
+				}
+			}
+
 			// Since v4.5.0 - Check and add missing columns to user_item_results table.
-			$this->check_and_add_columns_user_item_results();
-			$this->check_and_add_columns_user_items();
+			// On fresh install the tables do not exist yet, create_tables() creates them with all columns.
+			if ( 'yes' === get_option( 'learn_press_check_tables', 'no' ) ) {
+				$this->check_and_add_columns_user_item_results();
+				$this->check_and_add_columns_user_items();
+			}
 
 			// Set roles and capabilities.
 			learn_press_add_user_roles();
@@ -161,7 +173,7 @@ if ( ! function_exists( 'LP_Install' ) ) {
 		 */
 		private function create_tables() {
 			$db     = $this->lp_db;
-			$tables = Config::instance()->get( 'tables-v4', 'table' );
+			$tables = Config::instance()->get( 'tables-v5', 'table' );
 			foreach ( $tables as $table ) {
 				$db->wpdb->query( $table );
 

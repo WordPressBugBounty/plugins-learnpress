@@ -3,6 +3,14 @@
 * @since 4.2.9
 * @version 1.0.0
 */
+:root {
+  --lp-cotainer-max-with: var(--lp-container-max-width);
+}
+
+.wp-block-group {
+  --lp-container-max-width: var(--wp--style--global--wide-size);
+}
+
 /**
 * Style for the popup select item to add in LearnPress
 */
@@ -48,6 +56,9 @@
 .swal2-container {
   z-index: 99999;
 }
+.swal2-container .swal2-html-container {
+  padding: 24px 24px 12px 24px;
+}
 
 .swal2-popup {
   max-width: 850px;
@@ -55,7 +66,7 @@
 .swal2-popup .content-title {
   margin: 0 0 20px 0;
   padding: 0;
-  text-align: center;
+  text-align: right;
   font-size: 1.5em;
   font-weight: bold;
 }
@@ -67,33 +78,58 @@
   flex: 1;
 }
 .swal2-popup .swal2-actions button.swal2-confirm {
-  background-color: #e02200;
+  background-color: #712DB3;
+  color: #fff;
 }
 .swal2-popup .swal2-actions button.swal2-cancel {
   background-color: transparent;
   border: 1px solid #ccc;
   color: inherit;
 }
-.swal2-popup .swal2-warning {
-  color: #e02200;
-  border-color: transparent;
-  background-color: rgba(223, 0, 0, 0.1019607843);
-}
 .swal2-popup .swal2-icon {
-  width: 50px;
-  height: 50px;
+  width: 30px;
+  height: 30px;
+  margin: 24px auto 0;
+  border-color: transparent;
 }
-.swal2-popup .swal2-icon .swal2-icon-content {
-  font-size: 0;
+.swal2-popup .swal2-icon.swal2-warning > *, .swal2-popup .swal2-icon.swal2-error > *, .swal2-popup .swal2-icon.swal2-success > *, .swal2-popup .swal2-icon.swal2-info > *, .swal2-popup .swal2-icon.swal2-question > * {
+  display: none;
 }
-.swal2-popup .swal2-icon .swal2-icon-content::before {
-  content: "\f071";
+.swal2-popup .swal2-icon.swal2-warning::before, .swal2-popup .swal2-icon.swal2-error::before, .swal2-popup .swal2-icon.swal2-success::before, .swal2-popup .swal2-icon.swal2-info::before, .swal2-popup .swal2-icon.swal2-question::before {
   font-family: "lp-icon";
-  font-size: 24px;
-  display: inline-block;
+  font-size: 30px;
+  line-height: 1;
+}
+.swal2-popup .swal2-icon.swal2-warning {
+  color: #F8A100;
+}
+.swal2-popup .swal2-icon.swal2-warning::before {
+  content: "\f06a";
+}
+.swal2-popup .swal2-icon.swal2-error {
+  color: #E31A1A;
+}
+.swal2-popup .swal2-icon.swal2-error::before {
+  content: "\f071";
+}
+.swal2-popup .swal2-icon.swal2-success {
+  color: #28A746;
+}
+.swal2-popup .swal2-icon.swal2-success::before {
+  content: "\f058";
+}
+.swal2-popup .swal2-icon.swal2-info, .swal2-popup .swal2-icon.swal2-question {
+  color: #2E91FA;
+}
+.swal2-popup .swal2-icon.swal2-info::before, .swal2-popup .swal2-icon.swal2-question::before {
+  content: "\e931";
 }
 .swal2-popup .swal2-title {
   font-size: 1.5em;
+  text-align: right;
+}
+.swal2-popup .swal2-icon-show ~ .swal2-title {
+  text-align: center;
 }
 .swal2-popup .swal2-html-container {
   font-size: 1em;
@@ -106,9 +142,25 @@
   background-color: unset !important;
   outline: none !important;
   color: rgb(204, 204, 204) !important;
-  font-size: 30px;
+  font-size: 0;
   box-shadow: none !important;
   position: absolute;
+  top: 4px;
+  left: 1px;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+}
+.swal2-popup .swal2-close::before {
+  content: "\f00d";
+  font-family: lp-icon;
+  font-size: 20px;
+  line-height: 1;
+}
+.swal2-popup .swal2-close:focus-visible {
+  outline: 2px solid #2271b1 !important;
+  outline-offset: -2px;
 }
 .swal2-popup .swal2-close:hover {
   color: #f27474 !important;

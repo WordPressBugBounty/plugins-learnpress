@@ -69,6 +69,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   fullScreenView: () => (/* binding */ fullScreenView),
 /* harmony export */   getDataOfForm: () => (/* binding */ getDataOfForm),
 /* harmony export */   getFieldKeysOfForm: () => (/* binding */ getFieldKeysOfForm),
+/* harmony export */   initNavTabsToCenter: () => (/* binding */ initNavTabsToCenter),
 /* harmony export */   listenElementCreated: () => (/* binding */ listenElementCreated),
 /* harmony export */   listenElementViewed: () => (/* binding */ listenElementViewed),
 /* harmony export */   lpAddQueryArgs: () => (/* binding */ lpAddQueryArgs),
@@ -190,7 +191,7 @@ const listenElementCreated = callback => {
 };
 
 /**
- * Listen element created.
+ * Listen element ready.
  *
  * @param selector
  * @param callback
@@ -325,7 +326,7 @@ const mergeDataWithDatForm = (elForm, dataHandle) => {
   keys.forEach(key => {
     if (!dataForm.hasOwnProperty(key)) {
       delete dataHandle[key];
-    } else if (dataForm[key][0] === '') {
+    } else if (dataForm[key] === '') {
       delete dataForm[key];
       delete dataHandle[key];
     }
@@ -493,7 +494,11 @@ const toggleEnable = (onToggle = null) => {
       if (!toggle || toggle.classList.contains('is-disabled')) {
         return;
       }
-      e.preventDefault();
+
+      // Keyboard: the click is on the input itself, cancelling it would restore its old checked state.
+      if (!target.matches('.lp-toggle-enable__input')) {
+        e.preventDefault();
+      }
       const isEnabled = !toggle.classList.contains('is-enabled');
       updateUI(toggle, isEnabled);
       if ('function' === typeof onToggle) {
@@ -578,6 +583,39 @@ const fullScreenView = () => {
       lpToggleFullscreenView(elTarget, elBtnFullScreen);
     }
   }]);
+};
+
+/**
+ * Nav tabs wider than the screen: keep the active tab in the center of its menu,
+ * at once on page load, sliding on click.
+ *
+ * @param {string} selector CSS selector of the menus, the direct parents of the tabs.
+ */
+const initNavTabsToCenter = selector => {
+  const scrollToCenter = (el, behavior) => {
+    const elNav = el?.closest(selector);
+    const elTab = elNav && [...elNav.children].find(child => child.contains(el));
+    if (!elTab) {
+      return;
+    }
+    const nav = elNav.getBoundingClientRect();
+    const tab = elTab.getBoundingClientRect();
+    elNav.scrollBy({
+      left: tab.left - nav.left - (nav.width - tab.width) / 2,
+      behavior
+    });
+  };
+  const scrollActiveTabs = () => document.querySelectorAll(selector).forEach(elNav => scrollToCenter(elNav.querySelector('.active'), 'instant'));
+
+  // The menu has its full width only when the DOM is parsed.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scrollActiveTabs);
+  } else {
+    scrollActiveTabs();
+  }
+
+  // Capture: the page may stop the event.
+  document.addEventListener('click', e => scrollToCenter(e.target, 'smooth'), true);
 };
 
 /***/ },
@@ -6492,7 +6530,7 @@ __webpack_require__.r(__webpack_exports__);
  * accordion, replace accordionExtraTab (assets/src/apps/js/frontend/single-course.js).
  * Tabs of course (templates/single-course/tabs/tabs.php, SingleCourseClassicTemplate): set active nav tab,
  * replace initCourseTabs (assets/src/apps/js/frontend/single-course.js), not save cookie 'course-tab' (not read).
- * Nav tabs drag to scroll, click tab scrolls it to center: replace TabsDragScroll (apps/js/frontend/tabs-scroll.js).
+ * Nav tabs drag to scroll: replace TabsDragScroll (apps/js/frontend/tabs-scroll.js), active tab in the center: initNavTabsToCenter (utils.js).
  * Social share toggle, copy link of course (SingleCourseModernLayout): replace LPCopyToClipboard (js/frontend/copy-to-clipboard.js).
  * Materials of course (CourseMaterialTemplate): load more, replace lpMaterialsLoad on single course page
  * (assets/src/apps/js/frontend/material.js is still used on page item of course - single-curriculum.js).
@@ -6523,7 +6561,6 @@ class SingleCourse {
     elCourseTabs: '#learn-press-course-tabs',
     elCourseTabRadio: '#learn-press-course-tabs input[name="learn-press-course-tab-radio"]',
     elTabsDragScroll: '.TabsDragScroll',
-    elTabDragScrollItem: '.TabsDragScroll ul > li',
     elShareToggle: '.social-share-toggle',
     elShareToggleIcon: '.share-toggle-icon',
     elShareToggleClose: '.social-share-toggle__close',
@@ -6553,7 +6590,7 @@ class SingleCourse {
       selector,
       callBack
     });
-    _utils_js__WEBPACK_IMPORTED_MODULE_1__.eventHandlers('click', [handler(SingleCourse.selectors.elBtnRetake, this.retakeCourse.bind(this)), handler(SingleCourse.selectors.elExtraBoxTitle, this.toggleExtraBox.bind(this)), handler(SingleCourse.selectors.elBtnLoadMoreMaterial, this.loadMoreMaterial.bind(this)), handler(SingleCourse.selectors.elTabDragScrollItem, this.scrollTabToCenter.bind(this)), handler(SingleCourse.selectors.elShareToggleIcon, this.toggleShare.bind(this)), handler(SingleCourse.selectors.elShareToggleClose, this.closeShareByButton.bind(this)), handler(SingleCourse.selectors.elBtnClipboard, this.copyToClipboard.bind(this))]);
+    _utils_js__WEBPACK_IMPORTED_MODULE_1__.eventHandlers('click', [handler(SingleCourse.selectors.elBtnRetake, this.retakeCourse.bind(this)), handler(SingleCourse.selectors.elExtraBoxTitle, this.toggleExtraBox.bind(this)), handler(SingleCourse.selectors.elBtnLoadMoreMaterial, this.loadMoreMaterial.bind(this)), handler(SingleCourse.selectors.elShareToggleIcon, this.toggleShare.bind(this)), handler(SingleCourse.selectors.elShareToggleClose, this.closeShareByButton.bind(this)), handler(SingleCourse.selectors.elBtnClipboard, this.copyToClipboard.bind(this))]);
 
     // Click outside social share: close it.
     document.addEventListener('click', e => this.closeShareOutside(e));
@@ -6840,23 +6877,6 @@ class SingleCourse {
         elMenuDragging.classList.remove('dragging');
         elMenuDragging = null;
       }
-    });
-  }
-
-  /**
-   * Click nav tab: scroll it to center of nav tabs.
-   *
-   * @param {Object} args
-   */
-  scrollTabToCenter(args) {
-    const elLi = args.target.closest(SingleCourse.selectors.elTabDragScrollItem);
-    const elMenu = elLi?.parentElement;
-    if (!elMenu || typeof elMenu.scrollTo !== 'function') {
-      return;
-    }
-    elMenu.scrollTo({
-      left: elLi.offsetLeft - (elMenu.clientWidth / 2 - elLi.offsetWidth / 2),
-      behavior: 'smooth'
     });
   }
 
@@ -7158,6 +7178,7 @@ class SingleCourse {
 }
 const singleCourse = new SingleCourse();
 singleCourse.init();
+_utils_js__WEBPACK_IMPORTED_MODULE_1__.initNavTabsToCenter(`${SingleCourse.selectors.elTabsDragScroll} ul`);
 })();
 
 /******/ })()

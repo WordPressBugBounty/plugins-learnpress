@@ -264,14 +264,11 @@ class UserQuizGuest {
       if (!elQuestion || elQuestion.querySelector('.question-response') || !html[id]) {
         return;
       }
-      const elTemp = document.createElement('div');
-      elTemp.innerHTML = html[id];
-      if (!elTemp.firstElementChild) {
-        return;
-      }
 
       // Page visibility is set by showPage() after restore.
-      elQuestion.replaceWith(elTemp.firstElementChild);
+      if (!this.quiz.replaceQuestion(elQuestion, html[id])) {
+        return;
+      }
       this.quiz.updateEarnedPoint(questions[id] || {});
     });
   }
@@ -354,6 +351,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   fullScreenView: () => (/* binding */ fullScreenView),
 /* harmony export */   getDataOfForm: () => (/* binding */ getDataOfForm),
 /* harmony export */   getFieldKeysOfForm: () => (/* binding */ getFieldKeysOfForm),
+/* harmony export */   initNavTabsToCenter: () => (/* binding */ initNavTabsToCenter),
 /* harmony export */   listenElementCreated: () => (/* binding */ listenElementCreated),
 /* harmony export */   listenElementViewed: () => (/* binding */ listenElementViewed),
 /* harmony export */   lpAddQueryArgs: () => (/* binding */ lpAddQueryArgs),
@@ -475,7 +473,7 @@ const listenElementCreated = callback => {
 };
 
 /**
- * Listen element created.
+ * Listen element ready.
  *
  * @param selector
  * @param callback
@@ -610,7 +608,7 @@ const mergeDataWithDatForm = (elForm, dataHandle) => {
   keys.forEach(key => {
     if (!dataForm.hasOwnProperty(key)) {
       delete dataHandle[key];
-    } else if (dataForm[key][0] === '') {
+    } else if (dataForm[key] === '') {
       delete dataForm[key];
       delete dataHandle[key];
     }
@@ -778,7 +776,11 @@ const toggleEnable = (onToggle = null) => {
       if (!toggle || toggle.classList.contains('is-disabled')) {
         return;
       }
-      e.preventDefault();
+
+      // Keyboard: the click is on the input itself, cancelling it would restore its old checked state.
+      if (!target.matches('.lp-toggle-enable__input')) {
+        e.preventDefault();
+      }
       const isEnabled = !toggle.classList.contains('is-enabled');
       updateUI(toggle, isEnabled);
       if ('function' === typeof onToggle) {
@@ -863,6 +865,39 @@ const fullScreenView = () => {
       lpToggleFullscreenView(elTarget, elBtnFullScreen);
     }
   }]);
+};
+
+/**
+ * Nav tabs wider than the screen: keep the active tab in the center of its menu,
+ * at once on page load, sliding on click.
+ *
+ * @param {string} selector CSS selector of the menus, the direct parents of the tabs.
+ */
+const initNavTabsToCenter = selector => {
+  const scrollToCenter = (el, behavior) => {
+    const elNav = el?.closest(selector);
+    const elTab = elNav && [...elNav.children].find(child => child.contains(el));
+    if (!elTab) {
+      return;
+    }
+    const nav = elNav.getBoundingClientRect();
+    const tab = elTab.getBoundingClientRect();
+    elNav.scrollBy({
+      left: tab.left - nav.left - (nav.width - tab.width) / 2,
+      behavior
+    });
+  };
+  const scrollActiveTabs = () => document.querySelectorAll(selector).forEach(elNav => scrollToCenter(elNav.querySelector('.active'), 'instant'));
+
+  // The menu has its full width only when the DOM is parsed.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scrollActiveTabs);
+  } else {
+    scrollActiveTabs();
+  }
+
+  // Capture: the page may stop the event.
+  document.addEventListener('click', e => scrollToCenter(e.target, 'smooth'), true);
 };
 
 /***/ },
@@ -10417,13 +10452,10 @@ class UserQuiz {
       return;
     }
     this.request(elBtn, data => {
-      const elTemp = document.createElement('div');
-      elTemp.innerHTML = data.content;
-      const elQuestionNew = elTemp.firstElementChild;
+      const elQuestionNew = this.replaceQuestion(elQuestion, data.content);
       if (!elQuestionNew) {
         return;
       }
-      elQuestion.replaceWith(elQuestionNew);
       this.updateEarnedPoint(data);
       this.saveAnswers();
       this.guest.saveChecked(elQuestionNew.dataset.id || elQuestion.dataset.id, answer, data);
@@ -10433,6 +10465,33 @@ class UserQuiz {
     }, {
       answered: answer
     });
+  }
+
+  /**
+   * Replace a question by HTML returned, keep page and number showing:
+   * order of questions on server can change between requests (Random Quiz).
+   *
+   * @param {Element} elQuestion
+   * @param {string}  html
+   * @return {Element|null} new question, null when HTML is empty
+   */
+  replaceQuestion(elQuestion, html) {
+    const elTemp = document.createElement('div');
+    elTemp.innerHTML = html;
+    const elQuestionNew = elTemp.firstElementChild;
+    if (!elQuestionNew) {
+      return null;
+    }
+    if (elQuestion.dataset.page) {
+      elQuestionNew.dataset.page = elQuestion.dataset.page;
+    }
+    const elIndex = elQuestion.querySelector('.question-index');
+    const elIndexNew = elQuestionNew.querySelector('.question-index');
+    if (elIndex && elIndexNew) {
+      elIndexNew.textContent = elIndex.textContent;
+    }
+    elQuestion.replaceWith(elQuestionNew);
+    return elQuestionNew;
   }
 
   /**
@@ -10700,7 +10759,7 @@ class UserQuiz {
     if (window.wp?.hooks) {
       // Hook old of React app, used by add-ons.
       window.wp.hooks.doAction('lp-js-quiz-answer', this.getAnswered(), this.elWrap.dataset.status);
-      window.wp.hooks.doAction('lp-user-quiz/screen-rendered', this.elWrap, this.elWrap.dataset.status);
+      window.wp.hooks.doAction('lp-user-quiz-screen-rendered', this.elWrap, this.elWrap.dataset.status);
     }
   }
 
@@ -10742,13 +10801,10 @@ class UserQuiz {
    * @param {Object} data response of submit
    */
   afterSubmit(data) {
-    const graduation = data.graduation || '';
-    document.querySelectorAll(`.course-curriculum .course-item.course-item-${this.quizId}`).forEach(elItem => {
-      elItem.classList.remove('status-started', 'passed', 'failed');
-      elItem.classList.add('has-status', 'status-completed');
-      if (graduation) {
-        elItem.classList.add(graduation);
-      }
+    // Same class of icon as SingleCourseTemplate renders when page load.
+    const iconClass = ['course-item-ico', data.graduation, 'completed'].filter(Boolean).join(' ');
+    document.querySelectorAll(`.course-curriculum .course-item[data-item-id="${this.quizId}"] .course-item__status .course-item-ico`).forEach(elIcon => {
+      elIcon.className = iconClass;
     });
     this.updateItemsProgress();
     this.showFinishCourse(data.html_finish_course);

@@ -62,6 +62,7 @@ class OpenAiAjax extends AbstractAjax {
 			$data_str = LP_Request::get_param( 'data' );
 			$params   = LP_Helper::json_decode( $data_str, true );
 			$prompt   = Config::instance()->get( 'prompt-create-course', 'settings/openAi', compact( 'params' ) );
+			$prompt   = apply_filters( 'lp-openai-prompt-create-course', $prompt, $params );
 
 			$response->data    = $prompt;
 			$response->status  = 'success';
@@ -276,6 +277,8 @@ class OpenAiAjax extends AbstractAjax {
 					break;
 			}
 
+			$prompt = apply_filters( 'lp-openai-prompt-generated', $prompt, $params, $lp_prompt_type );
+
 			$response->data    = $prompt;
 			$response->status  = 'success';
 			$response->message = __( 'Generate prompt successfully!', 'learnpress' );
@@ -385,10 +388,14 @@ class OpenAiAjax extends AbstractAjax {
 			$data_str = LP_Request::get_param( 'data' );
 			$params   = LP_Helper::json_decode( $data_str, true );
 			$prompt   = $params['lp-openai-prompt-generated-field'] ?? '';
+			$config   = Config::instance()->get( 'open-ai-modal', 'settings' );
+			$size     = sanitize_text_field( $params['size'] ?? 'auto' );
+			$quality  = sanitize_text_field( $params['quality'] ?? 'auto' );
 			$args     = [
-				'prompt' => $prompt,
-				'n'      => intval( $params['outputs'] ?? 1 ),
-				'size'   => '1024x1024',
+				'prompt'  => $prompt,
+				'n'       => intval( $params['outputs'] ?? 1 ),
+				'size'    => isset( $config['image-size'][ $size ] ) ? $size : 'auto',
+				'quality' => isset( $config['image-quality'][ $quality ] ) ? $quality : 'auto',
 			];
 
 			$result                    = OpenAiService::instance()->send_request_create_image( $args );

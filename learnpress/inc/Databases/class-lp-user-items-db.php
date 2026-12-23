@@ -3,6 +3,7 @@
 use LearnPress\Cache\LPCourseCache;
 use LearnPress\Filters\UserItemsFilter;
 use LearnPress\Models\CourseModel;
+use LearnPress\Models\UserItems\UserCourseModel;
 use LearnPress\Models\UserItems\UserItemModel;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -64,7 +65,12 @@ class LP_User_Items_DB extends LP_Database {
 
 		$this->check_execute_has_error();
 
-		return $this->wpdb->insert_id;
+		$user_item_id = $this->wpdb->insert_id;
+		if ( LP_COURSE_CPT === ( $data['item_type'] ?? '' ) ) {
+			UserCourseModel::clear_cache_find( (int) ( $data['user_id'] ?? 0 ), (int) ( $data['item_id'] ?? 0 ) );
+		}
+
+		return $user_item_id;
 	}
 
 	/**
@@ -912,8 +918,8 @@ class LP_User_Items_DB extends LP_Database {
 
 		// Filter by user ids
 		if ( ! empty( $filter->user_ids ) ) {
-			$term_ids_format = LP_Helper::db_format_array( $filter->user_ids, '%d' );
-			$filter->where[] = $this->wpdb->prepare( 'AND r_term.term_taxonomy_id IN (' . $term_ids_format . ')', $filter->user_ids );
+			$user_ids_format = LP_Helper::db_format_array( $filter->user_ids, '%d' );
+			$filter->where[] = $this->wpdb->prepare( 'AND ui.user_id IN (' . $user_ids_format . ')', $filter->user_ids );
 		}
 
 		// Filter

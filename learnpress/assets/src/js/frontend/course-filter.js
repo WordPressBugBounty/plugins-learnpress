@@ -119,6 +119,10 @@ window.lpCourseFilter = {
 		if ( lpData.urlParams.hasOwnProperty( 'lang' ) ) {
 			paramsUrl.lang = lpData.urlParams.lang;
 		}
+		// For Polylang.
+		if ( lpData.urlParams.hasOwnProperty( 'pll-current-lang' ) ) {
+			paramsUrl[ 'pll-current-lang' ] = lpData.urlParams[ 'pll-current-lang' ];
+		}
 
 		const url = lpUtils.lpAddQueryArgs( API.apiCoursesSuggest, paramsUrl );
 
@@ -155,7 +159,7 @@ window.lpCourseFilter = {
 		}
 
 		const widgetData = parent.dataset.widget ? JSON.parse( parent.dataset.widget ) : '';
-		const lang = lpData.urlParams.lang ? `?lang=${ lpData.urlParams.lang }` : '';
+		const lang = lpData.urlParams.lang ? `?lang=${ encodeURIComponent( lpData.urlParams.lang ) }` : '';
 		const url = API.frontend.apiWidgets + lang;
 		const formData = new FormData( widgetForm );
 		const filterCourses = { paged: 1 };

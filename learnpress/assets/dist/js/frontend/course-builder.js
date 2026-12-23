@@ -88,26 +88,6 @@ class CreateCourseViaAI {
       selector: '.lp-btn-create-course',
       class: this,
       callBack: this.createCourse.name
-    }, {
-      selector: '.lp-btn-close-ai-popup',
-      //class: this,
-      callBack: args => {
-        const {
-          e,
-          target
-        } = args;
-        const message = lpData?.i18n?.confirm_close_ai || 'Are you sure you want to close? Generate data will stop.';
-        if (!lp_is_generating_course_data) {
-          sweetalert2__WEBPACK_IMPORTED_MODULE_1___default().close();
-        } else if (confirm(message)) {
-          sweetalert2__WEBPACK_IMPORTED_MODULE_1___default().close();
-        }
-
-        // Testing custom confirm box
-        /*if ( confirm( message ) ) {
-        	SweetAlert.close();
-        }*/
-      }
     }]);
   }
 
@@ -121,7 +101,7 @@ class CreateCourseViaAI {
     sweetalert2__WEBPACK_IMPORTED_MODULE_1___default().fire({
       html: modalTemplate.innerHTML,
       width: '420px',
-      showCloseButton: false,
+      showCloseButton: true,
       showConfirmButton: false
     });
   }
@@ -134,11 +114,19 @@ class CreateCourseViaAI {
     sweetalert2__WEBPACK_IMPORTED_MODULE_1___default().fire({
       html: modalTemplate.innerHTML,
       width: '60%',
-      showCloseButton: false,
+      showCloseButton: true,
       showConfirmButton: false,
       allowOutsideClick: false,
       allowEscapeKey: false,
       didOpen: () => {
+        // Ask before closing while AI is generating.
+        const elBtnClose = sweetalert2__WEBPACK_IMPORTED_MODULE_1___default().getCloseButton();
+        const closePopup = elBtnClose.onclick;
+        elBtnClose.onclick = () => {
+          if (!lp_is_generating_course_data || confirm(lpData?.i18n?.confirm_close_ai || 'Are you sure you want to close? Generate data will stop.')) {
+            closePopup();
+          }
+        };
         const popup = sweetalert2__WEBPACK_IMPORTED_MODULE_1___default().getPopup();
         popup.click();
         const targetAudience = popup.querySelector('select[name="target_audience"]');
@@ -3827,26 +3815,6 @@ class GenerateWithOpenai {
       selector: '.lp-btn-ai-apply-image',
       class: this,
       callBack: this.applyImageData.name
-    }, {
-      selector: '.lp-btn-close-ai-popup',
-      //class: this,
-      callBack: args => {
-        const {
-          e,
-          target
-        } = args;
-        const message = lpData.i18n.confirm_close_ai;
-        if (!lp_is_generating_course_data) {
-          sweetalert2__WEBPACK_IMPORTED_MODULE_1___default().close();
-        } else if (confirm(message)) {
-          sweetalert2__WEBPACK_IMPORTED_MODULE_1___default().close();
-        }
-
-        // Testing custom confirm box
-        /*if ( confirm( message ) ) {
-        	SweetAlert.close();
-        }*/
-      }
     }]);
   }
   showPopup(args) {
@@ -3863,11 +3831,19 @@ class GenerateWithOpenai {
     sweetalert2__WEBPACK_IMPORTED_MODULE_1___default().fire({
       html: modalTemplate.innerHTML,
       width: '60%',
-      showCloseButton: false,
+      showCloseButton: true,
       showConfirmButton: false,
       allowOutsideClick: false,
       allowEscapeKey: false,
       didOpen: () => {
+        // Ask before closing while AI is generating.
+        const elBtnClose = sweetalert2__WEBPACK_IMPORTED_MODULE_1___default().getCloseButton();
+        const closePopup = elBtnClose.onclick;
+        elBtnClose.onclick = () => {
+          if (!lp_is_generating_course_data || confirm(lpData.i18n.confirm_close_ai)) {
+            closePopup();
+          }
+        };
         popupSweetAlert = sweetalert2__WEBPACK_IMPORTED_MODULE_1___default().getPopup();
         // Click to show tomSelect style
         popupSweetAlert.click();
@@ -4262,7 +4238,7 @@ __webpack_require__.r(__webpack_exports__);
  * @param {*} callBack
  */
 const handleResponse = (response, tomSelectEl, dataStruct, fetchAPI, customOptions = {}, callBack) => {
-  if (!response || !tomSelectEl || !dataStruct || !fetchAPI || !callBack) {
+  if (!tomSelectEl || !dataStruct || !fetchAPI || !callBack) {
     return;
   }
 
@@ -4282,17 +4258,25 @@ const handleResponse = (response, tomSelectEl, dataStruct, fetchAPI, customOptio
   const defaultIds = tomSelectEl.dataset?.saved ? JSON.parse(tomSelectEl.dataset.saved) : 0;
   let options = [];
 
+  // Error or non-LP response (nonce expired, WAF page...): still build the select, return undefined.
+  const items = response?.data?.[dataStruct.dataType];
+  const isValidResponse = Array.isArray(items);
+
   // Format response data set option tom-select
-  if (response.data[dataStruct.dataType].length > 0) {
-    options = response.data[dataStruct.dataType].map(item => ({
+  if (isValidResponse && items.length > 0) {
+    options = items.map(item => ({
       value: item[dataStruct.keyGetValue.value],
-      text: getTextOption(item)
+      text: getTextOption(item),
+      user_login: item.user_login,
+      user_nicename: item.user_nicename,
+      user_email: item.user_email
     }));
   }
 
   // Setting option tom-select
   const settingOption = {
     items: defaultIds,
+    searchField: ['text', 'user_login', 'user_nicename', 'user_email'],
     render: {
       item(data, escape) {
         return `` + `<li data-id="${data.value}">
@@ -4310,10 +4294,10 @@ const handleResponse = (response, tomSelectEl, dataStruct, fetchAPI, customOptio
   };
   if (null != tomSelectEl.tomSelectInstance) {
     tomSelectEl.tomSelectInstance.addOptions(options);
-    return options;
+    return isValidResponse ? options : undefined;
   }
   tomSelectEl.tomSelectInstance = _utils_admin_js__WEBPACK_IMPORTED_MODULE_0__.AdminUtilsFunctions.buildTomSelect(tomSelectEl, settingOption, fetchAPI, {}, callBack);
-  return options;
+  return isValidResponse ? options : undefined;
 };
 
 //Init Tom-select with available options
@@ -4391,6 +4375,11 @@ const initTomSelect = (tomSelectEl, customOptions = {}, customParams = {}) => {
   const callBackApi = {
     success: response => {
       handleResponse(response, tomSelectEl, dataStruct, fetchFunction, settingTomSelect, callBackApi);
+    },
+    error: err => {
+      console.error('LearnPress search failed:', err);
+      // Build empty select so user can still search.
+      handleResponse(null, tomSelectEl, dataStruct, fetchFunction, settingTomSelect, callBackApi);
     }
   };
 
@@ -4539,7 +4528,10 @@ const AdminUtilsFunctions = {
         const selectedOptions = Array.from(elTomSelect.selectedOptions);
         const selectedValues = selectedOptions.map(option => option.value);
         dataSend.id_not_in = selectedValues.join(',');
-        fetchAPI(keySearch, dataSend, AdminUtilsFunctions.callBackTomSelectSearchAPI(callbackTom, callBackHandleData));
+        fetchAPI(keySearch, dataSend, AdminUtilsFunctions.callBackTomSelectSearchAPI(callbackTom, callBackHandleData, () => {
+          // Tom Select marks the query loaded before fetch; unmark so retyping it fetches again.
+          delete elTomSelect.tomselect?.loadedSearches[keySearch];
+        }));
       };
     }
     options = {
@@ -4569,12 +4561,30 @@ const AdminUtilsFunctions = {
 
     return new tom_select__WEBPACK_IMPORTED_MODULE_1__["default"](elTomSelect, options);
   },
-  callBackTomSelectSearchAPI(callbackTom, callBackHandleData) {
+  callBackTomSelectSearchAPI(callbackTom, callBackHandleData, onError) {
+    const fail = err => {
+      console.error('LearnPress search failed:', err);
+      if ('function' === typeof onError) {
+        onError();
+      }
+      callbackTom([]);
+    };
     return {
       success: response => {
-        const options = callBackHandleData.success(response);
+        let options;
+        try {
+          options = callBackHandleData.success(response);
+        } catch (err) {
+          fail(err);
+          return;
+        }
+        if (!Array.isArray(options)) {
+          fail(response);
+          return;
+        }
         callbackTom(options);
-      }
+      },
+      error: fail
     };
   },
   fetchCourses(keySearch = '', dataSend = {}, callback) {
@@ -4709,7 +4719,6 @@ class BuilderEditCourse {
     elBtnMainAction: '.cb-btn-main-action',
     elBtnDuplicateCourse: '.cb-btn-duplicate-course',
     elBtnTrashCourse: '.cb-btn-trash',
-    elBtnSaveSettings: '.cb-btn-save-settings',
     elDropdownToggle: '.cb-btn-dropdown-toggle',
     elDropdownMenu: '.cb-dropdown-menu',
     elHeaderActionsDropdown: '.cb-header-actions-dropdown',
@@ -4903,10 +4912,6 @@ class BuilderEditCourse {
       selector: BuilderEditCourse.selectors.elBtnTrashCourse,
       class: this,
       callBack: this.trashCourse.name
-    }, {
-      selector: BuilderEditCourse.selectors.elBtnSaveSettings,
-      class: this,
-      callBack: this.saveSettings.name
     }, {
       selector: BuilderEditCourse.selectors.elBtnGetFinalQuiz,
       class: this,
@@ -6492,41 +6497,6 @@ class BuilderEditCourse {
       },
       completed: () => {
         lpAssetsJsPath_utils_js__WEBPACK_IMPORTED_MODULE_0__.lpSetLoadingEl(elBtnTrashCourse, 0);
-      }
-    };
-    window.lpAJAXG.fetchAJAX(dataSend, callBack);
-  }
-  saveSettings(args) {
-    const {
-      target
-    } = args;
-    const elBtnSaveSettings = target.closest(BuilderEditCourse.selectors.elBtnSaveSettings);
-    lpAssetsJsPath_utils_js__WEBPACK_IMPORTED_MODULE_0__.lpSetLoadingEl(elBtnSaveSettings, 1);
-    const courseData = this.getCourseDataForUpdate();
-    const dataSend = {
-      ...courseData,
-      action: 'save_course_settings',
-      lp_action_nonce: (0,_builder_nonce_js__WEBPACK_IMPORTED_MODULE_7__.getCBActionNonce)(),
-      args: {
-        id_url: 'save-course-settings'
-      }
-    };
-    if (typeof lpCourseBuilder !== 'undefined' && lpCourseBuilder.nonce) {
-      dataSend.nonce = lpCourseBuilder.nonce;
-    }
-    const callBack = {
-      success: response => {
-        const {
-          status,
-          message
-        } = response;
-        lpAssetsJsPath_lpToastify_js__WEBPACK_IMPORTED_MODULE_1__.show(message, status);
-      },
-      error: error => {
-        lpAssetsJsPath_lpToastify_js__WEBPACK_IMPORTED_MODULE_1__.show(error.message || error, 'error');
-      },
-      completed: () => {
-        lpAssetsJsPath_utils_js__WEBPACK_IMPORTED_MODULE_0__.lpSetLoadingEl(elBtnSaveSettings, 0);
       }
     };
     window.lpAJAXG.fetchAJAX(dataSend, callBack);
@@ -16648,6 +16618,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   fullScreenView: () => (/* binding */ fullScreenView),
 /* harmony export */   getDataOfForm: () => (/* binding */ getDataOfForm),
 /* harmony export */   getFieldKeysOfForm: () => (/* binding */ getFieldKeysOfForm),
+/* harmony export */   initNavTabsToCenter: () => (/* binding */ initNavTabsToCenter),
 /* harmony export */   listenElementCreated: () => (/* binding */ listenElementCreated),
 /* harmony export */   listenElementViewed: () => (/* binding */ listenElementViewed),
 /* harmony export */   lpAddQueryArgs: () => (/* binding */ lpAddQueryArgs),
@@ -16769,7 +16740,7 @@ const listenElementCreated = callback => {
 };
 
 /**
- * Listen element created.
+ * Listen element ready.
  *
  * @param selector
  * @param callback
@@ -16904,7 +16875,7 @@ const mergeDataWithDatForm = (elForm, dataHandle) => {
   keys.forEach(key => {
     if (!dataForm.hasOwnProperty(key)) {
       delete dataHandle[key];
-    } else if (dataForm[key][0] === '') {
+    } else if (dataForm[key] === '') {
       delete dataForm[key];
       delete dataHandle[key];
     }
@@ -17072,7 +17043,11 @@ const toggleEnable = (onToggle = null) => {
       if (!toggle || toggle.classList.contains('is-disabled')) {
         return;
       }
-      e.preventDefault();
+
+      // Keyboard: the click is on the input itself, cancelling it would restore its old checked state.
+      if (!target.matches('.lp-toggle-enable__input')) {
+        e.preventDefault();
+      }
       const isEnabled = !toggle.classList.contains('is-enabled');
       updateUI(toggle, isEnabled);
       if ('function' === typeof onToggle) {
@@ -17157,6 +17132,39 @@ const fullScreenView = () => {
       lpToggleFullscreenView(elTarget, elBtnFullScreen);
     }
   }]);
+};
+
+/**
+ * Nav tabs wider than the screen: keep the active tab in the center of its menu,
+ * at once on page load, sliding on click.
+ *
+ * @param {string} selector CSS selector of the menus, the direct parents of the tabs.
+ */
+const initNavTabsToCenter = selector => {
+  const scrollToCenter = (el, behavior) => {
+    const elNav = el?.closest(selector);
+    const elTab = elNav && [...elNav.children].find(child => child.contains(el));
+    if (!elTab) {
+      return;
+    }
+    const nav = elNav.getBoundingClientRect();
+    const tab = elTab.getBoundingClientRect();
+    elNav.scrollBy({
+      left: tab.left - nav.left - (nav.width - tab.width) / 2,
+      behavior
+    });
+  };
+  const scrollActiveTabs = () => document.querySelectorAll(selector).forEach(elNav => scrollToCenter(elNav.querySelector('.active'), 'instant'));
+
+  // The menu has its full width only when the DOM is parsed.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scrollActiveTabs);
+  } else {
+    scrollActiveTabs();
+  }
+
+  // Capture: the page may stop the event.
+  document.addEventListener('click', e => scrollToCenter(e.target, 'smooth'), true);
 };
 
 /***/ },

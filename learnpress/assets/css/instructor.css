@@ -672,7 +672,7 @@ body .wp-site-blocks {
 .learnpress-block-pagination .page-numbers,
 .learn-press-pagination .page-numbers {
   display: inline-flex;
-  gap: 5px;
+  gap: 12px;
   flex-wrap: wrap;
   margin: 0;
   padding: 0;
@@ -689,16 +689,35 @@ body .wp-site-blocks {
 .learnpress-block-pagination .page-numbers > li .page-numbers,
 .learn-press-pagination .page-numbers > li .page-numbers {
   float: unset;
-  padding: 0 12px;
-  color: #666;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 8px;
+  border-radius: 10px;
+  background: #fff;
+  color: #898989;
+  font-size: 16px;
+  font-weight: 500;
   text-decoration: none;
+  box-sizing: border-box;
+}
+.learnpress-block-pagination .page-numbers > li .page-numbers.prev, .learnpress-block-pagination .page-numbers > li .page-numbers.next,
+.learn-press-pagination .page-numbers > li .page-numbers.prev,
+.learn-press-pagination .page-numbers > li .page-numbers.next {
+  background: #f7f7f7;
+}
+.learnpress-block-pagination .page-numbers > li .page-numbers.dots,
+.learn-press-pagination .page-numbers > li .page-numbers.dots {
+  background: transparent;
 }
 .learnpress-block-pagination .page-numbers > li .page-numbers.current,
 .learn-press-pagination .page-numbers > li .page-numbers.current {
-  color: var(--lp-primary-color);
-  font-weight: 400;
+  background: var(--lp-primary-color, #712db3);
+  color: #fff;
 }
-.learnpress-block-pagination .page-numbers > li .page-numbers:hover,
-.learn-press-pagination .page-numbers > li .page-numbers:hover {
-  color: var(--lp-primary-color);
+.learnpress-block-pagination .page-numbers > li .page-numbers:hover:not(.current):not(.dots),
+.learn-press-pagination .page-numbers > li .page-numbers:hover:not(.current):not(.dots) {
+  color: var(--lp-primary-color, #712db3);
 }

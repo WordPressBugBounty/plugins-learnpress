@@ -310,14 +310,11 @@ export class UserQuiz {
 		this.request(
 			elBtn,
 			( data ) => {
-				const elTemp = document.createElement( 'div' );
-				elTemp.innerHTML = data.content;
-				const elQuestionNew = elTemp.firstElementChild;
+				const elQuestionNew = this.replaceQuestion( elQuestion, data.content );
 				if ( ! elQuestionNew ) {
 					return;
 				}
 
-				elQuestion.replaceWith( elQuestionNew );
 				this.updateEarnedPoint( data );
 				this.saveAnswers();
 				this.guest.saveChecked( elQuestionNew.dataset.id || elQuestion.dataset.id, answer, data );
@@ -328,6 +325,37 @@ export class UserQuiz {
 			},
 			{ answered: answer }
 		);
+	}
+
+	/**
+	 * Replace a question by HTML returned, keep page and number showing:
+	 * order of questions on server can change between requests (Random Quiz).
+	 *
+	 * @param {Element} elQuestion
+	 * @param {string}  html
+	 * @return {Element|null} new question, null when HTML is empty
+	 */
+	replaceQuestion( elQuestion, html ) {
+		const elTemp = document.createElement( 'div' );
+		elTemp.innerHTML = html;
+		const elQuestionNew = elTemp.firstElementChild;
+		if ( ! elQuestionNew ) {
+			return null;
+		}
+
+		if ( elQuestion.dataset.page ) {
+			elQuestionNew.dataset.page = elQuestion.dataset.page;
+		}
+
+		const elIndex = elQuestion.querySelector( '.question-index' );
+		const elIndexNew = elQuestionNew.querySelector( '.question-index' );
+		if ( elIndex && elIndexNew ) {
+			elIndexNew.textContent = elIndex.textContent;
+		}
+
+		elQuestion.replaceWith( elQuestionNew );
+
+		return elQuestionNew;
 	}
 
 	/**
@@ -619,7 +647,7 @@ export class UserQuiz {
 		if ( window.wp?.hooks ) {
 			// Hook old of React app, used by add-ons.
 			window.wp.hooks.doAction( 'lp-js-quiz-answer', this.getAnswered(), this.elWrap.dataset.status );
-			window.wp.hooks.doAction( 'lp-user-quiz/screen-rendered', this.elWrap, this.elWrap.dataset.status );
+			window.wp.hooks.doAction( 'lp-user-quiz-screen-rendered', this.elWrap, this.elWrap.dataset.status );
 		}
 	}
 
@@ -662,13 +690,10 @@ export class UserQuiz {
 	 * @param {Object} data response of submit
 	 */
 	afterSubmit( data ) {
-		const graduation = data.graduation || '';
-		document.querySelectorAll( `.course-curriculum .course-item.course-item-${ this.quizId }` ).forEach( ( elItem ) => {
-			elItem.classList.remove( 'status-started', 'passed', 'failed' );
-			elItem.classList.add( 'has-status', 'status-completed' );
-			if ( graduation ) {
-				elItem.classList.add( graduation );
-			}
+		// Same class of icon as SingleCourseTemplate renders when page load.
+		const iconClass = [ 'course-item-ico', data.graduation, 'completed' ].filter( Boolean ).join( ' ' );
+		document.querySelectorAll( `.course-curriculum .course-item[data-item-id="${ this.quizId }"] .course-item__status .course-item-ico` ).forEach( ( elIcon ) => {
+			elIcon.className = iconClass;
 		} );
 
 		this.updateItemsProgress();

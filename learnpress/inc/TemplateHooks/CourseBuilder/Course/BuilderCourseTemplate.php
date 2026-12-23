@@ -49,10 +49,19 @@ class BuilderCourseTemplate {
 			return '';
 		}
 
-		$section  = CourseBuilder::get_current_section( '', 'courses' );
-		$link_tab = CourseBuilder::get_tab_link( 'courses' );
-		$link     = $link_tab . $course_id . '/' . $section;
+		$section = CourseBuilder::get_current_section( '', 'courses' );
+		if ( ! get_option( 'permalink_structure' ) ) {
+			return add_query_arg(
+				[
+					CourseBuilder::QUERY_VAR_IS_COURSE_BUILDER => 1,
+					CourseBuilder::QUERY_VAR_MENU_SLUG         => 'courses',
+					CourseBuilder::QUERY_VAR_ITEM_ID           => absint( $course_id ),
+					'section'                                => $section,
+				],
+				home_url( '/index.php' )
+			);
+		}
 
-		return $link;
+		return CourseBuilder::get_tab_link( 'courses', $course_id, $section );
 	}
 }

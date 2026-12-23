@@ -1,6 +1,7 @@
 import { initElsTomSelect, searchUserOnListPost } from './init-tom-select.js';
 import { AdminUtilsFunctions, Api, Utils } from './utils-admin.js';
 import { DropdownPages } from './share/dropdown-pages.js';
+import { initNavTabsToCenter } from '../utils.js';
 
 ( function( $ ) {
 	/**
@@ -239,6 +240,16 @@ document.addEventListener( 'click', ( e ) => {
 	initElsTomSelect();
 } );
 
+// Mouse focus on a partly hidden link scrolls the submenu between mousedown and mouseup, so the first click is lost.
+document.addEventListener( 'mousedown', ( e ) => {
+	if (
+		e.button === 0 &&
+		e.target.closest( '#toplevel_page_learn_press .wp-submenu a' )
+	) {
+		e.preventDefault();
+	}
+} );
+
 document.addEventListener( 'DOMContentLoaded', () => {
 	searchUserOnListPost();
 	// Sure that the TomSelect is loaded if listen can't find elements.
@@ -253,5 +264,7 @@ Utils.lpOnElementReady( 'select.lp-tom-select', ( e ) => {
 Utils.lpOnElementReady( '#posts-filter', ( e ) => {
 	searchUserOnListPost();
 } );
+
+initNavTabsToCenter( 'ul.lp-be-nav-tab' );
 
 window.lpFindTomSelect = initElsTomSelect;

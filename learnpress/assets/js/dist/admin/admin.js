@@ -28,7 +28,7 @@ __webpack_require__.r(__webpack_exports__);
  * @param {*} callBack
  */
 const handleResponse = (response, tomSelectEl, dataStruct, fetchAPI, customOptions = {}, callBack) => {
-  if (!response || !tomSelectEl || !dataStruct || !fetchAPI || !callBack) {
+  if (!tomSelectEl || !dataStruct || !fetchAPI || !callBack) {
     return;
   }
 
@@ -48,17 +48,25 @@ const handleResponse = (response, tomSelectEl, dataStruct, fetchAPI, customOptio
   const defaultIds = tomSelectEl.dataset?.saved ? JSON.parse(tomSelectEl.dataset.saved) : 0;
   let options = [];
 
+  // Error or non-LP response (nonce expired, WAF page...): still build the select, return undefined.
+  const items = response?.data?.[dataStruct.dataType];
+  const isValidResponse = Array.isArray(items);
+
   // Format response data set option tom-select
-  if (response.data[dataStruct.dataType].length > 0) {
-    options = response.data[dataStruct.dataType].map(item => ({
+  if (isValidResponse && items.length > 0) {
+    options = items.map(item => ({
       value: item[dataStruct.keyGetValue.value],
-      text: getTextOption(item)
+      text: getTextOption(item),
+      user_login: item.user_login,
+      user_nicename: item.user_nicename,
+      user_email: item.user_email
     }));
   }
 
   // Setting option tom-select
   const settingOption = {
     items: defaultIds,
+    searchField: ['text', 'user_login', 'user_nicename', 'user_email'],
     render: {
       item(data, escape) {
         return `` + `<li data-id="${data.value}">
@@ -76,10 +84,10 @@ const handleResponse = (response, tomSelectEl, dataStruct, fetchAPI, customOptio
   };
   if (null != tomSelectEl.tomSelectInstance) {
     tomSelectEl.tomSelectInstance.addOptions(options);
-    return options;
+    return isValidResponse ? options : undefined;
   }
   tomSelectEl.tomSelectInstance = _utils_admin_js__WEBPACK_IMPORTED_MODULE_0__.AdminUtilsFunctions.buildTomSelect(tomSelectEl, settingOption, fetchAPI, {}, callBack);
-  return options;
+  return isValidResponse ? options : undefined;
 };
 
 //Init Tom-select with available options
@@ -157,6 +165,11 @@ const initTomSelect = (tomSelectEl, customOptions = {}, customParams = {}) => {
   const callBackApi = {
     success: response => {
       handleResponse(response, tomSelectEl, dataStruct, fetchFunction, settingTomSelect, callBackApi);
+    },
+    error: err => {
+      console.error('LearnPress search failed:', err);
+      // Build empty select so user can still search.
+      handleResponse(null, tomSelectEl, dataStruct, fetchFunction, settingTomSelect, callBackApi);
     }
   };
 
@@ -616,7 +629,10 @@ const AdminUtilsFunctions = {
         const selectedOptions = Array.from(elTomSelect.selectedOptions);
         const selectedValues = selectedOptions.map(option => option.value);
         dataSend.id_not_in = selectedValues.join(',');
-        fetchAPI(keySearch, dataSend, AdminUtilsFunctions.callBackTomSelectSearchAPI(callbackTom, callBackHandleData));
+        fetchAPI(keySearch, dataSend, AdminUtilsFunctions.callBackTomSelectSearchAPI(callbackTom, callBackHandleData, () => {
+          // Tom Select marks the query loaded before fetch; unmark so retyping it fetches again.
+          delete elTomSelect.tomselect?.loadedSearches[keySearch];
+        }));
       };
     }
     options = {
@@ -646,12 +662,30 @@ const AdminUtilsFunctions = {
 
     return new tom_select__WEBPACK_IMPORTED_MODULE_1__["default"](elTomSelect, options);
   },
-  callBackTomSelectSearchAPI(callbackTom, callBackHandleData) {
+  callBackTomSelectSearchAPI(callbackTom, callBackHandleData, onError) {
+    const fail = err => {
+      console.error('LearnPress search failed:', err);
+      if ('function' === typeof onError) {
+        onError();
+      }
+      callbackTom([]);
+    };
     return {
       success: response => {
-        const options = callBackHandleData.success(response);
+        let options;
+        try {
+          options = callBackHandleData.success(response);
+        } catch (err) {
+          fail(err);
+          return;
+        }
+        if (!Array.isArray(options)) {
+          fail(response);
+          return;
+        }
         callbackTom(options);
-      }
+      },
+      error: fail
     };
   },
   fetchCourses(keySearch = '', dataSend = {}, callback) {
@@ -802,6 +836,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   fullScreenView: () => (/* binding */ fullScreenView),
 /* harmony export */   getDataOfForm: () => (/* binding */ getDataOfForm),
 /* harmony export */   getFieldKeysOfForm: () => (/* binding */ getFieldKeysOfForm),
+/* harmony export */   initNavTabsToCenter: () => (/* binding */ initNavTabsToCenter),
 /* harmony export */   listenElementCreated: () => (/* binding */ listenElementCreated),
 /* harmony export */   listenElementViewed: () => (/* binding */ listenElementViewed),
 /* harmony export */   lpAddQueryArgs: () => (/* binding */ lpAddQueryArgs),
@@ -923,7 +958,7 @@ const listenElementCreated = callback => {
 };
 
 /**
- * Listen element created.
+ * Listen element ready.
  *
  * @param selector
  * @param callback
@@ -1058,7 +1093,7 @@ const mergeDataWithDatForm = (elForm, dataHandle) => {
   keys.forEach(key => {
     if (!dataForm.hasOwnProperty(key)) {
       delete dataHandle[key];
-    } else if (dataForm[key][0] === '') {
+    } else if (dataForm[key] === '') {
       delete dataForm[key];
       delete dataHandle[key];
     }
@@ -1226,7 +1261,11 @@ const toggleEnable = (onToggle = null) => {
       if (!toggle || toggle.classList.contains('is-disabled')) {
         return;
       }
-      e.preventDefault();
+
+      // Keyboard: the click is on the input itself, cancelling it would restore its old checked state.
+      if (!target.matches('.lp-toggle-enable__input')) {
+        e.preventDefault();
+      }
       const isEnabled = !toggle.classList.contains('is-enabled');
       updateUI(toggle, isEnabled);
       if ('function' === typeof onToggle) {
@@ -1311,6 +1350,39 @@ const fullScreenView = () => {
       lpToggleFullscreenView(elTarget, elBtnFullScreen);
     }
   }]);
+};
+
+/**
+ * Nav tabs wider than the screen: keep the active tab in the center of its menu,
+ * at once on page load, sliding on click.
+ *
+ * @param {string} selector CSS selector of the menus, the direct parents of the tabs.
+ */
+const initNavTabsToCenter = selector => {
+  const scrollToCenter = (el, behavior) => {
+    const elNav = el?.closest(selector);
+    const elTab = elNav && [...elNav.children].find(child => child.contains(el));
+    if (!elTab) {
+      return;
+    }
+    const nav = elNav.getBoundingClientRect();
+    const tab = elTab.getBoundingClientRect();
+    elNav.scrollBy({
+      left: tab.left - nav.left - (nav.width - tab.width) / 2,
+      behavior
+    });
+  };
+  const scrollActiveTabs = () => document.querySelectorAll(selector).forEach(elNav => scrollToCenter(elNav.querySelector('.active'), 'instant'));
+
+  // The menu has its full width only when the DOM is parsed.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scrollActiveTabs);
+  } else {
+    scrollActiveTabs();
+  }
+
+  // Capture: the page may stop the event.
+  document.addEventListener('click', e => scrollToCenter(e.target, 'smooth'), true);
 };
 
 /***/ },
@@ -8802,6 +8874,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _init_tom_select_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./init-tom-select.js */ "./assets/src/js/admin/init-tom-select.js");
 /* harmony import */ var _utils_admin_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./utils-admin.js */ "./assets/src/js/admin/utils-admin.js");
 /* harmony import */ var _share_dropdown_pages_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./share/dropdown-pages.js */ "./assets/src/js/admin/share/dropdown-pages.js");
+/* harmony import */ var _utils_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../utils.js */ "./assets/src/js/utils.js");
+
 
 
 
@@ -9002,6 +9076,13 @@ document.addEventListener('click', e => {
   // For case click add on Widgets of WordPress.
   (0,_init_tom_select_js__WEBPACK_IMPORTED_MODULE_0__.initElsTomSelect)();
 });
+
+// Mouse focus on a partly hidden link scrolls the submenu between mousedown and mouseup, so the first click is lost.
+document.addEventListener('mousedown', e => {
+  if (e.button === 0 && e.target.closest('#toplevel_page_learn_press .wp-submenu a')) {
+    e.preventDefault();
+  }
+});
 document.addEventListener('DOMContentLoaded', () => {
   (0,_init_tom_select_js__WEBPACK_IMPORTED_MODULE_0__.searchUserOnListPost)();
   // Sure that the TomSelect is loaded if listen can't find elements.
@@ -9015,6 +9096,7 @@ _utils_admin_js__WEBPACK_IMPORTED_MODULE_1__.Utils.lpOnElementReady('select.lp-t
 _utils_admin_js__WEBPACK_IMPORTED_MODULE_1__.Utils.lpOnElementReady('#posts-filter', e => {
   (0,_init_tom_select_js__WEBPACK_IMPORTED_MODULE_0__.searchUserOnListPost)();
 });
+(0,_utils_js__WEBPACK_IMPORTED_MODULE_3__.initNavTabsToCenter)('ul.lp-be-nav-tab');
 window.lpFindTomSelect = _init_tom_select_js__WEBPACK_IMPORTED_MODULE_0__.initElsTomSelect;
 })();
 

@@ -20,7 +20,6 @@ use LearnPress\Models\QuizPostModel;
 use LearnPress\Models\UserItemResults\UserItemResultModel;
 use LP_Cache;
 use LearnPress\Cache\LPCourseCache;
-use LP_Course_Item;
 use LP_Courses_Cache;
 use LP_Datetime;
 use LP_Debug;
@@ -56,6 +55,17 @@ class UserCourseModel extends UserItemModel {
 	 */
 	const META_KEY_RETAKEN_COUNT = '_lp_retaken_count';
 
+	/**
+	 * Key of column extra_data: how the user got the course.
+	 */
+	const EXTRA_KEY_TYPE      = 'type';
+	const TYPE_ADD_VIA_MANUAL = 'add_via_manual';
+
+	/**
+	 * Cache value of find() when there is no user course, false means "not cached".
+	 */
+	const CACHE_NOT_FOUND = 'not_found';
+
 	public function __construct( $data = null ) {
 		parent::__construct( $data );
 
@@ -82,27 +92,25 @@ class UserCourseModel extends UserItemModel {
 	 *
 	 * @return false|static
 	 * @since 4.2.7
-	 * @version 1.0.2
+	 * @version 1.0.3
 	 */
 	public static function find( int $user_id, int $course_id, bool $check_cache = false ) {
-		static $staticData = [];
-
 		$filter            = new UserItemsFilter();
 		$filter->user_id   = $user_id;
 		$filter->item_id   = $course_id;
 		$filter->item_type = LP_COURSE_CPT;
 		$key_cache         = "userCourseModel/find/{$user_id}/{$course_id}/{$filter->item_type}";
-		$lpUserCourseCache = new LP_Cache();
+		$cache             = new LPCache();
 
 		// Check cache
 		if ( $check_cache ) {
-			$userCourseModel = $lpUserCourseCache->get_cache( $key_cache );
+			$userCourseModel = $cache->get_cache( $key_cache );
 			if ( $userCourseModel instanceof UserCourseModel ) {
 				return $userCourseModel;
 			}
 
-			if ( isset( $staticData[ $key_cache ] ) ) {
-				return $staticData[ $key_cache ];
+			if ( self::CACHE_NOT_FOUND === $cache->get_not_persistent_cache( $key_cache ) ) {
+				return false;
 			}
 		}
 
@@ -110,12 +118,30 @@ class UserCourseModel extends UserItemModel {
 
 		// Set cache
 		if ( $userCourseModel instanceof UserCourseModel ) {
-			$lpUserCourseCache->set_cache( $key_cache, $userCourseModel );
+			$cache->set_cache( $key_cache, $userCourseModel );
+		} else {
+			// Only for this request: another request can enroll the user.
+			$cache->set_not_persistent_cache( $key_cache, self::CACHE_NOT_FOUND );
 		}
 
-		$staticData[ $key_cache ] = $userCourseModel;
-
 		return $userCourseModel;
+	}
+
+	/**
+	 * Clear cache of find(), call it when a user course is written to DB without save().
+	 *
+	 * @param int $user_id
+	 * @param int $course_id
+	 *
+	 * @return void
+	 * @since 4.5.2
+	 * @version 1.0.0
+	 */
+	public static function clear_cache_find( int $user_id, int $course_id ) {
+		$key_cache = "userCourseModel/find/{$user_id}/{$course_id}/" . LP_COURSE_CPT;
+		$cache     = new LPCache();
+		$cache->clear( $key_cache );
+		$cache->set_not_persistent_cache( $key_cache, false );
 	}
 
 	/**
@@ -565,15 +591,15 @@ class UserCourseModel extends UserItemModel {
 	 *
 	 * @return int
 	 * @since 4.2.7.3
-	 * @version 1.0.1
+	 * @version 1.0.2
 	 */
 	public function get_retaken_count(): int {
-		$extra_data = $this->get_extra_data();
-		if ( array_key_exists( self::META_KEY_RETAKEN_COUNT, $extra_data ) ) {
-			return (int) $extra_data[ self::META_KEY_RETAKEN_COUNT ];
+		$count = $this->get_extra_data_by_key( self::META_KEY_RETAKEN_COUNT );
+		if ( null === $count ) {
+			$count = $this->get_meta_value_from_key( self::META_KEY_RETAKEN_COUNT, 0 );
 		}
 
-		return (int) $this->get_meta_value_from_key( self::META_KEY_RETAKEN_COUNT, 0 );
+		return (int) $count;
 	}
 
 	/**
@@ -591,6 +617,30 @@ class UserCourseModel extends UserItemModel {
 	public function set_retaken_count( int $count ) {
 		$this->set_meta_value_for_key( self::META_KEY_RETAKEN_COUNT, $count );
 		$this->set_extra_data_by_key_value( self::META_KEY_RETAKEN_COUNT, $count );
+	}
+
+	/**
+	 * Whether an admin added the course to the user (assign tool or manual order).
+	 *
+	 * @return bool
+	 * @since 4.5.2
+	 * @version 1.0.0
+	 */
+	public function is_add_via_manual(): bool {
+		return self::TYPE_ADD_VIA_MANUAL === $this->get_extra_data_by_key( self::EXTRA_KEY_TYPE, '' );
+	}
+
+	/**
+	 * User enrolls or buys the course by themself: no longer added by an admin. Does not save().
+	 *
+	 * @return void
+	 * @since 4.5.2
+	 * @version 1.0.0
+	 */
+	public function remove_add_via_manual() {
+		if ( $this->is_add_via_manual() ) {
+			$this->set_extra_data_by_key_value( self::EXTRA_KEY_TYPE, '' );
+		}
 	}
 
 	/**
@@ -709,16 +759,12 @@ class UserCourseModel extends UserItemModel {
 	 * @return object
 	 * @modify 4.1.4.1
 	 * @since 4.0.0
-	 * @version 4.0.4
+	 * @version 4.0.5
 	 */
 	public function count_items_completed() {
 		$count_items_completed = new stdClass();
 
 		try {
-			$key_cache_first = "userCourseModel/count_items_completed/{$this->user_id}/{$this->item_id}";
-			$cached          = new LPCache();
-			$cached->get_not_persistent_cache( $key_cache_first );
-
 			$filter_count             = new UserItemsFilter();
 			$filter_count->parent_id  = $this->get_user_item_id();
 			$filter_count->ref_id     = (int) $this->item_id;
@@ -726,9 +772,6 @@ class UserCourseModel extends UserItemModel {
 			$filter_count->status     = LP_ITEM_COMPLETED;
 			$filter_count->graduation = LP_COURSE_GRADUATION_PASSED;
 			$count_items_completed    = UserItemsDB::getInstance()->count_items_of_course_with_status( $filter_count );
-
-			// Set cache first
-			$cached->set_not_persistent_cache( $key_cache_first, $count_items_completed );
 		} catch ( Throwable $e ) {
 			LP_Debug::error_log( $e );
 		}
@@ -897,13 +940,11 @@ class UserCourseModel extends UserItemModel {
 	 * @since 4.1.4.1
 	 * @version 1.0.0
 	 */
-	private function evaluate_course_by_questions( &$evaluate, $lp_quizzes, $total_questions ) {
-		$lp_user_item_results_db = LP_User_Items_Result_DB::instance();
+	private function evaluate_course_by_questions( &$evaluate, $quiz_results, $total_questions ) {
 		$count_questions_correct = 0;
 
 		// get questions correct
-		foreach ( $lp_quizzes as $lp_quiz ) {
-			$lp_quiz_result = $lp_user_item_results_db->get_result( $lp_quiz->user_item_id );
+		foreach ( $quiz_results as $lp_quiz_result ) {
 			if ( $lp_quiz_result ) {
 				$count_questions_correct += $lp_quiz_result['question_correct'];
 			}
@@ -926,12 +967,10 @@ class UserCourseModel extends UserItemModel {
 	 * @since 4.1.4.1
 	 * @version 1.0.0
 	 */
-	private function evaluate_course_by_mark( &$evaluate, $lp_quizzes, $total_mark_questions ) {
-		$lp_user_item_results_db       = LP_User_Items_Result_DB::instance();
+	private function evaluate_course_by_mark( &$evaluate, $quiz_results, $total_mark_questions ) {
 		$count_mark_questions_receiver = 0;
 
-		foreach ( $lp_quizzes as $lp_quiz ) {
-			$lp_quiz_result = $lp_user_item_results_db->get_result( $lp_quiz->user_item_id );
+		foreach ( $quiz_results as $lp_quiz_result ) {
 			if ( $lp_quiz_result ) {
 				$count_mark_questions_receiver += $lp_quiz_result['user_mark'];
 			}
@@ -948,11 +987,77 @@ class UserCourseModel extends UserItemModel {
 	}
 
 	/**
+	 * Get result saved of quizzes user attended.
+	 *
+	 * @param array $lp_quizzes rows of learnpress_user_items.
+	 *
+	 * @return array [ user_item_id => result|false ]
+	 * @since 4.5.2
+	 * @version 1.0.0
+	 */
+	public static function get_quiz_results( array $lp_quizzes ): array {
+		$quiz_results = [];
+		foreach ( $lp_quizzes as $lp_quiz ) {
+			$quiz_results[ $lp_quiz->user_item_id ] = LP_User_Items_Result_DB::instance()->get_result( $lp_quiz->user_item_id );
+		}
+
+		return $quiz_results;
+	}
+
+	/**
+	 * Get total questions, total mark of all quizzes in course.
+	 * Quiz completed: get from result saved, it is what user did.
+	 * Other quizzes: count from the quiz.
+	 *
+	 * @param array $sections_items
+	 * @param array $lp_quizzes   rows of learnpress_user_items, quizzes user attended.
+	 * @param array $quiz_results result of $lp_quizzes, see get_quiz_results().
+	 *
+	 * @return array [ total questions, total mark ]
+	 * @since 4.5.2
+	 * @version 1.0.0
+	 */
+	public static function get_total_questions_and_mark( array $sections_items, array $lp_quizzes, array $quiz_results ): array {
+		$total_questions = 0;
+		$total_mark      = 0;
+		$results         = [];
+
+		foreach ( $lp_quizzes as $lp_quiz ) {
+			if ( self::STATUS_COMPLETED === $lp_quiz->status ) {
+				$results[ (int) $lp_quiz->item_id ] = $quiz_results[ $lp_quiz->user_item_id ];
+			}
+		}
+
+		foreach ( $sections_items as $section_items ) {
+			foreach ( $section_items->items as $item ) {
+				if ( $item->type !== LP_QUIZ_CPT ) {
+					continue;
+				}
+
+				$result = $results[ (int) $item->id ] ?? false;
+				if ( isset( $result['question_count'], $result['mark'] ) ) {
+					$total_questions += $result['question_count'];
+					$total_mark      += $result['mark'];
+					continue;
+				}
+
+				$quizPostModel = QuizPostModel::find( (int) $item->id, true );
+				if ( $quizPostModel instanceof QuizPostModel ) {
+					$total_questions += $quizPostModel->count_questions();
+					$total_mark      += $quizPostModel->get_mark();
+				}
+			}
+		}
+
+		return [ $total_questions, $total_mark ];
+	}
+
+	/**
 	 * Evaluate course results by total mark of questions.
 	 *
 	 * @author tungnx
 	 * @since 4.1.4.1
-	 * @version 1.0.2
+	 * @version 1.0.3
 	 */
 	protected function evaluate_course_by_question( string $evaluate_type ): array {
 		$lp_user_items_db = LP_User_Items_DB::getInstance();
@@ -967,37 +1072,24 @@ class UserCourseModel extends UserItemModel {
 			$filter_get_quiz_ids->parent_id = $this->get_user_item_id();
 			$filter_get_quiz_ids->item_type = LP_QUIZ_CPT;
 			$lp_quizzes                     = $lp_user_items_db->get_user_course_items_by_item_type( $filter_get_quiz_ids );
+			$quiz_results                   = self::get_quiz_results( $lp_quizzes );
 
 			// Get total questions, mark
 			$course = $this->get_course_model();
 
-			$total_questions     = 0;
-			$total_mark_question = 0;
-
-			// Get all items' course
-			$sections_items = $course->get_section_items();
-
-			foreach ( $sections_items as $section_items ) {
-				foreach ( $section_items->items as $item ) {
-					$itemObj = LP_Course_Item::get_item( $item->id );
-					if ( ! $itemObj instanceof LP_Course_Item ) {
-						continue;
-					}
-
-					if ( $item->type == LP_QUIZ_CPT ) {
-						$total_questions     += count( $itemObj->get_question_ids() );
-						$total_mark_question += $itemObj->get_mark();
-					}
-				}
-			}
+			[ $total_questions, $total_mark_question ] = self::get_total_questions_and_mark(
+				$course->get_section_items(),
+				$lp_quizzes,
+				$quiz_results
+			);
 			// End get total questions, mark
 
 			switch ( $evaluate_type ) {
 				case 'evaluate_questions':
-					$this->evaluate_course_by_questions( $evaluate, $lp_quizzes, $total_questions );
+					$this->evaluate_course_by_questions( $evaluate, $quiz_results, $total_questions );
 					break;
 				case 'evaluate_mark':
-					$this->evaluate_course_by_mark( $evaluate, $lp_quizzes, $total_mark_question );
+					$this->evaluate_course_by_mark( $evaluate, $quiz_results, $total_mark_question );
 					break;
 				default:
 					break;
@@ -1217,9 +1309,7 @@ class UserCourseModel extends UserItemModel {
 	 * @version 1.0.2
 	 */
 	public function clean_caches() {
-		$key_cache         = "userCourseModel/find/{$this->user_id}/{$this->item_id}/{$this->item_type}";
-		$lpUserCourseCache = new LP_Cache();
-		$lpUserCourseCache->clear( $key_cache );
+		self::clear_cache_find( (int) $this->user_id, (int) $this->item_id );
 
 		parent::clean_caches();
 		// Clear cache total students enrolled of a course.

@@ -2,12 +2,12 @@
 
 namespace LearnPress\Models\WPTables;
 
+use LearnPress\Helpers\LPDateTime;
 use LearnPress\Helpers\Response;
 use LearnPress\Helpers\Template;
 use LearnPress\Models\CourseSectionItemModel;
 use LearnPress\Models\QuizPostModel;
 use LP_Abstract_Post_Type;
-use LP_Datetime;
 use Throwable;
 use WP_Post;
 use WP_Posts_List_Table;
@@ -146,13 +146,14 @@ class QuizzesTable extends WP_Posts_List_Table {
 				return;
 			}
 
+			// Legacy meta may have no unit ("10") or be empty.
 			$duration_str  = $quizPostModel->get_duration();
 			$duration_arr  = explode( ' ', $duration_str );
-			$duration      = $duration_arr[0];
-			$duration_type = $duration_arr[1];
+			$duration      = absint( $duration_arr[0] ?? 0 );
+			$duration_type = $duration_arr[1] ?? 'minute';
 
 			if ( $duration > 0 ) {
-				$duration_str = LP_Datetime::get_string_plural_duration( $duration, $duration_type );
+				$duration_str = LPDateTime::get_string_plural_duration( $duration, $duration_type );
 			} else {
 				$duration_str = __( 'Unlimited', 'learnpress' );
 			}
